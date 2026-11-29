@@ -1,0 +1,26 @@
+name: Village Defenses
+icon: 🛡
+level: l-defenses
+description: |
+  The ground around the foot of the hill, out to where the flame's light ends.
+  Logs piled up into a palisade form a ring around the village.
+stats:
+  siege: { label: Siege threshold, value: 12 }
+  fearCap: { label: Fear cap, value: 12 }
+features:
+  - id: last-line-of-defense
+    name: Last Line of Defense
+    main: true
+    type: Reaction
+    link: siege.html
+    description: |
+      When the GM reaches {siege} Fear, the creatures of the mist start attacking the village. Run a **Village Siege** (see Siege).
+  - name: Held at Bay
+    type: Passive
+    description: |
+      The people of the village are more used to the fear of living in the mist. The GM can hold up to {fearCap} Fear.
+  - name: Defenders
+    type: Passive
+    link: siege.html
+    description: |
+      During a siege, the party can deploy village NPCs into a zone by paying Hope. Each one clears enemies up to its Battle Power.

@@ -22,3 +22,44 @@ upgrades:
     effects:
       - { stat: foresight, value: "1d3+3" }
       - { stat: omens, value: "1d2+1" }
+
+  # --- Village Defenses ---
+  - id: the-bunker
+    name: The Bunker
+    description: A dug-in shelter where villagers can hide during an attack.
+    target: village-defenses
+    provider: Nix
+    requirement: Someone who can properly dig and make tunnels.
+    effects:
+      - { stat: siege, op: add, value: 1 }
+      - { stat: fearCap, op: add, value: 1 }
+
+  - id: militia-training
+    name: Militia Training
+    description: More villagers learn to hold a spear and keep a line.
+    target: village-defenses
+    provider: Nix
+    requirement: Proper time investment and a reasonable amount of material brought in from the mist (GM discretion).
+    effects:
+      - type: addFeature
+        feature:
+          name: Third Militia
+          type: Passive
+          link: siege.html
+          description: |
+            Another Villager Militia joins the defenders in a village siege, with the same stats as Militia A and B.
+
+  - id: stables
+    name: Stables
+    description: Mounts for the defenders, kept at the foot of the hill.
+    target: village-defenses
+    provider: Nix
+    requirement: Proper time investment and a reasonable amount of material brought in from the mist (GM discretion).
+    effects:
+      - type: addFeature
+        feature:
+          name: Mounted
+          type: Passive
+          link: siege.html
+          description: |
+            In a village siege, a PC who has not encountered any enemies this turn can move one additional zone.

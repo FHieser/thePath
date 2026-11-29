@@ -16,6 +16,7 @@ The village is built on terraced levels ascending a natural hill:
 - **Middle Terrace**: **Community Hearth** - Social center where residents gather for meals, news, and stories
 - **Lower Terrace**: **Old Flame Gatherer Lair** - The old gatherers' quarters, now home only to Donatello the Veteran and his bone dice augury
 - **Base Level**: **Supply Cache** - Storage areas and project coordination center for village improvements
+- **Foot of the Hill**: **Village Defenses** - A log palisade ringing the village, out to where the flame's light ends; the siege is fought here
 - **Connecting Paths**: Switchback trails and stone steps between levels
 
 ### **The Sacred Flame**

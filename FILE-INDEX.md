@@ -245,6 +245,8 @@ Auto-generated index of all tracked, non-gitignored files. Organized by director
 | [the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml](the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml) | Community Hearth — village location card |
 | [the-path-campaign/locations/village-in-the-mist/old-flame-gatherer-lair-card.yaml](the-path-campaign/locations/village-in-the-mist/old-flame-gatherer-lair-card.yaml) | Old Flame Gatherer Lair — village location card (Donatello's bone dice augury) |
 | [the-path-campaign/locations/village-in-the-mist/supply-cache-card.yaml](the-path-campaign/locations/village-in-the-mist/supply-cache-card.yaml) | Supply Cache — village location card |
+| [the-path-campaign/locations/village-in-the-mist/village-defenses-card.yaml](the-path-campaign/locations/village-in-the-mist/village-defenses-card.yaml) | Village Defenses — palisade, siege trigger, Fear cap |
+| [the-path-campaign/locations/village-in-the-mist/levels.yaml](the-path-campaign/locations/village-in-the-mist/levels.yaml) | Village levels (top of the hill first) |
 
 ---
 

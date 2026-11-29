@@ -139,7 +139,8 @@ const CONTENT_INDEX = {
     "sacred-flame-sanctuary-card.yaml",
     "supply-cache-card.yaml",
     "underground-access-card.yaml",
-    "upgrades.yaml"
+    "upgrades.yaml",
+    "village-defenses-card.yaml"
   ],
   "../the-path-campaign/example-path/path-library/": [
     "3.7-the-long-way-round.yaml",
