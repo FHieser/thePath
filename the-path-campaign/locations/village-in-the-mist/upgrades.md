@@ -20,11 +20,6 @@ They are defined by:
   - Time Period: 1 day
   - Required Materials: Mithril Ore
   
-- **Increase Sacred Flame Storage:**:
-  - Time Period: 2 days
-  - Required Materials: Make a traversable path to the stone-works location.
-  - Improvement: The village's flame storage capacity is increased by 2.
-
 - **Underground Access:**:
   - Improvement: Villagers can now access the underground network directly.
   - Provider: Hearth Keeper

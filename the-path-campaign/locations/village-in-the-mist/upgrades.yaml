@@ -1,6 +1,17 @@
 # Village upgrade catalog. Format: path-webapp/VILLAGE-SPEC.md §6.
 # Which upgrades are built in a campaign is stored in that campaign's save on the village page, not here.
 upgrades:
+  # --- Sacred Flame Sanctuary ---
+  - id: mithril-vaults
+    name: Mithril Vaults
+    description: Mithril vaults added to the brazier hold more Flame Essence.
+    target: sacred-flame-sanctuary
+    provider: Brenner
+    requirement: Mithril Ore
+    effects:
+      - { stat: storage, value: 5 }
+
+  # --- Old Flame Gatherer Lair ---
   - id: relic-augury
     name: Relic Augury
     description: An item from the mist is worked into the bone dice ritual, tying the augury more reliably to the mist.

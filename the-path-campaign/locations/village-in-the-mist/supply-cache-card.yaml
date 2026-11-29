@@ -39,12 +39,6 @@ featureQuestions:
   - What past project failure still haunts the community's planning decisions?
 projectExamples:
   villageProjects:
-    - name: Auxiliary Flame Chambers
-      days: 6
-      effect: Increases village Flame Essence storage capacity from 3 to 5 units
-    - name: Flame Essence Purification Workshop
-      days: 10
-      effect: Reduces daily Flame Essence consumption by half (flames only consumed every other day). Requires a quest to discover purification techniques before construction can begin.
     - name: Mobile Flame Stations
       days: 8
       effect: Creates portable flame braziers for temporary Path sanctuaries. Requires specialized quest to obtain flame channeling knowledge.

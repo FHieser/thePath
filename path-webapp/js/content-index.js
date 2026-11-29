@@ -134,6 +134,7 @@ const CONTENT_INDEX = {
   "../the-path-campaign/locations/village-in-the-mist/": [
     "community-hearth-card.yaml",
     "forge-card.yaml",
+    "levels.yaml",
     "old-flame-gatherer-lair-card.yaml",
     "sacred-flame-sanctuary-card.yaml",
     "supply-cache-card.yaml",

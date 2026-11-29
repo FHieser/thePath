@@ -1,0 +1,11 @@
+# Village levels, top of the hill first. Format: path-webapp/VILLAGE-SPEC.md §3.
+# Levels have no names: the page shows "Level n" from the position in this list.
+# Ids are internal; areas reference them (level: l-summit). Never renumber, insert with `after:` instead.
+levels:
+  - { id: l-summit }                    # Level 1: Sacred Flame Sanctuary
+  - { id: l-upper }                     # Level 2: Forge
+  - { id: l-middle }                    # Level 3: Community Hearth
+  - { id: l-lower }                     # Level 4: Old Flame Gatherer Lair
+  - { id: l-base }                      # Level 5: Supply Cache
+  - { id: l-below, underground: true }  # Level 6: Underground Access
+  - { id: l-defenses }                  # Level 7: Village Defenses (surface, outermost)
