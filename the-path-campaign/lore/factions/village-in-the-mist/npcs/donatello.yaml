@@ -1,7 +1,7 @@
 name: Donatello
 faction: village-in-the-mist
 role: Senior Flame Gatherer
-location: Flame Gatherer's Lodge
+location: Old Flame Gatherer Lair
 ancestry: Galapa
 
 appearance:
@@ -26,6 +26,7 @@ wants:
   - Help building cairns at new locations — navigation and memory combined
 
 offers:
+  - Bone dice augury before a new Path (Casting the Bones, see old-flame-gatherer-lair-card.yaml) — and teaches the bones to anyone who asks
   - Path condition reports and expedition planning
   - The ritual: croaking ceremony and mud blessing before expeditions
   - Navigation via cairn network (knows which locations have been visited)
@@ -35,8 +36,9 @@ offers:
 gm_notes:
   - Rituals before everything — no exception. "You think you're ready? Fine. But you're getting the mud."
   - Gruff but caring; tells stories of lost gatherers while carving new tallies, matter-of-factly
-  - Can divine the current Path configuration through ritual (croaking and talisman reading) —
+  - Can divine the current Path configuration through ritual (croaking, talisman reading, and his bone dice) —
     use to give players Path information without a map
+  - He is the last of the old gatherers who still lives in the Lair; the new gatherers come to him for the casting
   - Mock-fights players to test readiness — combat tutorial disguised as character moment
   - The talisman mystery is the major long-term hook: theft, loss, or discovery of which one it is
   - If players study his talisman collection carefully (and he trusts them enough to let them),

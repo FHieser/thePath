@@ -14,7 +14,7 @@ The village is built on terraced levels ascending a natural hill:
 - **Summit**: **Sacred Flame Sanctuary** - The eternal Sacred Flame burns alongside a watchtower, providing protection and hope
 - **Upper Terrace**: **Village Forge** - Smithy using Sacred Flame heat for equipment crafting and repair
 - **Middle Terrace**: **Community Hearth** - Social center where residents gather for meals, news, and stories
-- **Lower Terrace**: **Flame Gatherer's Lodge** - Rough quarters where expedition teams plan dangerous flame-gathering missions
+- **Lower Terrace**: **Old Flame Gatherer Lair** - The old gatherers' quarters, now home only to Donatello the Veteran and his bone dice augury
 - **Base Level**: **Supply Cache** - Storage areas and project coordination center for village improvements
 - **Connecting Paths**: Switchback trails and stone steps between levels
 
@@ -133,7 +133,7 @@ Services can be paid for through:
 - **Knowledge**: Metalworking techniques, equipment durability, specialized crafting
 - **Personality**: Skilled artisan, practical, takes pride in quality work
 
-#### **Senior Flame Gatherer** *(Flame Gatherer's Lodge)*
+#### **Donatello, the Veteran** *(Old Flame Gatherer Lair)*
 - **Role**: Coordinates dangerous expedition teams and survival knowledge
 - **Services**: Path condition reports, veteran's advice, emergency expedition planning
 - **Knowledge**: Path dangers, Mist activity, expedition survival techniques

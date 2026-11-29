@@ -1,5 +1,7 @@
 # Upgrades
 
+> Being migrated to `upgrades.yaml` (format: `path-webapp/VILLAGE-SPEC.md`). Entries move there one by one; this file is deleted once it's empty.
+
 These are the upgrades that can be applied to the village in the mist.
 They are defined by:
 - Name: A short name for the upgrade
@@ -22,12 +24,6 @@ They are defined by:
   - Time Period: 2 days
   - Required Materials: Make a traversable path to the stone-works location.
   - Improvement: The village's flame storage capacity is increased by 2.
-
-- **Better Path Reconnaissance:**:
-  - Improvement: The Path Reader can now read the village's path more effectively. Improve the Die Size for the path reconnaissance roll by 1 Size.
-  - Provider: Path Reader
-  - Time Period: 3 days
-  - Required Materials: A item linked deeply to the mist.
 
 - **Underground Access:**:
   - Improvement: Villagers can now access the underground network directly.

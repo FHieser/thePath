@@ -238,11 +238,12 @@ Auto-generated index of all tracked, non-gitignored files. Organized by director
 | File | Description |
 |------|-------------|
 | [the-path-campaign/locations/village-in-the-mist/village-overview.md](the-path-campaign/locations/village-in-the-mist/village-overview.md) | Village overview, layout, and narrative context |
-| [the-path-campaign/locations/village-in-the-mist/upgrades.md](the-path-campaign/locations/village-in-the-mist/upgrades.md) | Village upgrade options and costs |
+| [the-path-campaign/locations/village-in-the-mist/upgrades.yaml](the-path-campaign/locations/village-in-the-mist/upgrades.yaml) | Village upgrade catalog (format: path-webapp/VILLAGE-SPEC.md) |
+| [the-path-campaign/locations/village-in-the-mist/upgrades.md](the-path-campaign/locations/village-in-the-mist/upgrades.md) | Old upgrade list, being migrated to upgrades.yaml |
 | [the-path-campaign/locations/village-in-the-mist/sacred-flame-sanctuary-card.yaml](the-path-campaign/locations/village-in-the-mist/sacred-flame-sanctuary-card.yaml) | Sacred Flame Sanctuary — village location card |
 | [the-path-campaign/locations/village-in-the-mist/forge-card.yaml](the-path-campaign/locations/village-in-the-mist/forge-card.yaml) | Forge — village location card |
 | [the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml](the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml) | Community Hearth — village location card |
-| [the-path-campaign/locations/village-in-the-mist/flame-gatherers-lodge-card.yaml](the-path-campaign/locations/village-in-the-mist/flame-gatherers-lodge-card.yaml) | Flame Gatherer's Lodge — village location card |
+| [the-path-campaign/locations/village-in-the-mist/old-flame-gatherer-lair-card.yaml](the-path-campaign/locations/village-in-the-mist/old-flame-gatherer-lair-card.yaml) | Old Flame Gatherer Lair — village location card (Donatello's bone dice augury) |
 | [the-path-campaign/locations/village-in-the-mist/supply-cache-card.yaml](the-path-campaign/locations/village-in-the-mist/supply-cache-card.yaml) | Supply Cache — village location card |
 
 ---

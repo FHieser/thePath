@@ -1,0 +1,22 @@
+name: Old Flame Gatherer Lair
+icon: 🏮
+level: l-lower
+description: |
+  Once the quarters of the village's flame gatherers. Most of them died or vanished in the mist.
+  Only Donatello the Veteran still lives here. His survival knowledge and his bone dice augury
+  help the new flame gatherers on their way.
+stats:
+  foresight: { label: Foresight, value: "1d6" }
+  omens: { label: Omens, value: "1d3" }
+features:
+  - id: casting-the-bones
+    name: Casting the Bones
+    main: true
+    type: Passive
+    when: dawn
+    description: |
+      Before the party sets out on a new Path, Donatello casts his bone dice.
+      - **Foresight:** roll {foresight}. For each point, the players flip a face-down card that is adjacent to a face-up card.
+      - **Omens:** roll {omens}. For each omen, the players pick any card and Donatello describes it in about three sentences: a feature, a danger, or something else waiting there.
+
+      Donatello teaches the bones to anyone who asks. A PC who has learned them may cast the dice in his place.

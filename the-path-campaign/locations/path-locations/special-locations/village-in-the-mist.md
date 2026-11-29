@@ -11,7 +11,7 @@ _A fortified village protected by a Sacred Flame, serving as the primary safe ha
 
 ## CENTRAL HUB
 
-The village serves as the primary staging point for all Path expeditions. The Sacred Flame at its heart keeps the corrupting mist at bay—this location always remains Stable and cannot disappear between sessions. Mist adversaries cannot enter the village, and resting here does not grant Mist tokens. Characters can cleanse accumulated corruption: Short Rest removes 1d4 + Tier Mist tokens, Long Rest removes ALL Mist tokens. The village contains essential facilities including a forge, community hearth, supply cache, and Flame Gatherer's Lodge where NPCs offer trade, quests, and information about the surrounding lands.
+The village serves as the primary staging point for all Path expeditions. The Sacred Flame at its heart keeps the corrupting mist at bay—this location always remains Stable and cannot disappear between sessions. Mist adversaries cannot enter the village, and resting here does not grant Mist tokens. Characters can cleanse accumulated corruption: Short Rest removes 1d4 + Tier Mist tokens, Long Rest removes ALL Mist tokens. The village contains essential facilities including a forge, community hearth, supply cache, and Old Flame Gatherer Lair where NPCs offer trade, quests, and information about the surrounding lands.
 
 _Every expedition into the mist begins and ends here. The village is both sanctuary and staging ground._
 

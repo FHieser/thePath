@@ -11,6 +11,11 @@ const CONTENT_INDEX = {
     "blood-fern-predator.yaml",
     "eeligator.yaml"
   ],
+  "../the-path-campaign/adversaries/beasts/ironteeth/": [
+    "ironfang.yaml",
+    "ironmaw.yaml",
+    "ironshade.yaml"
+  ],
   "../the-path-campaign/adversaries/mist/": [
     "fallen-lord.yaml",
     "ghost-fish.yaml",
@@ -68,8 +73,10 @@ const CONTENT_INDEX = {
     "coldspire-keep.yaml",
     "dark-forest.yaml",
     "devils-rock.yaml",
+    "eisenwald.yaml",
     "forest-refuge.yaml",
     "hanging-gardens.yaml",
+    "hibernia.yaml",
     "highland-circle.yaml",
     "highland-creek.yaml",
     "highland-watch.yaml",
@@ -110,7 +117,8 @@ const CONTENT_INDEX = {
     "red-cellar.yaml",
     "reed-marsh-caverns.yaml",
     "sacred-underground.yaml",
-    "sanctum-line.yaml"
+    "sanctum-line.yaml",
+    "sporerain-bridge.yaml"
   ],
   "../the-path-campaign/locations/path-locations/starfall-city/": [
     "council-hall.yaml",
@@ -125,11 +133,12 @@ const CONTENT_INDEX = {
   ],
   "../the-path-campaign/locations/village-in-the-mist/": [
     "community-hearth-card.yaml",
-    "flame-gatherers-lodge-card.yaml",
     "forge-card.yaml",
+    "old-flame-gatherer-lair-card.yaml",
     "sacred-flame-sanctuary-card.yaml",
     "supply-cache-card.yaml",
-    "underground-access-card.yaml"
+    "underground-access-card.yaml",
+    "upgrades.yaml"
   ],
   "../the-path-campaign/example-path/path-library/": [
     "3.7-the-long-way-round.yaml",
@@ -146,9 +155,11 @@ const CONTENT_INDEX = {
     "needle-descent.yaml",
     "new-ways.yaml",
     "plague-march.yaml",
+    "spore-descent.yaml",
     "wetlands.yaml"
   ],
   "../the-path-campaign/lore/events/": [
+    "apotheosis.yaml",
     "dont-wake-the-beast.yaml",
     "guardian-projection.yaml",
     "in-the-eye-of-the-titan.yaml",

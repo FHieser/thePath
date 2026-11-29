@@ -19,7 +19,9 @@ async function loadLocations() {
         try {
           const response = await fetch(`${folderPath}${filename}`);
           if (response.ok) {
-            loaded[id] = jsyaml.load(await response.text());
+            const data = jsyaml.load(await response.text());
+            // Skip catalog files that share a folder with locations (village upgrades.yaml, levels.yaml).
+            if (data && data.name) loaded[id] = data;
           }
         } catch (e) {
           console.warn(`Failed to load ${filename}:`, e);

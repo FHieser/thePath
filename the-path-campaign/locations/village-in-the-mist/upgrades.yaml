@@ -1,0 +1,13 @@
+# Village upgrade catalog. Format: path-webapp/VILLAGE-SPEC.md §6.
+# Which upgrades are built in a campaign is stored in that campaign's save on the village page, not here.
+upgrades:
+  - id: relic-augury
+    name: Relic Augury
+    description: An item from the mist is worked into the bone dice ritual, tying the augury more reliably to the mist.
+    target: old-flame-gatherer-lair
+    provider: Donatello
+    requirement: |
+      An item linked deeply to the mist. Example: a central part of one of the Leviathans in the mist (the Eye of the Pale Shell Drifter).
+    effects:
+      - { stat: foresight, value: "1d3+3" }
+      - { stat: omens, value: "1d2+1" }
