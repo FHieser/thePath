@@ -137,7 +137,7 @@ const CONTENT_INDEX = {
     "levels.yaml",
     "old-flame-gatherer-lair-card.yaml",
     "sacred-flame-sanctuary-card.yaml",
-    "supply-cache-card.yaml",
+    "salvage-yard-card.yaml",
     "underground-access-card.yaml",
     "upgrades.yaml",
     "village-defenses-card.yaml"

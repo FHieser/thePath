@@ -15,7 +15,7 @@ The village is built on terraced levels ascending a natural hill:
 - **Upper Terrace**: **Village Forge** - Smithy using Sacred Flame heat for equipment crafting and repair
 - **Middle Terrace**: **Community Hearth** - Social center where residents gather for meals, news, and stories
 - **Lower Terrace**: **Old Flame Gatherer Lair** - The old gatherers' quarters, now home only to Donatello the Veteran and his bone dice augury
-- **Base Level**: **Supply Cache** - Storage areas and project coordination center for village improvements
+- **Base Level**: **Salvage Yard** - Nix's heap of crates and salvage, and the village's trade post
 - **Foot of the Hill**: **Village Defenses** - A log palisade ringing the village, out to where the flame's light ends; the siege is fought here
 - **Connecting Paths**: Switchback trails and stone steps between levels
 
@@ -154,7 +154,7 @@ Services can be paid for through:
 
 ## **Village Project System**
 
-The village can be expanded through ongoing improvement projects coordinated at the **Supply Cache**. These include both community-driven village projects that advance automatically each day, and PC-driven Path security projects that enhance travel safety. See the Supply Cache location card for detailed project mechanics and examples.
+The village grows through upgrades. Each area card lists what can be built there; the catalog is `upgrades.yaml`, and the village page tracks which upgrades are available, in progress or built (see `path-webapp/VILLAGE-SPEC.md`).
 
 ---
 

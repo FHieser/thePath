@@ -6,6 +6,6 @@ levels:
   - { id: l-upper }                     # Level 2: Forge
   - { id: l-middle }                    # Level 3: Community Hearth
   - { id: l-lower }                     # Level 4: Old Flame Gatherer Lair
-  - { id: l-base }                      # Level 5: Supply Cache
+  - { id: l-base }                      # Level 5: Salvage Yard
   - { id: l-below, underground: true }  # Level 6: Underground Access
   - { id: l-defenses }                  # Level 7: Village Defenses (surface, outermost)
