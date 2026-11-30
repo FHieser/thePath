@@ -1,4 +1,4 @@
-# Village layout, top of the hill first. Format: path-webapp/VILLAGE-SPEC.md §3.
+# Village layout, top of the hill first. Shown on the village page (path-webapp/village.html).
 # Each entry is an area id (the card's filename without -card.yaml). Its position is its level:
 # the page shows "Level 1, 2, …" from this order. Living places and extra areas join a level
 # with `beside: <area id>` on their own card. Insert a new level by inserting an area here.

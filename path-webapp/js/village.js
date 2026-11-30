@@ -1,5 +1,5 @@
 // Village page — GM tracker for the Village in the Mist.
-// Spec: path-webapp/VILLAGE-SPEC.md. Catalog: the-path-campaign/locations/village-in-the-mist/.
+// Catalog: the-path-campaign/locations/village-in-the-mist/ (area cards, layout.yaml, upgrades.yaml).
 // Live data (day, upgrade status, extensions, log) is stored per campaign in localStorage.
 
 const VILLAGE_DIR = '../the-path-campaign/locations/village-in-the-mist/';
@@ -336,11 +336,11 @@ function renderStrip() {
   const inProgress = Object.values(M.upgrades).filter(u => statusOf(u.id) === 'progress');
   $('status-strip').innerHTML = `
     <span class="phase-badge" title="${phaseLabel(st.phase)}">${st.phase === 'dawn' ? '☀' : '🌙'}</span>
-    <span class="day-display">Day ${st.day} <span class="phase">· ${phaseLabel(st.phase)}</span></span>
+    <button class="day-display day-btn" data-action="set-day" title="Set a specific day">Day ${st.day} <span class="phase">· ${phaseLabel(st.phase)}</span> <span class="day-edit">✎</span></button>
     <span class="strip-spacer"></span>
     <div class="strip-actions">
       <button class="btn btn-primary" data-action="advance">Advance → ${st.phase === 'dawn' ? 'Dusk' : 'Dawn'}</button>
-      <button class="btn" data-action="undo"${st.snapshots.length ? '' : ' disabled'} title="Undo the last advance">Undo</button>
+      <button class="btn" data-action="undo"${st.snapshots.length ? '' : ' disabled'} title="Undo the last change to the day">Undo</button>
     </div>
     <div class="building-line">${inProgress.length
       ? `In progress: ${inProgress.map(u => `<b>${esc(u.name)}</b>`).join(' · ')}`
@@ -548,18 +548,59 @@ function setupSpy() {
 // Actions
 // ---------------------------------------------------------------------------
 
-function advance() {
+// Snapshot before every change to the day, so Undo can step back.
+function snapshot() {
   const st = save.state;
   const snap = clone({ ...st, snapshots: [] });
   delete snap.snapshots;
   st.snapshots.push(snap);
   if (st.snapshots.length > MAX_SNAPSHOTS) st.snapshots.shift();
+}
+
+function advance() {
+  const st = save.state;
+  snapshot();
   if (st.phase === 'dawn') st.phase = 'dusk';
   else { st.phase = 'dawn'; st.day += 1; }
   st.checks = {};
   compute();
   const n = checklistItems().length;
   addLog(`Advanced to ${phaseLabel(st.phase)}. ${n} reminder${n === 1 ? '' : 's'}.`);
+  commit();
+}
+
+function openSetDay() {
+  const st = save.state;
+  const dlg = $('host-dialog');
+  dlg.innerHTML = `
+    <div class="path-modal-header"><h3>Set day</h3><button class="modal-close" data-action="close-dialog">&times;</button></div>
+    <div class="vz-row-grid">
+      <label class="vz-field"><span>Day</span><input class="vz-input" id="set-day-number" type="number" min="1" step="1" value="${st.day}"></label>
+      <label class="vz-field"><span>Phase</span><select class="vz-select" id="set-day-phase">
+        <option value="dawn"${st.phase === 'dawn' ? ' selected' : ''}>☀ Dawn</option>
+        <option value="dusk"${st.phase === 'dusk' ? ' selected' : ''}>🌙 Dusk</option></select></label>
+    </div>
+    <p class="vz-hint" style="margin-top:.6rem">Nothing else changes: no reminders are skipped or replayed. Undo steps back to the previous day.</p>
+    <div class="modal-footer"><div class="footer-left"></div><div class="footer-right">
+      <button class="btn" data-action="close-dialog">Cancel</button>
+      <button class="btn btn-primary" data-action="confirm-set-day">Set day</button></div></div>`;
+  dlg.showModal();
+  $('set-day-number').select();
+}
+
+function setDay() {
+  const day = Math.floor(Number($('set-day-number').value));
+  const phase = $('set-day-phase').value === 'dusk' ? 'dusk' : 'dawn';
+  if (!Number.isFinite(day) || day < 1) { alert('Please enter a day of 1 or more.'); return; }
+  $('host-dialog').close();
+  const st = save.state;
+  if (day === st.day && phase === st.phase) return;
+  snapshot();
+  const from = `Day ${st.day} · ${phaseLabel(st.phase)}`;
+  st.day = day;
+  st.phase = phase;
+  st.checks = {};
+  addLog(`Day set by hand (was ${from}).`);
   commit();
 }
 
@@ -650,7 +691,7 @@ function importSave(file) {
 
 function exportExtensionsYaml() {
   const ex = save.extensions;
-  const parts = ['# Village extensions made in the browser. Format: path-webapp/VILLAGE-SPEC.md'];
+  const parts = ['# Village extensions made in the browser, in the same format as the files in village-in-the-mist/'];
   for (const [id, a] of Object.entries(ex.areas)) parts.push(`# --- ${id}-card.yaml ---\n${jsyaml.dump(a, { lineWidth: 120 })}`);
   const ups = Object.values(ex.upgrades);
   if (ups.length) parts.push(`# --- add to upgrades.yaml ---\n${jsyaml.dump({ upgrades: ups }, { lineWidth: 120 })}`);
@@ -719,6 +760,8 @@ document.addEventListener('click', e => {
   switch (el.dataset.action) {
     case 'advance': advance(); break;
     case 'undo': undo(); break;
+    case 'set-day': openSetDay(); break;
+    case 'confirm-set-day': setDay(); break;
     case 'export': exportSave(); break;
     case 'import': $('import-file').click(); break;
     case 'export-yaml': exportExtensionsYaml(); break;

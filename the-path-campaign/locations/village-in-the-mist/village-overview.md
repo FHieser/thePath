@@ -154,7 +154,7 @@ Services can be paid for through:
 
 ## **Village Project System**
 
-The village grows through upgrades. Each area card lists what can be built there; the catalog is `upgrades.yaml`, and the village page tracks which upgrades are available, in progress or built (see `path-webapp/VILLAGE-SPEC.md`).
+The village grows through upgrades. Each area card lists what can be built there; the catalog is `upgrades.yaml`, and the village page tracks which upgrades are available, in progress or built (`path-webapp/village.html`).
 
 ---
 

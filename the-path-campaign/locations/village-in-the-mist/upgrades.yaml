@@ -1,4 +1,4 @@
-# Village upgrade catalog. Format: path-webapp/VILLAGE-SPEC.md §6.
+# Village upgrade catalog. Shown on the village page (path-webapp/village.html).
 # Which upgrades are built in a campaign is stored in that campaign's save on the village page, not here.
 upgrades:
   # --- Sacred Flame Sanctuary ---

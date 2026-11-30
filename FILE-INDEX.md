@@ -239,7 +239,7 @@ Auto-generated index of all tracked, non-gitignored files. Organized by director
 | File | Description |
 |------|-------------|
 | [the-path-campaign/locations/village-in-the-mist/village-overview.md](the-path-campaign/locations/village-in-the-mist/village-overview.md) | Village overview, layout, and narrative context |
-| [the-path-campaign/locations/village-in-the-mist/upgrades.yaml](the-path-campaign/locations/village-in-the-mist/upgrades.yaml) | Village upgrade catalog (format: path-webapp/VILLAGE-SPEC.md) |
+| [the-path-campaign/locations/village-in-the-mist/upgrades.yaml](the-path-campaign/locations/village-in-the-mist/upgrades.yaml) | Village upgrade catalog (shown on the village page) |
 | [the-path-campaign/locations/village-in-the-mist/sacred-flame-sanctuary-card.yaml](the-path-campaign/locations/village-in-the-mist/sacred-flame-sanctuary-card.yaml) | Sacred Flame Sanctuary — village location card |
 | [the-path-campaign/locations/village-in-the-mist/forge-card.yaml](the-path-campaign/locations/village-in-the-mist/forge-card.yaml) | Forge — village location card |
 | [the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml](the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml) | Community Hearth — village location card |

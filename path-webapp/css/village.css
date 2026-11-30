@@ -1,4 +1,4 @@
-/* Village page (village.html). Layout agreed in VILLAGE-SPEC.md §11. Uses the tokens from styles.css. */
+/* Village page (village.html). Uses the tokens from styles.css. */
 
 html { scroll-behavior: smooth; }
 .village-page .container { max-width: 1320px; }
@@ -69,6 +69,10 @@ html { scroll-behavior: smooth; }
 }
 .day-display { font-size: 1.15rem; font-weight: 900; color: var(--accent-amber); white-space: nowrap; }
 .day-display .phase { font-weight: 300; color: var(--text-light); }
+.day-btn { background: none; border: 1px solid transparent; border-radius: .2rem; padding: .1rem .35rem; cursor: pointer; font-family: inherit; }
+.day-btn:hover { border-color: var(--primary-blue); }
+.day-edit { font-size: .75rem; opacity: 0; transition: opacity .15s; }
+.day-btn:hover .day-edit { opacity: .7; }
 .strip-spacer { flex: 1; }
 .strip-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
 .building-line { flex-basis: 100%; font-size: .8rem; opacity: .8; }

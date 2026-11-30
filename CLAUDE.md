@@ -16,7 +16,7 @@ This is "The Path" - a custom Daggerheart RPG campaign frame featuring a mist-sh
     - `path-locations/underground-locations/` - 15 underground environment files
     - `path-locations/starfall-city/` - 9 location files for the Starfall City sub-area (Craftsmen's Ward, Sealed District, Council Hall, etc.)
     - `path-locations/special-locations/` - Non-standard locations (Vanishing Mist, Village in the Mist overview)
-    - `village-in-the-mist/` - Central hub: 7 location cards (incl. `undergate-card.yaml`, `village-defenses-card.yaml`) plus `layout.yaml` (level order) and `upgrades.yaml` (format: `path-webapp/VILLAGE-SPEC.md`), and `village-overview.md`
+    - `village-in-the-mist/` - Central hub: 7 location cards (incl. `undergate-card.yaml`, `village-defenses-card.yaml`) plus `layout.yaml` (level order) and `upgrades.yaml` (rendered by `path-webapp/village.html` / `js/village.js`), and `village-overview.md`
   - `items/` - Equipment and item catalogs (`items.yaml`, `starfall-crystals.yaml`, `rune-stones.yaml` — small runes and their blood-ritual charging, shown on `rune-stones.html`)
   - `adversaries/` - Custom adversaries organized by type: `mist/`, `beasts/`, `siege/`, `crystal-plague/`, `spider-queen/`, `the-croak/`, `antagonists/`
   - `lore/` - Campaign lore and worldbuilding
