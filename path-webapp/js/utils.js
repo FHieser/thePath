@@ -23,6 +23,7 @@ const LOCATION_FOLDERS = [
   { path: '../the-path-campaign/locations/path-locations/surface-locations/',    type: 'surface' },
   { path: '../the-path-campaign/locations/path-locations/underground-locations/', type: 'underground' },
   { path: '../the-path-campaign/locations/path-locations/starfall-city/',         type: 'starfall-city' },
+  { path: '../the-path-campaign/locations/path-locations/special-locations/',     type: 'special' },
   { path: '../the-path-campaign/locations/village-in-the-mist/',                  type: 'village' },
 ];
 
