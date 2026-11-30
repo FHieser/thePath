@@ -43,6 +43,18 @@ html { scroll-behavior: smooth; }
     .status-strip { top: 2.6rem !important; }
 }
 
+/* ===== toolbar: campaign, data, create (not part of the day cycle) ===== */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .6rem; padding: .35rem .1rem; border-bottom: 1px dashed rgba(17,68,102,.9); }
+.toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.toolbar-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; opacity: .55; }
+.toolbar-sep { width: 1px; height: 1.4rem; background: rgba(17,68,102,.9); margin: 0 .35rem; }
+.create-btn {
+    background: linear-gradient(135deg, #4a6b52, #35503b); border: 1px solid #6f9a78; color: #f1f7f2;
+    font-weight: 700; letter-spacing: .03em; padding: .45rem 1.1rem; border-radius: 1.2rem;
+    box-shadow: 0 0 10px rgba(74,107,82,.45);
+}
+.create-btn:hover { background: linear-gradient(135deg, #5a8064, #40604a); box-shadow: 0 0 14px rgba(111,154,120,.6); }
+
 /* ===== status strip ===== */
 .status-strip {
     position: sticky; top: 0; z-index: 50;
@@ -51,7 +63,7 @@ html { scroll-behavior: smooth; }
     border: .15rem solid var(--primary-blue); border-radius: .2rem; padding: .5rem .75rem; margin-bottom: .75rem;
 }
 .campaign-box { display: flex; align-items: center; gap: .25rem; }
-.status-strip select, .vz-input, .vz-select, .vz-textarea {
+.toolbar select, .vz-input, .vz-select, .vz-textarea {
     background: var(--bg-dark); color: var(--text-light); border: 1px solid var(--primary-blue);
     border-radius: .2rem; padding: .25rem .4rem; font-family: inherit; font-size: .85rem;
 }
@@ -160,7 +172,6 @@ html { scroll-behavior: smooth; }
 .area-card.dwelling h3 { font-size: 1rem; color: var(--text-light); }
 .dwell-tag { display: inline-block; font-size: .7rem; border: 1px solid #5a7a8a; border-radius: 1rem; padding: .05rem .55rem; margin-top: .2rem; }
 .notes-box { white-space: pre-wrap; margin-top: .6rem; background: rgba(0,0,0,.25); border: 1px solid var(--primary-blue); border-radius: .2rem; padding: .4rem; font-size: .85rem; }
-.notes-box.empty { opacity: .45; font-style: italic; }
 .notes-label { display: block; font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; opacity: .6; margin-bottom: .15rem; }
 .area-card.unbuilt { border-style: dashed; }
 .area-card.unbuilt .area-rules { opacity: .5; }

@@ -274,6 +274,7 @@ function render() {
   document.body.classList.toggle('phase-dawn', save.state.phase === 'dawn');
   document.body.classList.toggle('phase-dusk', save.state.phase === 'dusk');
   renderSidebar();
+  renderToolbar();
   renderStrip();
   renderChecklist();
   renderLevels();
@@ -308,27 +309,38 @@ function renderSidebar() {
   $('level-bar').innerHTML = h;
 }
 
-function renderStrip() {
-  const st = save.state;
+// Toolbar: campaign and data management, plus Create. Not tied to the day cycle.
+function renderToolbar() {
   const options = campaigns.list.map(n => `<option value="${attr(n)}"${n === campaigns.current ? ' selected' : ''}>${esc(n)}</option>`).join('')
     + '<option value="__new">+ New campaign…</option>';
+  $('toolbar').innerHTML = `
+    <div class="toolbar-group">
+      <span class="toolbar-label">Campaign</span>
+      <div class="campaign-box">
+        <select id="campaign-select" aria-label="Campaign">${options}</select>
+        <button class="icon-btn" data-action="rename-campaign" title="Rename campaign">✎</button>
+        <button class="icon-btn" data-action="delete-campaign" title="Delete campaign">🗑</button>
+      </div>
+      <span class="toolbar-sep"></span>
+      <span class="toolbar-label">Data</span>
+      <button class="btn btn-sm" data-action="export" title="Download this campaign as a JSON file">⭳ Export</button>
+      <button class="btn btn-sm" data-action="import" title="Load a campaign from a JSON file">⭱ Import</button>
+      <button class="btn btn-sm" data-action="export-yaml" title="Download browser-made content as YAML for the repo">Extensions → YAML</button>
+    </div>
+    <button class="btn create-btn" data-action="create">＋ Create</button>`;
+}
+
+// Status strip: only the day cycle.
+function renderStrip() {
+  const st = save.state;
   const inProgress = Object.values(M.upgrades).filter(u => statusOf(u.id) === 'progress');
   $('status-strip').innerHTML = `
-    <div class="campaign-box">
-      <select id="campaign-select" aria-label="Campaign">${options}</select>
-      <button class="icon-btn" data-action="rename-campaign" title="Rename campaign">✎</button>
-      <button class="icon-btn" data-action="delete-campaign" title="Delete campaign">🗑</button>
-    </div>
     <span class="phase-badge" title="${phaseLabel(st.phase)}">${st.phase === 'dawn' ? '☀' : '🌙'}</span>
     <span class="day-display">Day ${st.day} <span class="phase">· ${phaseLabel(st.phase)}</span></span>
     <span class="strip-spacer"></span>
     <div class="strip-actions">
       <button class="btn btn-primary" data-action="advance">Advance → ${st.phase === 'dawn' ? 'Dusk' : 'Dawn'}</button>
       <button class="btn" data-action="undo"${st.snapshots.length ? '' : ' disabled'} title="Undo the last advance">Undo</button>
-      <button class="btn" data-action="export">Export</button>
-      <button class="btn" data-action="import">Import</button>
-      <button class="btn" data-action="export-yaml" title="Download browser-made content as YAML for the repo">Extensions → YAML</button>
-      <button class="btn btn-primary" data-action="create">+ Create</button>
     </div>
     <div class="building-line">${inProgress.length
       ? `In progress: ${inProgress.map(u => `<b>${esc(u.name)}</b>`).join(' · ')}`
@@ -430,10 +442,8 @@ function renderArea(id) {
       ${featureBody(item)}</div>`).join('')}</div>`;
   }
   left += '</div>';
-  if (dwelling) {
-    left += a.notes
-      ? `<div class="notes-box"><span class="notes-label">Notes</span>${esc(String(a.notes).trim())}</div>`
-      : '<div class="notes-box empty">No notes yet.</div>';
+  if (dwelling && String(a.notes || '').trim()) {
+    left += `<div class="notes-box"><span class="notes-label">Notes</span>${esc(String(a.notes).trim())}</div>`;
   }
 
   const ups = M.upgradesAt[id] || [];
@@ -659,8 +669,8 @@ function switchCampaign(name) {
 
 function newCampaign() {
   const name = (prompt('Name of the new campaign:') || '').trim();
-  if (!name) { renderStrip(); return; }
-  if (campaigns.list.includes(name)) { alert('A campaign with this name already exists.'); renderStrip(); return; }
+  if (!name) { renderToolbar(); return; }
+  if (campaigns.list.includes(name)) { alert('A campaign with this name already exists.'); renderToolbar(); return; }
   persist();
   campaigns.list.push(name);
   campaigns.current = name;
