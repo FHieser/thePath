@@ -198,7 +198,7 @@
             // Transform internal location links to webapp URLs:
             //   ./surface-locations/name.md   → location.html?id=name
             //   ./underground-locations/name.yaml → location.html?id=name
-            //   ./special-locations/name.md   → location.html?id=name
+            //   ./special-locations/name.yaml → location.html?id=name
             md = md.replace(
                 /\(\.\/(?:surface|underground|special)-locations\/([^)]+?)(?:\.md|\.yaml)\)/g,
                 (_, name) => `(location.html?id=${name})`

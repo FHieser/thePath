@@ -77,9 +77,9 @@ _Complete reference for all locations in the Path Network system_
 
 | Assigned | Ready | Location                                                          | Description                                                  |
 | -------- | ----- | ----------------------------------------------------------------- | ------------------------------------------------------------ |
-| ☑        | ☑     | [Village in the Mist](./special-locations/village-in-the-mist.md) | Central safe haven protected by Sacred Flame                 |
-| ☑        | ☑     | [Vanishing Mist](./special-locations/vanishing-mist.md)           | Impenetrable mist that claims travelers between destinations |
-| ☑        | ☑     | [Underground Access](../village-in-the-mist/underground-access-card.yaml) | Village shaft connecting directly to the Copper Rust Clan rail network |
+| ☑        | ☑     | [Village in the Mist](./special-locations/village-in-the-mist.yaml) | Central safe haven protected by Sacred Flame                 |
+| ☑        | ☑     | [Vanishing Mist](./special-locations/vanishing-mist.yaml)           | Impenetrable mist that claims travelers between destinations |
+| ☑        | ☑     | [The Undergate](./special-locations/the-undergate.yaml) | Bottom of the village shaft, directly under the Village in the Mist; leads into the underground |
 
 ---
 
@@ -101,7 +101,7 @@ _Physical card mappings for location representation during play. Select cards ba
 | IV The Emperor        | Hibernia             |
 | V The Hierophant      | The Giant Walls      |
 | VI The Lovers         | Misty Waters         |
-| VII The Chariot       | Underground Access   |
+| VII The Chariot       | The Undergate        |
 | VIII Strength         | The Fallen Star      |
 | IX The Hermit         |                      |
 | X Wheel of Fortune    | Village in the Mist  |

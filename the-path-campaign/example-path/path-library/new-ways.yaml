@@ -24,7 +24,7 @@ gridSurface:
   "5,3": devils-rock
 
 gridUnderground:
-  "0,2": { location: underground-access-card, modifiers: [Stable] }
+  "0,2": { location: the-undergate, modifiers: [Stable] }
   "1,0": black-beach
   "2,0": fungal-depths
   "1,1": black-falls

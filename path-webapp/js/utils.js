@@ -228,12 +228,11 @@ function soundtrackLinks(soundtracks) {
 /**
  * Resolve location ids to what a path grid needs for each cell: the physical
  * card that represents it and the location's own modifiers. Reads each
- * location's own `tarotCard` and `modifiers` fields;
- * the two special locations are Markdown rather than YAML, so their
- * "**Tarot Card:**" line is read instead (those carry no modifier block).
+ * location's own `tarotCard` and `modifiers` fields. Special locations
+ * (Village in the Mist, The Undergate, Vanishing Mist) are YAML cards in
+ * their own LOCATION_FOLDERS entry, so they resolve like any other location.
  * Returns id -> { name, card, modifiers }, leaving out ids it can't resolve.
  */
-const SPECIAL_LOCATIONS_URL = '../the-path-campaign/locations/path-locations/special-locations/';
 
 async function loadLocationGridInfo(ids) {
   const info = {};
@@ -258,15 +257,7 @@ async function loadLocationGridInfo(ids) {
         // Try the next folder.
       }
     }
-    try {
-      const response = await fetch(`${SPECIAL_LOCATIONS_URL}${id}.md`);
-      if (!response.ok) return;
-      const text = await response.text();
-      const card = text.match(/\*\*Tarot Card:\*\*\s*(.+)/);
-      if (card) info[id] = { card: card[1].trim() };
-    } catch (e) {
-      // Leave the id out; callers fall back to showing no tooltip.
-    }
+    // Not found in any folder: leave the id out; callers show no tooltip.
   }));
 
   return info;

@@ -1,0 +1,19 @@
+name: Village in the Mist
+tarotCard:
+  type: Major
+  number: 10
+soundtracks:
+  - name: Village
+    url: https://www.youtube.com/watch?v=rJ90ljliEzU
+description: |
+  A village on a hill, protected by a Sacred Flame. Every expedition into the mist begins and ends here.
+modifiers:
+  - name: Stable
+  - name: Flame-Touched
+  - name: Inhabited
+features:
+  - name: Village in the Mist
+    type: Passive
+    link: village.html
+    description: |
+      This is the position of the Village in the Mist. See Village in the Mist for further info.

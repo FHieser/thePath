@@ -24,7 +24,7 @@ gridSurface:
   "2,-1": { location: mantaray-tree, modifiers: [Stable] }
 
 gridUnderground:
-  "0,2": { location: underground-access-card, modifiers: [Stable] }
+  "0,2": { location: the-undergate, modifiers: [Stable] }
   "1,2": outer-mine-line
   "2,2": deep-station
   "3,2": sanctum-line

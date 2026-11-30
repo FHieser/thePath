@@ -33,6 +33,8 @@ async function loadLocations() {
 
         allLocations = {};
         for (const { path: folderPath, type: folderType } of LOCATION_FOLDERS) {
+            // Village areas live on the village page; the village itself is the special Path card.
+            if (folderType === 'village') continue;
             const filenames = await discoverYamlFiles(folderPath);
             for (const filename of filenames) {
                 if (filename.includes('template') || filename.includes('mechanics')) continue;

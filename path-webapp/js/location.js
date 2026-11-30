@@ -190,6 +190,7 @@ async function displayLocation(loc) {
                             <span class="feature-type ${f.type.toLowerCase().replace(/[^a-z0-9]/g, '-')}">${f.type}</span>
                         </div>
                         <div style="margin: 0.25rem 0; font-size: 0.9rem;">${formatDescription(f.description)}</div>
+                        ${f.link ? `<div style="font-size: 0.85rem;"><a href="${escapeHtml(f.link)}">→ Open ${escapeHtml(f.link.replace('.html', '').replace(/-/g, ' '))} page</a></div>` : ''}
                         ${f.questions ? `<div class="feature-questions">${formatDescription(f.questions)}</div>` : ''}
                     </div>
                 `).join('')}

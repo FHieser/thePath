@@ -30,4 +30,4 @@ gridUnderground:
   "5,0": sacred-underground
   "0,1": black-falls
   "5,1": needle-tunnels
-  "0,2": { location: underground-access-card, modifiers: [Stable] }
+  "0,2": { location: the-undergate, modifiers: [Stable] }

@@ -28,7 +28,7 @@ gridSurface:
 gridUnderground:
   "5,0": { location: reed-marsh-caverns, modifiers: [Mushroom Circle] }
   "2,1": crystal-defense-line
-  "0,2": { location: underground-access-card, modifiers: [Stable] }
+  "0,2": { location: the-undergate, modifiers: [Stable] }
   "1,2": outer-mine-line
   "2,2": deep-station
   "3,2": sanctum-line

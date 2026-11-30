@@ -131,7 +131,11 @@ const CONTENT_INDEX = {
     "sealed-district.yaml",
     "university-burning-fields.yaml"
   ],
-  "../the-path-campaign/locations/path-locations/special-locations/": [],
+  "../the-path-campaign/locations/path-locations/special-locations/": [
+    "the-undergate.yaml",
+    "vanishing-mist.yaml",
+    "village-in-the-mist.yaml"
+  ],
   "../the-path-campaign/locations/village-in-the-mist/": [
     "community-hearth-card.yaml",
     "forge-card.yaml",
@@ -139,7 +143,7 @@ const CONTENT_INDEX = {
     "old-flame-gatherer-lair-card.yaml",
     "sacred-flame-sanctuary-card.yaml",
     "salvage-yard-card.yaml",
-    "underground-access-card.yaml",
+    "undergate-card.yaml",
     "upgrades.yaml",
     "village-defenses-card.yaml"
   ],

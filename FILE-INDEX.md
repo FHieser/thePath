@@ -182,8 +182,9 @@ Auto-generated index of all tracked, non-gitignored files. Organized by director
 #### Special Locations
 | File | Description |
 |------|-------------|
-| [the-path-campaign/locations/path-locations/special-locations/vanishing-mist.md](the-path-campaign/locations/path-locations/special-locations/vanishing-mist.md) | Vanishing Mist — special event location |
-| [the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.md](the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.md) | Village in the Mist — central hub location (special) |
+| [the-path-campaign/locations/path-locations/special-locations/vanishing-mist.yaml](the-path-campaign/locations/path-locations/special-locations/vanishing-mist.yaml) | Vanishing Mist — special card: drawn during travel, the navigator is lost (effect coded in off-path.js) |
+| [the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.yaml](the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.yaml) | Village in the Mist — Path card marking the village's position (rules on the village page) |
+| [the-path-campaign/locations/path-locations/special-locations/the-undergate.yaml](the-path-campaign/locations/path-locations/special-locations/the-undergate.yaml) | The Undergate — Path card under the village, way into the underground |
 
 #### Path Location Reference Files
 | File | Description |

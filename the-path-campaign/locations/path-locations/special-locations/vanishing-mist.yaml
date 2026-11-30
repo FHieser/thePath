@@ -1,0 +1,27 @@
+name: Vanishing Mist
+tarotCard:
+  type: Major
+  number: 13
+description: |
+  An impenetrable wall of swirling mist between destinations. Those who enter are lost in endless gray.
+modifiers:
+  - name: Unstable
+  - name: Mist-Touched
+features:
+  - name: Between Destinations
+    type: Passive
+    description: |
+      This card never takes a place on the grid. When it is drawn during travel (Random Draw placement or off-Path travel), the players pass through it on the way from their previous position to their destination. It cannot be avoided.
+  - name: Lost in the Mist
+    type: Passive
+    description: |
+      The character who was leading or navigating the group is **Lost in the Mist** and leaves the active roster. They are not necessarily dead; they are trapped somewhere inside the mist. The player creates a new character.
+  - name: Bringing Them Back
+    type: Passive
+    description: |
+      The loss is permanent unless the GM opens a way back. Possible hooks:
+      - A rescue deep into dangerous Mist-Touched territory.
+      - An ancient ritual or a Sacred Flame power that can pull someone out of the mist.
+      - A rare item or faction reward that grants passage to where lost souls drift.
+      - The character returns changed: partly corrupted, with gaps in their memory, or knowing something about the mist.
+      A return should be rare, difficult and costly, so the threat of loss stays real.
