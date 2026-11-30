@@ -125,8 +125,14 @@ html { scroll-behavior: smooth; }
 .feat .feature-text { margin-top: .15rem; font-size: .86rem; opacity: .9; line-height: 1.55; }
 .added { font-size: .6rem; text-transform: uppercase; color: var(--accent-amber); font-weight: 700; letter-spacing: .05em; }
 
-.upgrades-col { border-left: 1px solid var(--primary-blue); padding-left: 1.25rem; }
-@media (max-width: 1050px) { .upgrades-col { border-left: none; padding-left: 0; border-top: 1px dashed var(--primary-blue); padding-top: .75rem; } }
+/* The upgrades column takes the height of the rules on the left and scrolls inside it:
+   the scroll box is positioned absolutely, so it never adds height to the grid row. */
+.upgrades-col { border-left: 1px solid var(--primary-blue); padding-left: 1.25rem; position: relative; min-height: 11rem; }
+.upgrades-scroll { position: absolute; top: 1.4rem; bottom: 0; left: 1.25rem; right: 0; overflow-y: auto; padding-right: .35rem; scrollbar-width: thin; scrollbar-color: var(--primary-blue) transparent; }
+@media (max-width: 1050px) {
+    .upgrades-col { border-left: none; padding-left: 0; border-top: 1px dashed var(--primary-blue); padding-top: .75rem; min-height: 0; }
+    .upgrades-scroll { position: static; max-height: 22rem; padding-right: 0; }
+}
 .upg { border-radius: .25rem; background: rgba(0,0,0,.22); border: 1px solid rgba(17,68,102,.9); border-left-width: .25rem; padding: .5rem .7rem .55rem; margin-bottom: .5rem; }
 .upg.is-built { border-left-color: var(--success-green); }
 .upg.is-progress { border-left-color: var(--accent-amber); }

@@ -437,7 +437,7 @@ function renderArea(id) {
   }
 
   const ups = M.upgradesAt[id] || [];
-  const right = `<div class="upgrades-col"><div class="up-title">Upgrades</div>${ups.length ? ups.map(renderUpgrade).join('') : '<p class="no-upgrades">Nothing to build here yet.</p>'}</div>`;
+  const right = `<div class="upgrades-col"><div class="up-title">Upgrades${ups.length ? ` <span class="muted">(${ups.length})</span>` : ''}</div><div class="upgrades-scroll">${ups.length ? ups.map(renderUpgrade).join('') : '<p class="no-upgrades">Nothing to build here yet.</p>'}</div></div>`;
 
   return `<section class="feature-card area-card${dwelling ? ' dwelling' : ''}${built ? '' : ' unbuilt'}" id="area-${attr(id)}">
     <div class="area-grid"><div>${left}</div>${right}</div></section>`;
