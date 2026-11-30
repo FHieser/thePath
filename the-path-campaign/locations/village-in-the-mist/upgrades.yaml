@@ -110,3 +110,13 @@ upgrades:
           link: siege.html
           description: |
             In a village siege, a PC who has not encountered any enemies this turn can move one additional zone.
+
+  # --- The Undergate ---
+  - id: dig-the-undergate
+    name: Dig the Undergate
+    description: A shaft is dug and shored up from the village down to the underground network.
+    target: undergate
+    provider: A tunnel expert
+    requirement: Someone who can properly dig and make tunnels.
+    effects:
+      - { type: addArea, area: undergate }
