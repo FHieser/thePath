@@ -6,237 +6,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Village in the Mist - The Path</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/village.css">
 </head>
-<body>
+<body class="village-page">
     <a class="home-btn" href="index.html">&#8962; Home</a>
     <div class="container">
         <header>
-            <nav class="breadcrumb">
-                <a href="index.html">← Back to Path</a>
-            </nav>
+            <nav class="breadcrumb"><a href="index.html">← Back to Path</a></nav>
             <h1>Village in the Mist</h1>
-            <p class="subtitle">Central sanctuary and starting point for all Path journeys</p>
+            <p class="subtitle">GM tracker: day, builds and daily reminders</p>
         </header>
+        <p class="experimental-note">Experimental page. Village data is stored in this browser only. Export it regularly.</p>
+        <div id="storage-banner" class="storage-banner hidden">Browser storage is unavailable. The village catalog is shown, but nothing you change can be saved.</div>
 
-        <main>
-            <div class="description-block">
-                A terraced settlement built on a natural hill, protected by an eternal Sacred Flame that pushes back the otherworldly mist. The village serves as both safe haven and strategic hub for those brave enough to walk the Path.
-            </div>
+        <div class="village-layout">
+            <nav class="level-bar" id="level-bar" aria-label="Levels"></nav>
 
-            <!-- Sacred Flame Sanctuary -->
-            <section class="feature-card">
-                <div class="feature-header">
-                    <h3>🔥 Sacred Flame Sanctuary</h3>
-                    <span class="feature-type passive">Level 1</span>
-                </div>
-                <p><em>The Sacred Flame burns in a bronze brazier next to the watchtower. Brenner tends it and keeps the Essence reserves, and he tells few people how much is left.</em></p>
+            <main>
+                <div class="status-strip" id="status-strip"></div>
+                <section class="feature-card" id="checklist"></section>
+                <div id="levels"><p class="loading">Loading the village…</p></div>
+                <div id="anywhere"></div>
+                <div class="section-title" id="log-section"><span>Log</span><select id="log-filter" class="vz-select" aria-label="Filter log by day"></select></div>
+                <section class="feature-card"><ul class="log" id="log"></ul></section>
+            </main>
+        </div>
 
-                <div style="margin-top: 0.75rem;">
-                    <div class="stat-line"><strong>Essence storage:</strong> 3</div>
-                    <div class="stat-line"><strong>Daily burn:</strong> 1</div>
-                </div>
-
-                <div style="margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Burning Through the Night</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive · Dawn</span>
-                        </div>
-                        <p style="margin-left: 1rem;">The Sacred Flame burns through the night, protecting the village from disappearing into the mist. Reduce the flame reserve by 1. If the reserve is at zero, trigger the <strong>Flame Crisis</strong> event (see Events).</p>
-                    </div>
-
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Sacred Cleansing</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive</span>
-                        </div>
-                        <p style="margin-left: 1rem;">In the village, players can choose <strong>Mist Cleansing</strong> as a downtime move.</p>
-                        <ul style="margin-left: 2rem;">
-                            <li><strong>Short rest:</strong> lose 1d4 + Tier Mist tokens.</li>
-                            <li><strong>Long rest:</strong> lose all your Mist tokens.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- The Forge -->
-            <section class="feature-card">
-                <div class="feature-header">
-                    <h3>⚒️ The Forge</h3>
-                    <span class="feature-type passive">Level 2</span>
-                </div>
-                <p><em>A smithy whose forge draws heat from the Sacred Flame. Brenner works here when he isn't tending the flame. The lines on his arms glow faintly when he leans over the forge.</em></p>
-
-                <div style="margin-top: 0.75rem;">
-                    <div class="stat-line"><strong>Forge tier:</strong> 1</div>
-                    <div class="stat-line"><strong>Items per day:</strong> 1</div>
-                </div>
-
-                <div style="margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Flame Smithing</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive · Dawn &amp; Dusk</span>
-                        </div>
-                        <p style="margin-left: 1rem;"><strong>Dawn:</strong> Brenner takes the day's orders. The players choose up to 1 item:</p>
-                        <ul style="margin-left: 2rem;">
-                            <li><strong>Craft:</strong> a new weapon, armor or item of Tier 1 or lower.</li>
-                            <li><strong>Enhance:</strong> hand over an item to improve. The player doesn't have it until dusk. The GM decides what the enhancement does.</li>
-                        </ul>
-                        <p style="margin-left: 1rem;">For each order, the GM decides whether it needs special materials or materials worth its trade value (see Crafting &amp; Trading). An order with missing materials can't be made.</p>
-                        <p style="margin-left: 1rem;"><strong>Dusk:</strong> Brenner finishes the day's orders and hands over the finished equipment.</p>
-                    </div>
-
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Flame Canister Creation</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive</span>
-                        </div>
-                        <p style="margin-left: 1rem;">Brenner can make Flame Canisters, containers that hold active flame for a day. Each canister takes Mithril Ore.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Community Hearth -->
-            <section class="feature-card">
-                <div class="feature-header">
-                    <h3>🍲 Community Hearth</h3>
-                    <span class="feature-type passive">Level 3</span>
-                </div>
-                <p><em>A long fire pit with benches, where the village eats together every evening.</em></p>
-
-                <div style="margin-top: 0.75rem;">
-                    <div class="stat-line"><strong>Hope per meal:</strong> 1</div>
-                </div>
-
-                <div style="margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">The Village Holds Together</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive · Dusk</span>
-                        </div>
-                        <p style="margin-left: 1rem;">The village gathers at the hearth for the evening meal. Each PC who joins gains 1 Hope.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Old Flame Gatherer Lair -->
-            <section class="feature-card">
-                <div class="feature-header">
-                    <h3>🏮 Old Flame Gatherer Lair</h3>
-                    <span class="feature-type passive">Level 4</span>
-                </div>
-                <p><em>Once the quarters of the village's flame gatherers. Most of them died or vanished in the mist. Only Donatello the Veteran still lives here. His survival knowledge and his bone dice augury help the new flame gatherers on their way.</em></p>
-
-                <div style="margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Casting the Bones</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive · Dawn</span>
-                        </div>
-                        <p style="margin-left: 1rem;">Before the party sets out on a new Path, Donatello casts his bone dice.</p>
-                        <ul style="margin-left: 2rem;">
-                            <li><strong>Foresight:</strong> roll 1d6. For each point, the players flip a face-down card that is adjacent to a face-up card.</li>
-                            <li><strong>Omens:</strong> roll 1d3. For each omen, the players pick any card and Donatello describes it in about three sentences: a feature, a danger, or something else waiting there.</li>
-                        </ul>
-                        <p style="margin-left: 1rem;">Donatello teaches the bones to anyone who asks. A PC who has learned them may cast the dice in his place.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Salvage Yard -->
-            <section class="feature-card">
-                <div class="feature-header">
-                    <h3>⚙ Salvage Yard</h3>
-                    <span class="feature-type passive">Level 5</span>
-                </div>
-                <p><em>A heap of crates, salvage and junk that only makes sense to one person. Nix dives through it and always surfaces with the thing someone asked for. It looks like chaos, but there is a method to it.</em></p>
-
-                <div style="margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">The Heap</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive</span>
-                        </div>
-                        <p style="margin-left: 1rem;">Players can trade with Nix here using Trade Points (see Crafting &amp; Trading):</p>
-                        <ul style="margin-left: 2rem;">
-                            <li><strong>Buy</strong> any Village item from the item catalog at its trade value.</li>
-                            <li><strong>Sell</strong> items and raw materials for their trade value.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- The Undergate -->
-            <section class="feature-card">
-                <div class="feature-header">
-                    <h3>🚪 The Undergate</h3>
-                    <span class="feature-type passive">Level 6 · not built until dug</span>
-                </div>
-                <p><em>A reinforced shaft that descends into the dark, down into the underground.</em></p>
-
-                <div style="margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Path into the Underground</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive</span>
-                        </div>
-                        <p style="margin-left: 1rem;">Place the <strong>Undergate</strong> card on the underground grid, directly under the Village in the Mist. Players can enter the underground here at any time.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Village Defenses -->
-            <section class="feature-card">
-                <div class="feature-header">
-                    <h3>🛡 Village Defenses</h3>
-                    <span class="feature-type passive">Level 7</span>
-                </div>
-                <p><em>The ground out to where the flame's light ends. Logs piled up into a palisade form a ring around the village.</em></p>
-
-                <div style="margin-top: 0.75rem;">
-                    <div class="stat-line"><strong>Siege threshold:</strong> 12</div>
-                    <div class="stat-line"><strong>Fear cap:</strong> 12</div>
-                </div>
-
-                <div style="margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Last Line of Defense</strong>
-                            <span class="feature-type reaction" style="margin-left: 0.5rem;">Reaction</span>
-                        </div>
-                        <p style="margin-left: 1rem;">When the GM reaches 12 Fear, the creatures of the mist start attacking the village. Run a <strong>Village Siege</strong> (see <a href="siege.html">Siege</a>).</p>
-                    </div>
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Held at Bay</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive</span>
-                        </div>
-                        <p style="margin-left: 1rem;">The people of the village are more used to the fear of living in the mist. The GM can hold up to 12 Fear.</p>
-                    </div>
-                    <div style="margin-bottom: 0.5rem;">
-                        <div style="display: flex; align-items: baseline; margin-bottom: 0.25rem;">
-                            <strong style="color: var(--accent-amber); min-width: fit-content;">Defenders</strong>
-                            <span class="feature-type passive" style="margin-left: 0.5rem;">Passive</span>
-                        </div>
-                        <p style="margin-left: 1rem;">During a siege, the party can deploy village NPCs into a zone by paying Hope. Each one clears enemies up to its Battle Power (see <a href="siege.html">Siege</a>).</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Resource System Summary -->
-            <section style="margin-top: 2rem; padding: 1rem; background: rgba(196, 69, 54, 0.1); border-left: 0.2rem solid var(--danger-red); border-radius: 0.2rem;">
-                <h3 style="color: var(--danger-red); margin-bottom: 0.5rem;">⚠️ Sacred Flame Resource System</h3>
-                <div class="stat-line"><strong>Daily Consumption:</strong> 1 Flame Essence per day</div>
-                <div class="stat-line"><strong>Storage Capacity:</strong> 3 units maximum (3-day buffer)</div>
-                <div class="stat-line"><strong>Gathering:</strong> Found at ancient ruins and sacred sites along the Path</div>
-                <div class="stat-line" style="margin-top: 0.5rem;"><strong>Failure State:</strong> When the reserve is at zero at dawn, the Flame Crisis event triggers.</div>
-            </section>
-        </main>
-
-        <footer>
-            <p>The Path - Daggerheart Campaign Frame</p>
-        </footer>
+        <footer><p>The Path - Daggerheart Campaign Frame</p></footer>
     </div>
+
+    <dialog class="vz-dialog" id="wizard"></dialog>
+    <dialog class="vz-dialog" id="host-dialog"></dialog>
+
+    <dialog class="vz-dialog" id="reminder">
+        <div class="warn-head">⚠ Experimental page</div>
+        <p>Your village data lives only in this browser. Please export it regularly so it isn't lost.</p>
+        <p class="muted" id="reminder-last" style="font-size:.8rem; margin-top:.5rem"></p>
+        <div class="modal-footer">
+            <div class="footer-left"></div>
+            <div class="footer-right">
+                <button class="btn" data-action="snooze-reminder">Remind me later</button>
+                <button class="btn btn-primary" data-action="export">Export now</button>
+            </div>
+        </div>
+    </dialog>
+
+    <input type="file" id="import-file" accept="application/json,.json" class="hidden">
+
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+    <script src="js/content-index.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/village.js"></script>
 </body>
 </html>
