@@ -2,7 +2,7 @@ name: Sacred Flame Sanctuary
 icon: 🔥
 level: l-summit
 description: |
-  The top of the village hill. The Sacred Flame burns in a bronze brazier next to the watchtower.
+  The Sacred Flame burns in a bronze brazier next to the watchtower.
   Brenner tends it and keeps the Essence reserves, and he tells few people how much is left.
 stats:
   storage: { label: Essence storage, value: 3 }

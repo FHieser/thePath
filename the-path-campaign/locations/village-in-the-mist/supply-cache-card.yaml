@@ -39,9 +39,6 @@ featureQuestions:
   - What past project failure still haunts the community's planning decisions?
 projectExamples:
   villageProjects:
-    - name: Great Messhall
-      days: 6
-      effect: When all villagers gather for communal meals, Hope gain increases by 1 for all participants
     - name: Private Quarters Workshop
       days: 4
       effect: Personal PC storage and workspace for equipment and projects

@@ -2,7 +2,7 @@ name: The Forge
 icon: ⚒
 level: l-upper
 description: |
-  A smithy on the terrace below the Sacred Flame. Its forge draws heat from the flame above.
+  A smithy whose forge draws heat from the Sacred Flame.
   Brenner works here when he isn't tending the flame. The lines on his arms glow faintly when he leans over the forge.
 stats:
   forge-tier: { label: Forge tier, value: 1 }

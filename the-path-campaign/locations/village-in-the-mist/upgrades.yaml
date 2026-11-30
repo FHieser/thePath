@@ -48,6 +48,16 @@ upgrades:
     effects:
       - { stat: forge-produce, op: add, value: 1 }
 
+  # --- Community Hearth ---
+  - id: great-messhall
+    name: Great Messhall
+    description: A long hall big enough for the whole village to eat together.
+    target: community-hearth
+    provider: Nix
+    requirement: Proper time investment and a reasonable amount of material brought in from the mist (GM discretion).
+    effects:
+      - { stat: hearth-hope, op: add, value: 1 }
+
   # --- Old Flame Gatherer Lair ---
   - id: relic-augury
     name: Relic Augury

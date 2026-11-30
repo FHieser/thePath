@@ -122,29 +122,20 @@ Services can be paid for through:
 
 ### **Core Residents** *(Essential NPCs)*
 
-#### **The Flame Keeper** *(Sacred Flame Sanctuary)*
-- **Role**: Maintains Sacred Flame and manages Essence reserves
-- **Services**: Sacred Rest for clearing Mist Marks, flame tending guidance, watchtower vigil coordination
-- **Knowledge**: Ancient flame lore, sacred site locations, flame crisis management
-- **Personality**: Wise, protective, deeply concerned with village safety
-
-#### **The Smith** *(Village Forge)*
-- **Role**: Equipment crafting and repair using Sacred Flame heat
-- **Services**: Weapon/armor creation, equipment repair, flame canister crafting
-- **Knowledge**: Metalworking techniques, equipment durability, specialized crafting
-- **Personality**: Skilled artisan, practical, takes pride in quality work
+#### **Brenner** *(Sacred Flame Sanctuary / The Forge)*
+- **Role**: Flame Keeper and master smith. Tends the Sacred Flame, keeps the Essence reserves, and runs the Forge
+- **Services**: Mist Cleansing at the flame, daily forge orders (Flame Smithing), Flame Canisters
+- **Details**: `lore/factions/village-in-the-mist/npcs/brenner.yaml`
 
 #### **Donatello, the Veteran** *(Old Flame Gatherer Lair)*
-- **Role**: Coordinates dangerous expedition teams and survival knowledge
-- **Services**: Path condition reports, veteran's advice, emergency expedition planning
-- **Knowledge**: Path dangers, Mist activity, expedition survival techniques
-- **Personality**: Weathered explorer, protective of team members, honors the fallen
+- **Role**: The last of the old flame gatherers. Guides the new gatherers with survival knowledge and his bone dice augury
+- **Services**: Casting the Bones before a new Path (and teaching it), Path condition reports, expedition rituals
+- **Details**: `lore/factions/village-in-the-mist/npcs/donatello.yaml`
 
-#### **The Hearth Keeper** *(Community Hearth)*
-- **Role**: Maintains community bonds and village morale
-- **Services**: Communal meals, story coordination, crisis counseling
-- **Knowledge**: Village relationships, community needs, conflict resolution
-- **Personality**: Warm, welcoming, natural mediator who brings people together
+#### **Nix** *(Community Hearth)*
+- **Role**: Hearth Keeper. Feeds the village at the evening meal and knows every village secret
+- **Services**: Hot meals, news and connections between villagers, builds up the Village Defenses
+- **Details**: `lore/factions/village-in-the-mist/npcs/nix.yaml`
 
 ### **General Population**
 - **Refugees**: Recent arrivals seeking safety from the Mist
