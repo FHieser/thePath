@@ -11,6 +11,43 @@ upgrades:
     effects:
       - { stat: storage, value: 5 }
 
+  # --- Forge ---
+  - id: improved-forge
+    name: Improved Forge
+    description: A hotter channel from the flame and a second anvil let Brenner work stronger metal.
+    target: forge
+    provider: Brenner
+    requirement: The party reaches Tier 2.
+    effects:
+      - { stat: forge-tier, op: add, value: 1 }
+
+  - id: masterwork-forge
+    name: Masterwork Forge
+    description: The forge is rebuilt around the flame's heat. Brenner can work metal few smiths have touched.
+    target: forge
+    provider: Brenner
+    requirement: The party reaches Tier 3. Improved Forge is built.
+    effects:
+      - { stat: forge-tier, op: add, value: 1 }
+
+  - id: legendary-forge
+    name: Legendary Forge
+    description: The forge burns almost as hot as the Sacred Flame itself.
+    target: forge
+    provider: Brenner
+    requirement: The party reaches Tier 4. Masterwork Forge is built.
+    effects:
+      - { stat: forge-tier, op: add, value: 1 }
+
+  - id: forge-master
+    name: Forge Master
+    description: A second smith works beside Brenner, and the forge handles more orders each day.
+    target: forge
+    provider: Brenner
+    requirement: A second smith.
+    effects:
+      - { stat: forge-produce, op: add, value: 1 }
+
   # --- Old Flame Gatherer Lair ---
   - id: relic-augury
     name: Relic Augury

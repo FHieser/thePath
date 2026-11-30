@@ -39,9 +39,6 @@ featureQuestions:
   - What past project failure still haunts the community's planning decisions?
 projectExamples:
   villageProjects:
-    - name: Mobile Flame Stations
-      days: 8
-      effect: Creates portable flame braziers for temporary Path sanctuaries. Requires specialized quest to obtain flame channeling knowledge.
     - name: Great Messhall
       days: 6
       effect: When all villagers gather for communal meals, Hope gain increases by 1 for all participants
@@ -51,9 +48,6 @@ projectExamples:
     - name: Better Building Tools
       days: 6
       effect: All future projects start with +1 progress counter
-    - name: Advanced Forge Expansion
-      days: 4
-      effect: Can be built each time PCs increase in Tier, allowing creation of equipment matching the party's current Tier
   pathSecurityProjects:
     - name: Bridge Repair Kit
       effect: Remove "Treacherous Crossing" feature from one specific location

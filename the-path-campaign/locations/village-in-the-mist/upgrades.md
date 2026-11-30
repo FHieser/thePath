@@ -14,12 +14,6 @@ They are defined by:
 ## Upgrade List
 
 
-- **Building Flame Canister:**:
-  - Improvement: The village can construct a flame canister.
-  - Provider: Hearth Keeper
-  - Time Period: 1 day
-  - Required Materials: Mithril Ore
-  
 - **Underground Access:**:
   - Improvement: Villagers can now access the underground network directly.
   - Provider: Hearth Keeper
