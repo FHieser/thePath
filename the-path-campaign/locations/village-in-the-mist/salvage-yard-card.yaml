@@ -1,6 +1,5 @@
 name: Salvage Yard
 icon: ⚙
-level: l-base
 description: |
   A heap of crates, salvage and junk that only makes sense to one person. Nix dives through it
   and always surfaces with the thing someone asked for. It looks like chaos, but there is a method to it.
