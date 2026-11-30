@@ -98,7 +98,9 @@ function addLog(text) {
 // ---------------------------------------------------------------------------
 
 async function loadBase() {
-  const files = await discoverYamlFiles(VILLAGE_DIR);
+  // layout.yaml and upgrades.yaml have fixed names, so they are always fetched, even if a
+  // cached content index predates them. Area cards are discovered through the index.
+  const files = [...new Set(['layout.yaml', 'upgrades.yaml', ...(await discoverYamlFiles(VILLAGE_DIR))])];
   await Promise.all(files.map(async file => {
     try {
       const res = await fetch(VILLAGE_DIR + file);
@@ -268,6 +270,9 @@ function whenPhases(f) {
 // ---------------------------------------------------------------------------
 
 function render() {
+  // Phase look: warm sunlight at dawn, darkness at dusk (village.css).
+  document.body.classList.toggle('phase-dawn', save.state.phase === 'dawn');
+  document.body.classList.toggle('phase-dusk', save.state.phase === 'dusk');
   renderSidebar();
   renderStrip();
   renderChecklist();
@@ -277,13 +282,14 @@ function render() {
   setupSpy();
 }
 
-const areaIcon = a => esc(a.icon || (a.kind === 'dwelling' ? '🏠' : '📍'));
+// Fixed-width icon box: text symbols (⚒ ⚙) and emoji (🔥) have different widths, so names would not line up.
+const areaIcon = a => `<span class="area-icon">${esc(a.icon || (a.kind === 'dwelling' ? '🏠' : '📍'))}</span>`;
 const hasProgress = id => (M.upgradesAt[id] || []).some(u => statusOf(u.id) === 'progress');
 
 function renderSidebar() {
   const link = id => {
     const a = M.areas[id];
-    return `<a class="lb-area${M.isBuilt(id) ? '' : ' faint'}" href="#area-${attr(id)}">${areaIcon(a)} ${esc(a.name)}${hasProgress(id) ? '<span class="lb-dot" title="Upgrade in progress"></span>' : ''}</a>`;
+    return `<a class="lb-area${M.isBuilt(id) ? '' : ' faint'}" href="#area-${attr(id)}">${areaIcon(a)}<span class="lb-name">${esc(a.name)}</span>${hasProgress(id) ? '<span class="lb-dot" title="Upgrade in progress"></span>' : ''}</a>`;
   };
   let h = '<h2>Levels</h2>';
   let ground = false;
@@ -313,6 +319,7 @@ function renderStrip() {
       <button class="icon-btn" data-action="rename-campaign" title="Rename campaign">✎</button>
       <button class="icon-btn" data-action="delete-campaign" title="Delete campaign">🗑</button>
     </div>
+    <span class="phase-badge" title="${phaseLabel(st.phase)}">${st.phase === 'dawn' ? '☀' : '🌙'}</span>
     <span class="day-display">Day ${st.day} <span class="phase">· ${phaseLabel(st.phase)}</span></span>
     <span class="strip-spacer"></span>
     <div class="strip-actions">
@@ -340,7 +347,7 @@ function checklistItems() {
       if (typeof f.when === 'string' && f.when === phase) text = f.description;
       else if (f.when && typeof f.when === 'object' && f.when[phase]) text = f.when[phase];
       if (text == null) continue;
-      items.push({ key: `${id}::${f.id || f.name}`, html: fillText(text, item.owner, item.area), src: `${M.areas[id].name} · ${f.name}` });
+      items.push({ key: `${id}::${f.id || f.name}`, area: id, feature: f.name });
     }
   }
   return items;
@@ -350,11 +357,12 @@ function renderChecklist() {
   const st = save.state;
   const items = checklistItems();
   $('checklist').innerHTML = `
-    <div class="feature-header"><h3 style="color:var(--accent-amber)">${phaseLabel(st.phase)} checklist</h3><span class="feature-type passive">Day ${st.day}</span></div>
+    <div class="feature-header"><h3 class="checklist-title">${st.phase === 'dawn' ? '☀' : '🌙'} ${phaseLabel(st.phase)} checklist</h3><span class="feature-type passive">Day ${st.day}</span></div>
     ${items.length ? `<ul class="checklist">${items.map(i => `
       <li class="${st.checks[i.key] ? 'done' : ''}">
-        <input type="checkbox" data-check="${attr(i.key)}"${st.checks[i.key] ? ' checked' : ''}>
-        <div>${i.html}<span class="src">${esc(i.src)}</span></div>
+        <label><input type="checkbox" data-check="${attr(i.key)}"${st.checks[i.key] ? ' checked' : ''}>
+        <span><b>${esc(i.feature)}</b></span></label>
+        <a href="#area-${attr(i.area)}" class="check-link">${areaIcon(M.areas[i.area])}${esc(M.areas[i.area].name)} →</a>
       </li>`).join('')}</ul>`
       : '<p class="no-upgrades">Nothing to remind at this phase.</p>'}`;
 }

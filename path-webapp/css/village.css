@@ -26,6 +26,8 @@ html { scroll-behavior: smooth; }
 .lb-area:hover, .lb-level:hover { background: rgba(17,68,102,.4); }
 .lb-area.active { border-left-color: var(--accent-amber); background: rgba(212,165,116,.12); opacity: 1; }
 .lb-area.faint { opacity: .4; font-style: italic; }
+.area-icon { display: inline-flex; justify-content: center; width: 1.4em; flex-shrink: 0; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+.lb-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent-amber); margin-left: auto; flex-shrink: 0; }
 .lb-ground { margin: .5rem .75rem; border-top: 2px solid var(--accent-amber); position: relative; }
 .lb-ground span { position: absolute; right: 0; top: -.65rem; font-size: .62rem; background: #1d2a35; color: var(--accent-amber); padding: 0 .25rem; }
@@ -64,13 +66,14 @@ html { scroll-behavior: smooth; }
 .btn:disabled { opacity: .4; cursor: default; }
 
 /* ===== checklist ===== */
-.checklist { list-style: none; }
-.checklist li { display: flex; gap: .5rem; align-items: flex-start; padding: .35rem 0; border-bottom: 1px solid rgba(17,68,102,.5); }
-.checklist li:last-child { border-bottom: none; }
-.checklist input { margin-top: .3rem; accent-color: var(--success-green); }
-.checklist .src { font-size: .75rem; opacity: .65; display: block; }
-.checklist li.done > div { opacity: .5; }
-.checklist .md-list { margin: .2rem 0 0 1.1rem; }
+.checklist { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .25rem 1rem; }
+.checklist li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .25rem .4rem; border-radius: .2rem; background: rgba(0,0,0,.15); font-size: .88rem; }
+.checklist li label { display: flex; align-items: center; gap: .45rem; cursor: pointer; min-width: 0; }
+.checklist input { accent-color: var(--success-green); flex-shrink: 0; }
+.checklist li.done label { opacity: .5; text-decoration: line-through; }
+.check-link { font-size: .78rem; white-space: nowrap; color: var(--accent-amber); text-decoration: none; opacity: .85; display: inline-flex; align-items: center; }
+.check-link:hover { opacity: 1; text-decoration: underline; }
+.check-link .area-icon { width: 1.2em; }
 
 /* ===== level headers ===== */
 .level-head { display: flex; align-items: center; gap: .6rem; margin: 1.5rem 0 .5rem; scroll-margin-top: 6rem; }
@@ -164,7 +167,8 @@ html { scroll-behavior: smooth; }
 .log .d { color: var(--accent-amber); font-weight: 700; display: inline-block; min-width: 7rem; }
 
 /* ===== dialogs & wizard ===== */
-dialog.vz-dialog { background: var(--bg-dark); color: var(--text-light); border: .15rem solid var(--primary-blue); border-radius: .35rem; padding: 1.25rem; max-width: 720px; width: 94vw; max-height: 88vh; overflow-y: auto; }
+/* styles.css resets every margin to 0, which removes the browser's auto-centering of <dialog>. */
+dialog.vz-dialog { margin: auto; background: var(--bg-dark); color: var(--text-light); border: .15rem solid var(--primary-blue); border-radius: .35rem; padding: 1.25rem; max-width: 720px; width: 94vw; max-height: 88vh; overflow-y: auto; }
 dialog.vz-dialog::backdrop { background: rgba(0,0,0,.75); }
 .vz-dialog .modal-footer { justify-content: space-between; }
 .footer-left, .footer-right { display: flex; gap: .4rem; flex-wrap: wrap; }
@@ -192,3 +196,25 @@ dialog.vz-dialog::backdrop { background: rgba(0,0,0,.75); }
 .vz-error { color: var(--danger-red); font-size: .82rem; margin-top: .5rem; }
 .radio-line { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; margin-bottom: .65rem; }
 .radio-line label { display: inline-flex; gap: .3rem; align-items: center; }
+
+/* ===== phase look: Dawn = sunlight, Dusk = darkness ===== */
+.phase-badge {
+    display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    font-size: 1.2rem; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    transition: background .4s, box-shadow .4s;
+}
+.checklist-title { color: var(--accent-amber); }
+body.village-page { transition: background-color .6s; }
+.status-strip, #checklist { transition: background .6s, border-color .6s, box-shadow .6s; }
+
+body.phase-dawn .phase-badge { background: radial-gradient(circle, #ffe9a8 0%, #f2b84b 70%); box-shadow: 0 0 14px rgba(242,184,75,.65); }
+body.phase-dawn .status-strip { background: linear-gradient(90deg, rgba(242,184,75,.22), rgba(26,37,48,.96) 55%); border-color: #c99a45; }
+body.phase-dawn #checklist { background: linear-gradient(180deg, rgba(242,184,75,.14), rgba(0,0,0,.2)); border-color: #c99a45; }
+body.phase-dawn .checklist-title { color: #f2c46b; }
+
+body.phase-dusk { background-color: #10171e; }
+body.phase-dusk .phase-badge { background: radial-gradient(circle, #3b4a7a 0%, #141c38 75%); box-shadow: 0 0 14px rgba(70,90,160,.55); }
+body.phase-dusk .status-strip { background: linear-gradient(90deg, rgba(40,52,105,.55), rgba(14,20,30,.97) 55%); border-color: #3c4f8f; }
+body.phase-dusk #checklist { background: linear-gradient(180deg, rgba(40,52,105,.35), rgba(0,0,0,.35)); border-color: #3c4f8f; }
+body.phase-dusk .checklist-title { color: #a9b8ec; }
+body.phase-dusk .day-display { color: #c7d2f5; }
