@@ -1,4 +1,11 @@
 # Todo
+- Flame Crisis event (`/create-event`, goes in `lore/events/`)
+  - Triggered by the Sacred Flame Sanctuary's Dawn feature *Burning Through the Night* when the flame reserve hits zero
+  - Absorbs the old Sanctuary rules: Flame Crisis (GM gains 2 Fear) and Sanctuary Breach (Breach Counter, Mist tokens each dawn while the flame is out, reset when relit)
+  - Keep it agnostic so it works for any Sacred Flame, not only the Village
+
+- Village upgrade requirement idea: a treasure hunt (find a clue in a location and follow it to a special location)
+
 - Holzschwert
 
 - Add rust clan items tobuild
