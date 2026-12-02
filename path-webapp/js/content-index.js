@@ -49,6 +49,7 @@ const CONTENT_INDEX = {
     "trap-crystal.yaml"
   ],
   "../the-path-campaign/adversaries/siege/": [
+    "ember-eater-leviathan.yaml",
     "giant-cloud-drifter.yaml",
     "mist-anchor.yaml",
     "pale-shell-drifter-leviathan.yaml"

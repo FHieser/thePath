@@ -1,0 +1,286 @@
+name: Ember-Eater Leviathan
+tier: 2
+category: Colossus
+
+description: |
+  A sea snail the size of a hill, dug into the ground at the edge of the mist. Its shell is a tall cone that points forward, the same way its two eye stalks look. Stupas and prayer flags ring the lowest section of the shell, where priests tend them. Glowing Ghost Fish swarm around the upper sections and light the shell as they circle. When it prepares to fire, light climbs through the shell section by section, from ember red at the base to white at the tip, and then it fires a mass of concentrated mist at the Sacred Flame.
+
+motives: |
+  Hold its ground in the mist and make the defenders come to it, fire at the flame whenever the shell is charged, keep climbers off the barrel, move closer only when it has time to spare.
+
+size: 80 ft. tall, 120 ft. long
+
+segments:
+  - Foot
+  - Left Eye Stalk
+  - Right Eye Stalk
+  - Base
+  - Middle
+  - Top
+
+thresholds: 16/25
+stress: 5
+
+experience:
+  - name: Dug In
+    value: 2
+  - name: Patient
+    value: 2
+
+adjacency:
+  Foot:
+    - Left Eye Stalk
+    - Right Eye Stalk
+    - Base
+  Left Eye Stalk:
+    - Foot
+  Right Eye Stalk:
+    - Foot
+  Base:
+    - Foot
+    - Middle
+  Middle:
+    - Base
+    - Top
+  Top:
+    - Middle
+
+features:
+  - name: Fear Generation
+    type: Passive
+    description: |
+      At the start of GM Siege activation, gain +2 Fear while the Ember-Eater is active.
+
+  - name: Colossal Power
+    type: Reaction
+    description: |
+      When the Ember-Eater fails an attack, you gain a Fear.
+
+  - name: Mist Shroud
+    type: Passive
+    description: |
+      The Ember-Eater's zone is always Mist-Touched.
+
+  - name: Slow
+    type: Siege Activation
+    description: |
+      The Ember-Eater needs two activations to move 1 zone toward the Village Center.
+
+  - name: Charging the Shell
+    type: Siege Activation
+    description: |
+      Instead of moving, the Ember-Eater charges. Light climbs one section through its shell with each activation: first the Base, then the Middle, then the Top. When the Top lights up on the third activation, it fires Concentrated Mist straight away and the shell goes dark again. Moving does not reset the light; it holds where it was and continues with the next charge.
+
+  - name: Charging Under Attack
+    type: Passive
+    description: |
+      While the Ember-Eater is in a fight and can't use its siege activation to charge (defenders share its zone, or the fight happens outside a siege), track a Charge counter starting at 0. Each time one of its segments is spotlighted, raise the counter by 1. When it reaches 8, the light climbs one section as with Charging the Shell (firing Concentrated Mist if the Top lights up) and the counter resets to 0.
+
+  - name: Concentrated Mist
+    type: Passive
+    description: |
+      The shot is mist packed so dense it behaves like seawater. It lands on the Sacred Flame: the flame's reserve drops by 1 (during a Flame Crisis, Cold rises by 1 instead). Every PC on the map gains 2 Mist tokens. If both Eye Stalks are Destroyed, the shot misses the flame, but the Mist tokens still land. If the Top is Destroyed, the Ember-Eater can no longer charge or fire.
+
+---
+
+name: Foot
+segment_of: Ember-Eater Leviathan
+adjacent_segments:
+  - Left Eye Stalk
+  - Right Eye Stalk
+  - Base
+
+difficulty: 12
+hp: 8
+
+attack:
+  bonus: '+2'
+  name: Crushing Slide
+  range: Melee
+  damage: 2d8+4 phy
+
+features:
+  - name: Fatal
+    type: Passive
+    description: |
+      When this segment is Destroyed, the Ember-Eater is defeated.
+
+  - name: Crushing Slide
+    type: Action
+    description: |
+      Make a standard attack against a target within Melee range of the Foot.
+
+  - name: Thick Sole
+    type: Passive
+    description: |
+      When this segment takes damage, it marks 1 fewer HP.
+
+  - name: Climbing (+3)
+    type: Passive
+    description: |
+      The Foot is slick with slime. Its Difficulty gains a +3 bonus against action rolls made to climb it. It is the only way onto the shell.
+
+---
+
+name: Left Eye Stalk
+segment_of: Ember-Eater Leviathan
+adjacent_segments:
+  - Foot
+
+difficulty: 15
+hp: 3
+
+attack:
+  bonus: '+3'
+  name: Laser
+  range: Far
+  damage: 2d10+3 mag
+
+features:
+  - name: Laser
+    type: Action
+    description: |
+      Make a standard attack against a target within Far range, on the ground or on any segment of the Ember-Eater. On a hit, the target is also dazzled and has disadvantage on their next action roll.
+
+  - name: Aiming Eye
+    type: Passive
+    description: |
+      The Ember-Eater aims with its eyes. If both Eye Stalks are Destroyed, Concentrated Mist misses the flame.
+
+---
+
+name: Right Eye Stalk
+segment_of: Ember-Eater Leviathan
+adjacent_segments:
+  - Foot
+
+difficulty: 15
+hp: 3
+
+attack:
+  bonus: '+3'
+  name: Laser
+  range: Far
+  damage: 2d10+3 mag
+
+features:
+  - name: Laser
+    type: Action
+    description: |
+      Make a standard attack against a target within Far range, on the ground or on any segment of the Ember-Eater. On a hit, the target is also dazzled and has disadvantage on their next action roll.
+
+  - name: Aiming Eye
+    type: Passive
+    description: |
+      The Ember-Eater aims with its eyes. If both Eye Stalks are Destroyed, Concentrated Mist misses the flame.
+
+---
+
+name: Base
+segment_of: Ember-Eater Leviathan
+adjacent_segments:
+  - Foot
+  - Middle
+
+difficulty: 14
+hp: 4
+
+attack:
+  bonus: '+2'
+  name: Throw Mist
+  range: Far
+  damage: 2 Mist tokens (no damage)
+
+features:
+  - name: Chain
+    type: Passive
+    description: |
+      When the Base, Middle and Top are all Destroyed, the Ember-Eater is defeated.
+
+  - name: Not Climbable
+    type: Passive
+    description: |
+      This segment can't be climbed from the ground. It can only be reached from an adjacent segment.
+
+  - name: Prayer Flags
+    type: Passive
+    description: |
+      Stupas stand around the Base with prayer flags strung between them. While this segment is not Destroyed, the Ember-Eater exerts a Nothing (1) effect: all PCs in its zone reduce their Hope die by one step.
+
+  - name: Throw Mist
+    type: Action
+    description: |
+      The priests throw mist. Make a standard attack against a single target within Far range. On a hit, the target gains 2 Mist tokens. This attack deals no damage.
+
+---
+
+name: Middle
+segment_of: Ember-Eater Leviathan
+adjacent_segments:
+  - Base
+  - Top
+
+difficulty: 14
+hp: 4
+
+features:
+  - name: Chain
+    type: Passive
+    description: |
+      When the Base, Middle and Top are all Destroyed, the Ember-Eater is defeated.
+
+  - name: Not Climbable
+    type: Passive
+    description: |
+      This segment can't be climbed from the ground. It can only be reached from an adjacent segment.
+
+  - name: Ghost Fish Swarm
+    type: Passive
+    description: |
+      Glowing Ghost Fish circle the Middle and light the shell as they swarm. While this segment is not Destroyed, the Middle and the Top can't be targeted by ranged attacks from off the shell, and flying creatures can't reach them.
+
+  - name: Nibbling Fish
+    type: Passive
+    description: |
+      While this segment is not Destroyed, a PC who ends their turn on the Middle or the Top marks 1 HP.
+
+  - name: Crab Grip
+    type: Passive
+    description: |
+      When a PC reaches the Middle or starts their turn there, they make a Strength Reaction Roll (14). On a failure, crabs grab them and they are Restrained until they succeed on an action roll (14) to break free. A PC who is already Restrained does not roll again.
+
+---
+
+name: Top
+segment_of: Ember-Eater Leviathan
+adjacent_segments:
+  - Middle
+
+difficulty: 13
+hp: 4
+
+features:
+  - name: Chain
+    type: Passive
+    description: |
+      When the Base, Middle and Top are all Destroyed, the Ember-Eater is defeated.
+
+  - name: Not Climbable
+    type: Passive
+    description: |
+      This segment can't be climbed from the ground. It can only be reached from an adjacent segment.
+
+  - name: The Barrel
+    type: Passive
+    description: |
+      The forward tip of the cone, which fires Concentrated Mist. When this segment is Destroyed, the Ember-Eater can no longer charge or fire.
+
+  - name: Weak Point
+    type: Passive
+    description: |
+      Once the Middle is Destroyed, the Top can be targeted by ranged attacks from the ground.
+
+---
+
+lore: |
+  The Ember-Eater is a siege weapon of the Mist Born, built to put out fires from a distance. It does not march on a village. It digs in at the edge of the mist, faces the Sacred Flame and charges its shell, firing again and again while the defenders work out how to reach it. Its priests keep the stupas on its lower shell and do not leave them, and the Ghost Fish around its upper shell came with the coral that grows there. The shot is mist pressed so dense that it falls like seawater, and each one leaves the flame smaller and everyone under it colder.
