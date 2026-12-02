@@ -164,7 +164,7 @@ function displayColossus(docs, selectedPhase) {
             </div>
 
             <!-- Adjacency Map -->
-            ${adjacency ? renderAdjacency(adjacency) : ''}
+            ${adjacency ? renderAdjacency(adjacency, segments, framework.map) : ''}
 
             <!-- Segments -->
             <h2 style="color: var(--accent-amber); margin-top: 2rem; border-bottom: 0.15rem solid var(--danger-red);">Segments</h2>
@@ -182,10 +182,143 @@ function displayColossus(docs, selectedPhase) {
     container.innerHTML = html;
 }
 
-function renderAdjacency(adjacency) {
+function segmentAnchor(name) {
+    return 'seg-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+// Adjacency entries may carry a note, e.g. "Head (one-way to Head via Mist Harness)".
+// Returns undirected/directed edges between segments that are on the page.
+function parseAdjacencyEdges(adjacency, names) {
+    const edges = new Map(); // "a|b" (sorted) -> { a, b, ab, ba, plain }
+    for (const [from, list] of Object.entries(adjacency)) {
+        if (!names.has(from) || !Array.isArray(list)) continue;
+        for (const entry of list) {
+            const m = String(entry).match(/^(.*?)\s*\((.*)\)\s*$/);
+            const to = (m ? m[1] : String(entry)).trim();
+            const note = m ? m[2] : '';
+            if (!names.has(to) || to === from) continue;
+            const [a, b] = [from, to].sort();
+            const e = edges.get(`${a}|${b}`) || { a, b, ab: false, ba: false, plain: false };
+            const forward = from === a; // from→to is a→b
+            if (/one-way to/i.test(note)) forward ? (e.ab = true) : (e.ba = true);
+            else if (/one-way from/i.test(note)) forward ? (e.ba = true) : (e.ab = true);
+            else e.plain = true;
+            edges.set(`${a}|${b}`, e);
+        }
+    }
+    return [...edges.values()].map(e => {
+        if (e.plain || (e.ab && e.ba)) return { from: e.a, to: e.b, oneWay: false };
+        return e.ab ? { from: e.a, to: e.b, oneWay: true } : { from: e.b, to: e.a, oneWay: true };
+    });
+}
+
+// Grid positions [col, row]: from the framework's `map:` field if present,
+// otherwise a layered layout grown from the best-connected segment of each group.
+function layoutSegments(names, edges, map) {
+    const pos = {};
+    if (map && typeof map === 'object') {
+        let maxRow = 0;
+        for (const n of names) {
+            const p = map[n];
+            if (Array.isArray(p) && p.length === 2) { pos[n] = [Number(p[0]), Number(p[1])]; maxRow = Math.max(maxRow, pos[n][1]); }
+        }
+        const missing = names.filter(n => !pos[n]);
+        missing.forEach((n, i) => { pos[n] = [i, maxRow + 1]; });
+        return pos;
+    }
+
+    const neighbors = Object.fromEntries(names.map(n => [n, []]));
+    edges.forEach(e => { neighbors[e.from].push(e.to); neighbors[e.to].push(e.from); });
+    const seen = new Set();
+    let offset = 0;
+    while (seen.size < names.length) {
+        const rest = names.filter(n => !seen.has(n));
+        const root = rest.reduce((best, n) => neighbors[n].length > neighbors[best].length ? n : best, rest[0]);
+        const rows = [[root]];
+        seen.add(root);
+        while (true) {
+            const next = [];
+            for (const n of rows[rows.length - 1]) {
+                for (const m of neighbors[n]) if (!seen.has(m)) { seen.add(m); next.push(m); }
+            }
+            if (!next.length) break;
+            rows.push(next);
+        }
+        const width = Math.max(...rows.map(r => r.length));
+        rows.forEach((row, r) => row.forEach((n, i) => {
+            pos[n] = [offset + i + (width - row.length) / 2, r];
+        }));
+        offset += width + 0.5;
+    }
+    return pos;
+}
+
+function renderSegmentMap(adjacency, segments, map) {
+    const names = segments.map(s => s.name);
+    if (names.length < 2) return '';
+    const byName = Object.fromEntries(segments.map(s => [s.name, s]));
+    const edges = parseAdjacencyEdges(adjacency, new Set(names));
+    const pos = layoutSegments(names, edges, map);
+
+    const DX = 175, DY = 90, W = 150, H = 50, PAD = 12;
+    const cols = names.map(n => pos[n][0]);
+    const rows = names.map(n => pos[n][1]);
+    const minC = Math.min(...cols), minR = Math.min(...rows);
+    const center = n => [PAD + W / 2 + (pos[n][0] - minC) * DX, PAD + H / 2 + (pos[n][1] - minR) * DY];
+    const vbW = PAD * 2 + W + (Math.max(...cols) - minC) * DX;
+    const vbH = PAD * 2 + H + (Math.max(...rows) - minR) * DY;
+
+    // Point where the line from a node's centre towards (dx, dy) leaves its box
+    const border = ([x, y], dx, dy, gap) => {
+        const t = Math.min(dx ? (W / 2 + gap) / Math.abs(dx) : Infinity, dy ? (H / 2 + gap) / Math.abs(dy) : Infinity);
+        return [x + dx * t, y + dy * t];
+    };
+
+    const lines = edges.map(e => {
+        const [x1, y1] = center(e.from), [x2, y2] = center(e.to);
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        const dx = (x2 - x1) / len, dy = (y2 - y1) / len;
+        const [sx, sy] = border([x1, y1], dx, dy, 0);
+        const [ex, ey] = border([x2, y2], -dx, -dy, e.oneWay ? 4 : 0);
+        return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" style="stroke: var(--primary-blue); stroke-width: 2.5;${e.oneWay ? ' stroke-dasharray: 6 4;' : ''}"${e.oneWay ? ' marker-end="url(#seg-arrow)"' : ''}/>`;
+    }).join('');
+
+    const nodes = names.map(n => {
+        const seg = byName[n];
+        const [x, y] = center(n);
+        const fatal = seg.features && seg.features.some(f => f.name === 'Fatal');
+        const stats = [seg.difficulty !== undefined ? `Diff ${seg.difficulty}` : '', seg.hp !== undefined ? `HP ${seg.hp}` : ''].filter(Boolean).join(' · ');
+        return `
+            <a href="#${segmentAnchor(n)}" class="seg-map-node">
+                <title>${escapeHtml(n)}${fatal ? ' (Fatal)' : ''}</title>
+                <rect x="${x - W / 2}" y="${y - H / 2}" width="${W}" height="${H}" rx="6"
+                      style="fill: ${fatal ? 'rgba(196, 69, 54, 0.25)' : 'rgba(0, 0, 0, 0.35)'}; stroke: ${fatal ? 'var(--danger-red)' : 'var(--accent-amber)'}; stroke-width: 2;"/>
+                <text x="${x}" y="${y - (stats ? 4 : -5)}" text-anchor="middle" style="fill: var(--accent-amber); font-size: 14px; font-weight: 700;">${escapeHtml(n)}</text>
+                ${stats ? `<text x="${x}" y="${y + 15}" text-anchor="middle" style="fill: currentColor; font-size: 11px; opacity: 0.8;">${stats}</text>` : ''}
+            </a>`;
+    }).join('');
+
+    const hasOneWay = edges.some(e => e.oneWay);
+    return `
+        <svg class="seg-map" viewBox="0 0 ${vbW} ${vbH}" style="display: block; width: 100%; max-width: ${vbW}px; margin: 0.5rem auto 0.75rem;" role="img" aria-label="Segment map">
+            <defs>
+                <marker id="seg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--primary-blue);"/>
+                </marker>
+            </defs>
+            ${lines}
+            ${nodes}
+        </svg>
+        <p style="font-size: 0.8rem; opacity: 0.75; text-align: center; margin: 0 0 0.75rem;">
+            Click a segment to jump to it. Red = Fatal.${hasOneWay ? ' Dashed arrow = one-way.' : ''}
+        </p>`;
+}
+
+function renderAdjacency(adjacency, segments = [], map = null) {
     let html = `
         <div style="background: rgba(17, 68, 102, 0.15); border: 0.15rem solid var(--primary-blue); border-radius: 0.2rem; padding: 1rem; margin: 1rem 0;">
-            <h3 style="margin-top: 0; color: var(--primary-blue);">Segment Adjacency</h3>
+            <h3 style="margin-top: 0; color: var(--primary-blue);">Segment Map</h3>
+            ${renderSegmentMap(adjacency, segments, map)}
     `;
 
     for (const [segment, neighbors] of Object.entries(adjacency)) {
@@ -216,7 +349,7 @@ function renderSegment(seg) {
     const bgColor = isFatal ? 'rgba(196, 69, 54, 0.12)' : 'rgba(196, 69, 54, 0.05)';
 
     let html = `
-        <div style="background: ${bgColor}; border: 0.15rem solid ${borderColor}; border-radius: 0.2rem; padding: 1rem; margin: 0.75rem 0;">
+        <div id="${segmentAnchor(seg.name)}" style="background: ${bgColor}; border: 0.15rem solid ${borderColor}; border-radius: 0.2rem; padding: 1rem; margin: 0.75rem 0; scroll-margin-top: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
                 <h3 style="margin: 0; color: var(--accent-amber); font-size: 1.1rem;">${escapeHtml(seg.name)}</h3>
                 ${isFatal ? '<span style="background: var(--danger-red); color: white; padding: 0.15rem 0.5rem; border-radius: 0.15rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Fatal</span>' : ''}

@@ -47,6 +47,14 @@ adjacency:
     - Mist Vents
     - Head (one-way to Head via Mist Harness)
 
+# Segment map positions [column, row], row 0 at the top
+map:
+  Pilot Shrine: [1, 0]
+  Mist Vents: [2, 0]
+  Shell Temple: [3, 0]
+  Head: [0, 1]
+  Torso: [2, 1]
+
 features:
   - name: Fear Generation
     type: Passive

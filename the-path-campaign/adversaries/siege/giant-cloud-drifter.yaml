@@ -41,6 +41,14 @@ adjacency:
   Mist Core:
     - Bell Membrane
 
+# Segment map positions [column, row], row 0 at the top
+map:
+  Mist Core: [0, 0]
+  Bell Membrane: [0, 1]
+  Prayer Platform: [0, 2]
+  Anchor Station: [0, 3]
+  Drift Tentacles: [0, 4]
+
 features:
   - name: Fear Generation
     type: Passive
