@@ -164,7 +164,7 @@ function displayColossus(docs, selectedPhase) {
             </div>
 
             <!-- Adjacency Map -->
-            ${adjacency ? renderAdjacency(adjacency, segments) : ''}
+            ${adjacency ? renderAdjacency(adjacency, segments, framework.name) : ''}
 
             <!-- Segments -->
             <h2 style="color: var(--accent-amber); margin-top: 2rem; border-bottom: 0.15rem solid var(--danger-red);">Segments</h2>
@@ -251,7 +251,8 @@ function layoutSegments(segments, edges) {
     return pos;
 }
 
-function renderSegmentMap(adjacency, segments) {
+function renderSegmentMap(adjacency, segments, colossusName) {
+    const who = escapeHtml(colossusName || 'the colossus');
     const names = segments.map(s => s.name);
     if (names.length < 2) return '';
     const byName = Object.fromEntries(segments.map(s => [s.name, s]));
@@ -284,19 +285,29 @@ function renderSegmentMap(adjacency, segments) {
     const nodes = names.map(n => {
         const seg = byName[n];
         const [x, y] = center(n);
-        const fatal = seg.features && seg.features.some(f => f.name === 'Fatal');
+        const role = defeatRole(seg);
         const stats = [seg.difficulty !== undefined ? `Diff ${seg.difficulty}` : '', seg.hp !== undefined ? `HP ${seg.hp}` : ''].filter(Boolean).join(' · ');
+        const tag = role ? `<tspan style="fill: var(--danger-red); font-weight: 700; opacity: 1;">${role === 'fatal' ? 'FATAL' : 'CHAIN'}</tspan>${stats ? ' · ' : ''}` : '';
+        const tip = role === 'fatal' ? ` (Fatal: if this segment is destroyed, ${who} is defeated)`
+            : role === 'chain' ? ` (Chain: once every Chain segment is destroyed, ${who} is defeated)` : '';
         return `
             <a href="#${segmentAnchor(n)}" class="seg-map-node">
-                <title>${escapeHtml(n)}${fatal ? ' (Fatal)' : ''}</title>
+                <title>${escapeHtml(n)}${tip}</title>
                 <rect x="${x - W / 2}" y="${y - H / 2}" width="${W}" height="${H}" rx="6"
-                      style="fill: ${fatal ? 'rgba(196, 69, 54, 0.25)' : 'rgba(0, 0, 0, 0.35)'}; stroke: ${fatal ? 'var(--danger-red)' : 'var(--accent-amber)'}; stroke-width: 2;"/>
-                <text x="${x}" y="${y - (stats ? 4 : -5)}" text-anchor="middle" style="fill: var(--accent-amber); font-size: 14px; font-weight: 700;">${escapeHtml(n)}</text>
-                ${stats ? `<text x="${x}" y="${y + 15}" text-anchor="middle" style="fill: currentColor; font-size: 11px; opacity: 0.8;">${stats}</text>` : ''}
+                      style="fill: ${role === 'fatal' ? 'rgba(196, 69, 54, 0.25)' : 'rgba(0, 0, 0, 0.35)'}; stroke: ${role ? 'var(--danger-red)' : 'var(--accent-amber)'}; stroke-width: 2;${role === 'chain' ? ' stroke-dasharray: 7 4;' : ''}"/>
+                <text x="${x}" y="${y - (stats || tag ? 4 : -5)}" text-anchor="middle" style="fill: var(--accent-amber); font-size: 14px; font-weight: 700;">${escapeHtml(n)}</text>
+                ${stats || tag ? `<text x="${x}" y="${y + 15}" text-anchor="middle" style="fill: currentColor; font-size: 11px;">${tag}<tspan style="opacity: 0.8;">${stats}</tspan></text>` : ''}
             </a>`;
     }).join('');
 
     const hasOneWay = edges.some(e => e.oneWay);
+    const roles = new Set(segments.map(defeatRole));
+    const legend = [
+        'Click a segment to jump to it.',
+        roles.has('fatal') ? `<span style="color: var(--danger-red); font-weight: 700;">FATAL</span>: if this segment is destroyed, ${who} is defeated.` : '',
+        roles.has('chain') ? `<span style="color: var(--danger-red); font-weight: 700;">CHAIN</span> (dashed red border): once every Chain segment is destroyed, ${who} is defeated.` : '',
+        hasOneWay ? 'Dashed arrow: one-way link.' : '',
+    ].filter(Boolean).join('<br>');
     return `
         <svg class="seg-map" viewBox="0 0 ${vbW} ${vbH}" style="display: block; width: 100%; max-width: ${vbW}px; margin: 0.5rem auto 0.75rem;" role="img" aria-label="Segment map">
             <defs>
@@ -308,8 +319,16 @@ function renderSegmentMap(adjacency, segments) {
             ${nodes}
         </svg>
         <p style="font-size: 0.8rem; opacity: 0.75; text-align: center; margin: 0 0 0.75rem;">
-            Click a segment to jump to it. Red = Fatal.${hasOneWay ? ' Dashed arrow = one-way.' : ''}
+            ${legend}
         </p>`;
+}
+
+// 'fatal' / 'chain' / null: how destroying this segment counts toward defeating the colossus
+function defeatRole(seg) {
+    const names = (seg.features || []).map(f => String(f.name || ''));
+    if (names.includes('Fatal')) return 'fatal';
+    if (names.some(n => /^Chain\b/.test(n))) return 'chain';
+    return null;
 }
 
 function renderAdjacency(adjacency, segments = []) {
@@ -350,7 +369,8 @@ function renderSegment(seg) {
         <div id="${segmentAnchor(seg.name)}" style="background: ${bgColor}; border: 0.15rem solid ${borderColor}; border-radius: 0.2rem; padding: 1rem; margin: 0.75rem 0; scroll-margin-top: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
                 <h3 style="margin: 0; color: var(--accent-amber); font-size: 1.1rem;">${escapeHtml(seg.name)}</h3>
-                ${isFatal ? '<span style="background: var(--danger-red); color: white; padding: 0.15rem 0.5rem; border-radius: 0.15rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Fatal</span>' : ''}
+                ${isFatal ? '<span style="background: var(--danger-red); color: white; padding: 0.15rem 0.5rem; border-radius: 0.15rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Fatal</span>'
+                    : defeatRole(seg) === 'chain' ? '<span style="border: 0.1rem dashed var(--danger-red); color: var(--danger-red); padding: 0.1rem 0.45rem; border-radius: 0.15rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Chain</span>' : ''}
             </div>
 
             <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr);">

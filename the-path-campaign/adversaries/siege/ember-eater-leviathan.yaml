@@ -14,9 +14,9 @@ segments:
   - Foot
   - Left Eye Stalk
   - Right Eye Stalk
-  - Base
-  - Middle
-  - Top
+  - Lower Shell
+  - Middle Shell
+  - Upper Shell
 
 thresholds: 16/25
 stress: 5
@@ -31,19 +31,19 @@ adjacency:
   Foot:
     - Left Eye Stalk
     - Right Eye Stalk
-    - Base
+    - Lower Shell
   Left Eye Stalk:
     - Foot
   Right Eye Stalk:
     - Foot
-  Base:
+  Lower Shell:
     - Foot
-    - Middle
-  Middle:
-    - Base
-    - Top
-  Top:
-    - Middle
+    - Middle Shell
+  Middle Shell:
+    - Lower Shell
+    - Upper Shell
+  Upper Shell:
+    - Middle Shell
 
 features:
   - name: Fear Generation
@@ -69,17 +69,17 @@ features:
   - name: Charging the Shell
     type: Siege Activation
     description: |
-      Instead of moving, the Ember-Eater charges. Light climbs one section through its shell with each activation: first the Base, then the Middle, then the Top. When the Top lights up on the third activation, it fires Concentrated Mist straight away and the shell goes dark again. Moving does not reset the light; it holds where it was and continues with the next charge.
+      Instead of moving, the Ember-Eater charges. Light climbs one section through its shell with each activation: first the Lower Shell, then the Middle Shell, then the Upper Shell. When the Upper Shell lights up on the third activation, it fires Concentrated Mist straight away and the shell goes dark again. Moving does not reset the light; it holds where it was and continues with the next charge.
 
   - name: Charging Under Attack
     type: Passive
     description: |
-      While the Ember-Eater is in a fight and can't use its siege activation to charge (defenders share its zone, or the fight happens outside a siege), track a Charge counter starting at 0. Each time one of its segments is spotlighted, raise the counter by 1. When it reaches 8, the light climbs one section as with Charging the Shell (firing Concentrated Mist if the Top lights up) and the counter resets to 0.
+      While the Ember-Eater is in a fight and can't use its siege activation to charge (defenders share its zone, or the fight happens outside a siege), track a Charge counter starting at 0. Each time one of its segments is spotlighted, raise the counter by 1. When it reaches 8, the light climbs one section as with Charging the Shell (firing Concentrated Mist if the Upper Shell lights up) and the counter resets to 0.
 
   - name: Concentrated Mist
     type: Passive
     description: |
-      The shot is mist packed so dense it behaves like seawater. It lands on the Sacred Flame: the flame's reserve drops by 1 (during a Flame Crisis, Cold rises by 1 instead). Every PC on the map gains 2 Mist tokens. If both Eye Stalks are Destroyed, the shot misses the flame, but the Mist tokens still land. If the Top is Destroyed, the Ember-Eater can no longer charge or fire.
+      The shot is mist packed so dense it behaves like seawater. It lands on the Sacred Flame: the flame's reserve drops by 1 (during a Flame Crisis, Cold rises by 1 instead). Every PC on the map gains 2 Mist tokens. If both Eye Stalks are Destroyed, the shot misses the flame, but the Mist tokens still land. If the Upper Shell is Destroyed, the Ember-Eater can no longer charge or fire.
 
 ---
 
@@ -88,7 +88,7 @@ segment_of: Ember-Eater Leviathan
 adjacent_segments:
   - Left Eye Stalk
   - Right Eye Stalk
-  - Base
+  - Lower Shell
 
 map_position: [1, 2]
 
@@ -108,9 +108,9 @@ features:
       When this segment is Destroyed, the Ember-Eater is defeated.
 
   - name: Crushing Slide
-    type: Action
+    type: Passive
     description: |
-      Make a standard attack against a target within Melee range of the Foot.
+      Crushing Slide can only target creatures on the ground, not anyone who has climbed onto the Ember-Eater.
 
   - name: Thick Sole
     type: Passive
@@ -182,11 +182,11 @@ features:
 
 ---
 
-name: Base
+name: Lower Shell
 segment_of: Ember-Eater Leviathan
 adjacent_segments:
   - Foot
-  - Middle
+  - Middle Shell
 
 map_position: [1, 1.2]
 
@@ -203,17 +203,12 @@ features:
   - name: Chain
     type: Passive
     description: |
-      When the Base, Middle and Top are all Destroyed, the Ember-Eater is defeated.
-
-  - name: Not Climbable
-    type: Passive
-    description: |
-      This segment can't be climbed from the ground. It can only be reached from an adjacent segment.
+      When the Lower Shell, Middle Shell and Upper Shell are all Destroyed, the Ember-Eater is defeated.
 
   - name: Prayer Flags
     type: Passive
     description: |
-      Stupas stand around the Base with prayer flags strung between them. While this segment is not Destroyed, the Ember-Eater exerts a Nothing (1) effect: all PCs in its zone reduce their Hope die by one step.
+      Stupas stand around the Lower Shell with prayer flags strung between them. While this segment is not Destroyed, the Ember-Eater exerts a Nothing (1) effect: all PCs in its zone reduce their Hope die by one step.
 
   - name: Throw Mist
     type: Action
@@ -222,11 +217,11 @@ features:
 
 ---
 
-name: Middle
+name: Middle Shell
 segment_of: Ember-Eater Leviathan
 adjacent_segments:
-  - Base
-  - Top
+  - Lower Shell
+  - Upper Shell
 
 map_position: [1.25, 0.6]
 
@@ -237,34 +232,29 @@ features:
   - name: Chain
     type: Passive
     description: |
-      When the Base, Middle and Top are all Destroyed, the Ember-Eater is defeated.
-
-  - name: Not Climbable
-    type: Passive
-    description: |
-      This segment can't be climbed from the ground. It can only be reached from an adjacent segment.
+      When the Lower Shell, Middle Shell and Upper Shell are all Destroyed, the Ember-Eater is defeated.
 
   - name: Ghost Fish Swarm
     type: Passive
     description: |
-      Glowing Ghost Fish circle the Middle and light the shell as they swarm. While this segment is not Destroyed, the Middle and the Top can't be targeted by ranged attacks from off the shell, and flying creatures can't reach them.
+      Glowing Ghost Fish circle the Middle Shell and light the shell as they swarm. While this segment is not Destroyed, the Middle Shell and the Upper Shell can't be targeted by ranged attacks from off the shell. The swarm is too thick to fly through: a creature can't fly onto the Middle Shell or the Upper Shell, and has to climb up to them from the Lower Shell.
 
   - name: Nibbling Fish
     type: Passive
     description: |
-      While this segment is not Destroyed, a PC who ends their turn on the Middle or the Top marks 1 HP.
+      While this segment is not Destroyed, a PC who ends their turn on the Middle Shell or the Upper Shell marks 1 HP.
 
   - name: Crab Grip
     type: Passive
     description: |
-      When a PC reaches the Middle or starts their turn there, they make a Strength Reaction Roll (14). On a failure, crabs grab them and they are Restrained until they succeed on an action roll (14) to break free. A PC who is already Restrained does not roll again.
+      When a PC reaches the Middle Shell or starts their turn there, they make a Strength Reaction Roll (14). On a failure, crabs grab them and they are Restrained until they succeed on an action roll (14) to break free. A PC who is already Restrained does not roll again.
 
 ---
 
-name: Top
+name: Upper Shell
 segment_of: Ember-Eater Leviathan
 adjacent_segments:
-  - Middle
+  - Middle Shell
 
 map_position: [1.5, 0]
 
@@ -275,12 +265,7 @@ features:
   - name: Chain
     type: Passive
     description: |
-      When the Base, Middle and Top are all Destroyed, the Ember-Eater is defeated.
-
-  - name: Not Climbable
-    type: Passive
-    description: |
-      This segment can't be climbed from the ground. It can only be reached from an adjacent segment.
+      When the Lower Shell, Middle Shell and Upper Shell are all Destroyed, the Ember-Eater is defeated.
 
   - name: The Barrel
     type: Passive
@@ -290,7 +275,7 @@ features:
   - name: Weak Point
     type: Passive
     description: |
-      Once the Middle is Destroyed, the Top can be targeted by ranged attacks from the ground.
+      Once the Middle Shell is Destroyed, the Upper Shell can be targeted by ranged attacks from the ground.
 
 ---
 
