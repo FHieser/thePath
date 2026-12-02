@@ -164,7 +164,7 @@ function displayColossus(docs, selectedPhase) {
             </div>
 
             <!-- Adjacency Map -->
-            ${adjacency ? renderAdjacency(adjacency, segments, framework.map) : ''}
+            ${adjacency ? renderAdjacency(adjacency, segments) : ''}
 
             <!-- Segments -->
             <h2 style="color: var(--accent-amber); margin-top: 2rem; border-bottom: 0.15rem solid var(--danger-red);">Segments</h2>
@@ -212,18 +212,16 @@ function parseAdjacencyEdges(adjacency, names) {
     });
 }
 
-// Grid positions [col, row]: from the framework's `map:` field if present,
-// otherwise a layered layout grown from the best-connected segment of each group.
-function layoutSegments(names, edges, map) {
+// Grid positions [col, row] (row 0 on top): from each segment's `map_position` if any
+// segment has one, otherwise a layered layout grown from the best-connected segment.
+function layoutSegments(segments, edges) {
+    const names = segments.map(s => s.name);
     const pos = {};
-    if (map && typeof map === 'object') {
-        let maxRow = 0;
-        for (const n of names) {
-            const p = map[n];
-            if (Array.isArray(p) && p.length === 2) { pos[n] = [Number(p[0]), Number(p[1])]; maxRow = Math.max(maxRow, pos[n][1]); }
-        }
-        const missing = names.filter(n => !pos[n]);
-        missing.forEach((n, i) => { pos[n] = [i, maxRow + 1]; });
+    const placed = segments.filter(s => Array.isArray(s.map_position) && s.map_position.length === 2);
+    if (placed.length) {
+        placed.forEach(s => { pos[s.name] = [Number(s.map_position[0]), Number(s.map_position[1])]; });
+        const maxRow = Math.max(...placed.map(s => pos[s.name][1]));
+        names.filter(n => !pos[n]).forEach((n, i) => { pos[n] = [i, maxRow + 1]; });
         return pos;
     }
 
@@ -253,12 +251,12 @@ function layoutSegments(names, edges, map) {
     return pos;
 }
 
-function renderSegmentMap(adjacency, segments, map) {
+function renderSegmentMap(adjacency, segments) {
     const names = segments.map(s => s.name);
     if (names.length < 2) return '';
     const byName = Object.fromEntries(segments.map(s => [s.name, s]));
     const edges = parseAdjacencyEdges(adjacency, new Set(names));
-    const pos = layoutSegments(names, edges, map);
+    const pos = layoutSegments(segments, edges);
 
     const DX = 175, DY = 90, W = 150, H = 50, PAD = 12;
     const cols = names.map(n => pos[n][0]);
@@ -314,11 +312,11 @@ function renderSegmentMap(adjacency, segments, map) {
         </p>`;
 }
 
-function renderAdjacency(adjacency, segments = [], map = null) {
+function renderAdjacency(adjacency, segments = []) {
     let html = `
         <div style="background: rgba(17, 68, 102, 0.15); border: 0.15rem solid var(--primary-blue); border-radius: 0.2rem; padding: 1rem; margin: 1rem 0;">
             <h3 style="margin-top: 0; color: var(--primary-blue);">Segment Map</h3>
-            ${renderSegmentMap(adjacency, segments, map)}
+            ${renderSegmentMap(adjacency, segments)}
     `;
 
     for (const [segment, neighbors] of Object.entries(adjacency)) {
