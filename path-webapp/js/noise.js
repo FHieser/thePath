@@ -64,6 +64,28 @@ function sustain(ctx, t, dur, peak, { attack = Math.min(0.6, dur * 0.3), release
     return envelope(ctx, t, { attack, hold: Math.max(0, dur - attack - release), release, peak });
 }
 
+// The language's shape rule, in volume. Pitch alone is hard to follow (especially in noise),
+// but loudness is easy, so `contour` makes direction obvious:
+//   contour: in   swells from quiet to full and arrives (Toward)
+//   contour: out  starts full and fades off into the distance (Away)
+// Without `contour` the sound is steady (sustain with the given defaults). The ramps are
+// exponential, so the swell/fade is even to the ear rather than all at one end.
+function contourEnv(ctx, t, dur, peak, p, defaults) {
+    if (p.contour !== 'in' && p.contour !== 'out') return sustain(ctx, t, dur, peak, defaults);
+    const g = ctx.createGain();
+    const P = Math.max(peak, 0.0002);
+    g.gain.setValueAtTime(0.0001, t);
+    if (p.contour === 'in') {
+        g.gain.exponentialRampToValueAtTime(P * 0.04, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(P, t + dur * 0.88);
+    } else {
+        g.gain.exponentialRampToValueAtTime(P, t + 0.06);
+        g.gain.exponentialRampToValueAtTime(P * 0.02, t + dur * 0.92);
+    }
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    return g;
+}
+
 function filter(ctx, type, freq, q = 0.7) {
     const f = ctx.createBiquadFilter();
     f.type = type;
@@ -121,7 +143,7 @@ const SOUNDS = {
             g.gain.value = a;
             glide(ctx, 'sine', f * r + off, to * r + off, t, dur).connect(g).connect(lp);
         });
-        lp.connect(sustain(ctx, t, dur, (p.gain ?? 1) * 0.3)).connect(dest);
+        lp.connect(contourEnv(ctx, t, dur, (p.gain ?? 1) * 0.3, p)).connect(dest);
         return dur;
     },
 
@@ -205,13 +227,15 @@ const SOUNDS = {
     },
 
     // Mist. Bright, sharp noise, like steam venting; the filter can sweep (pitch → toPitch).
+    // A sweep is only audible if the band is narrow: `q` (default 0.8) around 3 makes the
+    // noise "whistle" enough that rising and falling can be told apart.
     hiss(ctx, dest, t, p) {
         const dur = p.dur ?? 0.9;
         const from = p.pitch ?? 5000;
         noiseSource(ctx, t, dur)
             .connect(filter(ctx, 'highpass', 1200))
-            .connect(sweepFilter(ctx, 'bandpass', from, p.toPitch ?? from, 0.8, t, dur))
-            .connect(sustain(ctx, t, dur, (p.gain ?? 1) * 0.35, {
+            .connect(sweepFilter(ctx, 'bandpass', from, p.toPitch ?? from, p.q ?? 0.8, t, dur))
+            .connect(contourEnv(ctx, t, dur, (p.gain ?? 1) * 0.35 * Math.sqrt(p.q ?? 0.8) / Math.sqrt(0.8), p, {
                 attack: p.attack ?? Math.min(0.35, dur * 0.3),
                 release: p.release ?? Math.min(0.6, dur * 0.45),
             }))
@@ -240,7 +264,7 @@ const SOUNDS = {
             g.gain.value = a;
             o.connect(g).connect(sum);
         });
-        sum.connect(sustain(ctx, t, dur, (p.gain ?? 1) * 0.09)).connect(dest);
+        sum.connect(contourEnv(ctx, t, dur, (p.gain ?? 1) * 0.09, p)).connect(dest);
         return dur;
     },
 
@@ -269,9 +293,8 @@ const SOUNDS = {
         depth.gain.value = 0.45;
         lfo.connect(depth).connect(throb.gain);
 
-        const env = p.fade
-            ? sustain(ctx, t, dur, (p.gain ?? 1) * 0.35, { attack: 0.2, release: dur * 0.75 })
-            : sustain(ctx, t, dur, (p.gain ?? 1) * 0.35);
+        // `fade: true` is the older spelling of `contour: out`.
+        const env = contourEnv(ctx, t, dur, (p.gain ?? 1) * 0.35, p.fade ? { ...p, contour: 'out' } : p);
         lp.connect(throb).connect(env).connect(dest);
         return dur;
     },
@@ -290,7 +313,7 @@ const SOUNDS = {
             .connect(sweepFilter(ctx, 'bandpass', from, p.toPitch ?? from, 0.5, t, dur))
             .connect(filter(ctx, 'lowpass', 3200))
             .connect(breath)
-            .connect(envelope(ctx, t, { attack: dur * 0.4, release: dur * 0.6, peak: (p.gain ?? 1) * 0.5 }))
+            .connect(contourEnv(ctx, t, dur, (p.gain ?? 1) * 0.5, p, { attack: dur * 0.4, release: dur * 0.6 }))
             .connect(dest);
         return dur;
     },
@@ -423,6 +446,75 @@ let baseSounds = [];
 let rootsByName = {};
 let shapeNames = new Set();
 
+// ─── Player learning ─────────────────────────────────────────────────────────
+// The GM ticks off the roots (base sounds) the players have learned. Words are never ticked
+// themselves: a word is understood once every root it is built from is learned. Stored in
+// this browser only (localStorage), so it survives reloads but not a different device.
+
+const LEARNED_KEY = 'thePath.fireBornNoise.learnedRoots';
+const ONLY_KEY = 'thePath.fireBornNoise.onlyUnderstood';
+let learned = new Set();
+let onlyUnderstood = false;
+
+function loadLearning() {
+    try { learned = new Set(JSON.parse(localStorage.getItem(LEARNED_KEY) || '[]')); } catch { learned = new Set(); }
+    try { onlyUnderstood = localStorage.getItem(ONLY_KEY) === '1'; } catch { onlyUnderstood = false; }
+}
+
+function saveLearning() {
+    try {
+        localStorage.setItem(LEARNED_KEY, JSON.stringify([...learned]));
+        localStorage.setItem(ONLY_KEY, onlyUnderstood ? '1' : '0');
+    } catch { /* private window or blocked storage: works for this visit only */ }
+}
+
+const wordRoots = word => [...new Set((word.roots || []).filter(r => !shapeNames.has(r)))];
+const wordShapes = word => (word.roots || []).filter(r => shapeNames.has(r));
+
+// "Made of ✓ Life + Motion, said Toward": which base sounds a word uses, and which are known.
+function renderWordParts(word) {
+    const roots = wordRoots(word);
+    if (!roots.length) return '';
+    const known = roots.filter(r => learned.has(r)).length;
+    const all = known === roots.length;
+    const parts = roots.map(r => {
+        const sound = rootsByName[r]?.sound;
+        const k = learned.has(r);
+        return `<span class="part${k ? ' known' : ''}" title="${escapeAttr(sound || r)}${k ? ' (learned)' : ' (not learned yet)'}">${k ? '✓ ' : ''}${escapeHtml(r)}</span>`;
+    }).join('<span class="part-plus">+</span>');
+    const shapes = wordShapes(word);
+    const said = shapes.length ? `<span class="part-said">said ${escapeHtml(shapes.join(', ').toLowerCase())}</span>` : '';
+    const status = all ? 'players understand this'
+        : known ? `${known} of ${roots.length} learned` : 'nothing learned yet';
+    return `<p class="word-parts${all ? ' complete' : ''}">Made of ${parts}${said}<span class="part-status">${status}</span></p>`;
+}
+
+function updateLearning() {
+    document.querySelectorAll('.base-card').forEach(card =>
+        card.classList.toggle('learned', learned.has(card.dataset.root)));
+    let understood = 0;
+    document.querySelectorAll('#noise-words .word-card').forEach(card => {
+        const word = wordsById[card.dataset.id];
+        const roots = wordRoots(word);
+        const all = roots.length > 0 && roots.every(r => learned.has(r));
+        if (all) understood++;
+        card.classList.toggle('understood', all);
+        const slot = card.querySelector('.word-parts-slot');
+        if (slot) slot.innerHTML = renderWordParts(word);
+    });
+    document.querySelectorAll('#noise-words .nav-section').forEach(sec => {
+        sec.hidden = onlyUnderstood && !sec.querySelector('.word-card.understood');
+    });
+    document.getElementById('noise-words').classList.toggle('only-understood', onlyUnderstood);
+    const only = document.getElementById('only-understood');
+    if (only) only.checked = onlyUnderstood;
+    const summary = document.getElementById('learn-summary');
+    if (summary) {
+        const total = Object.keys(wordsById).length;
+        summary.textContent = `Players know ${learned.size} of ${baseSounds.length} roots · understand ${understood} of ${total} words`;
+    }
+}
+
 function renderBaseSound(s, i) {
     const root = rootsByName[s.root];
     const steady = s.meaning ? `
@@ -436,7 +528,7 @@ function renderBaseSound(s, i) {
             ${v.meaning ? `<span class="variant-meaning">${escapeHtml(v.meaning)}</span>` : ''}
         </div>`).join('');
     return `
-        <div class="word-card base-card">
+        <div class="word-card base-card" data-root="${escapeAttr(s.root || '')}">
             <button class="word-play" data-base="${i}" data-variant="-1" title="Play">
                 <span class="word-icon">▶</span>
                 <span class="base-title">
@@ -444,6 +536,9 @@ function renderBaseSound(s, i) {
                     ${s.root ? `<span class="base-sound-name">${escapeHtml(s.name)}</span>` : ''}
                 </span>
             </button>
+            ${s.root ? `<label class="learn-toggle" title="Tick when the players have learned this root">
+                <input type="checkbox" data-learn="${escapeAttr(s.root)}"${learned.has(s.root) ? ' checked' : ''}> Learned
+            </label>` : ''}
             <p class="base-desc">${escapeHtml(s.description || '')}</p>
             ${root ? `<p class="word-note">${escapeHtml(root.meaning)}</p>` : ''}
             ${variants ? `<div class="variant-row">${variants}</div>` : ''}
@@ -451,8 +546,6 @@ function renderBaseSound(s, i) {
 }
 
 function renderWordCard(word) {
-    const roots = (word.roots || []).map(r =>
-        `<span class="root-chip${shapeNames.has(r) ? ' shape' : ''}">${escapeHtml(r)}</span>`).join('');
     return `
         <div class="word-card" data-id="${escapeAttr(word.id)}">
             <button class="word-play" data-play="${escapeAttr(word.id)}" title="Play">
@@ -460,7 +553,7 @@ function renderWordCard(word) {
                 <span class="word-name">${escapeHtml(word.word)}</span>
             </button>
             <button class="word-add" data-add="${escapeAttr(word.id)}" title="Add to phrase">+</button>
-            ${roots ? `<div class="word-roots">${roots}</div>` : ''}
+            <div class="word-parts-slot">${renderWordParts(word)}</div>
             ${word.note ? `<p class="word-note">${escapeHtml(word.note)}</p>` : ''}
         </div>`;
 }
@@ -516,6 +609,7 @@ function render(data) {
         </div>`).join('');
 
     renderPhrase();
+    updateLearning();
 }
 
 function wireEvents() {
@@ -558,6 +652,25 @@ function wireEvents() {
         }
     });
 
+    document.addEventListener('change', e => {
+        const box = e.target.closest('[data-learn]');
+        if (box) {
+            if (box.checked) learned.add(box.dataset.learn);
+            else learned.delete(box.dataset.learn);
+        } else if (e.target.id === 'only-understood') {
+            onlyUnderstood = e.target.checked;
+        } else return;
+        saveLearning();
+        updateLearning();
+    });
+    document.getElementById('learn-reset').addEventListener('click', () => {
+        if (!learned.size || !confirm('Forget everything the players have learned?')) return;
+        learned.clear();
+        document.querySelectorAll('[data-learn]').forEach(b => { b.checked = false; });
+        saveLearning();
+        updateLearning();
+    });
+
     document.getElementById('phrase-play').addEventListener('click', () => {
         const chips = () => document.querySelectorAll('.phrase-chip');
         playWords(phrase.map(id => wordsById[id]), {
@@ -580,6 +693,7 @@ function wireEvents() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    loadLearning();
     wireEvents();
     try {
         const response = await fetch(NOISE_URL);

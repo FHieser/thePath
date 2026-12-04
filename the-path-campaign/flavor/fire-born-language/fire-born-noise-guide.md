@@ -43,8 +43,8 @@ A root can be said in different shapes. The shape changes the meaning:
 
 | Shape | How | Meaning |
 |---|---|---|
-| **Toward** | The sound rises in pitch | Approach, here, positive, a question |
-| **Away** | The sound falls in pitch, or recedes and fades | Departure, there, negative |
+| **Toward** | The sound rises in pitch **and swells in**, like something arriving | Approach, here, positive, a question |
+| **Away** | The sound falls in pitch **and fades off**, like something leaving | Departure, there, negative |
 | **Repeated** | The sound is said two or three times | Urgency, emphasis |
 
 Hello and Bye are the clearest example: both are Life + Things, said Toward ("alive, here": the drone rises, the crackle builds) or Away ("alive, there": the drone sinks, the crackle settles).
@@ -76,8 +76,8 @@ Every base sound has a steady form and three variants on the Noise page, and eac
 | | Going | Go / leave / away from us |
 | | Fast | Hurry / charge / flee |
 | **Tactics** | Steady | Careful / a plan |
-| | Long swell | Wait / hold position |
-| | Darker | Hide / stay unseen |
+| | Twice, slow | Wait / hold position |
+| | Sinking | Hide / stay unseen |
 | | Repeated | Quiet! / be still |
 
 These are stored in the YAML under `base_sounds`: `meaning:` on the base sound for the steady form, and `meaning:` on each variant. When you add a variant, give it a meaning too.
@@ -86,6 +86,14 @@ These are stored in the YAML under `base_sounds`: `meaning:` on the base sound f
 
 - **Yes** = Life flaring + Motion coming: "I burn bright, it comes to me."
 - **No** = Mist + Motion going: "Mist, away."
+
+**Pitch alone is not enough.** Players struggle to hear whether a hiss or a hover is rising or falling. So every Toward sound also gets louder and every Away sound fades off, the way something sounds when it comes closer or moves away. Within one root, variants should differ in **rhythm or volume shape** (one long sound, two slow ones, three quick ones, one that sinks away), not in small changes of length or color. Tactics shows this: Steady is one hush, Wait is two slow ones, Hide sinks and fades, Quiet! is three quick ones.
+
+### Teaching it to the players
+
+The Noise page has a **Learned** checkbox on each base sound. Tick it once the players have worked out a root. You never tick words: each word card shows which roots it's made of, marks the ones the players know, and turns green once they know all of them. At that point the players can piece the word together themselves. **Only show words the players understand** narrows the dictionary to those words, which is useful at the table. The ticks are saved in your browser, so they survive reloads but don't carry over to another device.
+
+Let the players learn the roots one at a time, the base sound together with its variants. The combination words then come for free.
 
 ### Building a new word
 
@@ -192,8 +200,8 @@ Each step in `sequence` names a sound (`p`) plus any parameters. The full parame
 
 | Shape | How to write it |
 |---|---|
-| Toward | Drones and hover: `to` higher than `pitch`. Hiss and hush: `toPitch` higher. Crackle: `toDensity` higher |
-| Away | The same, but lower. Hover can also use `fade: true` |
+| Toward | Drones and hover: `to` higher than `pitch`. Hiss and hush: `toPitch` higher (hiss also `q: 3`). Add `contour: in`. Crackle: `toDensity` and `toSize` higher |
+| Away | The same, but lower, with `contour: out` |
 | Repeated | The same step two or three times, with a small `gap` |
 
 **Tuning tips:**

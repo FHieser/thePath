@@ -21,8 +21,8 @@ base_sounds:
     meaning: "Thing / object / something"
     sequence: [{ p: lowDrone, dur: 3.5 }]
     variants:
-      - { label: Rising, meaning: "Here / this place / near", sequence: [{ p: lowDrone, pitch: 40, to: 62, dur: 3 }] }
-      - { label: Falling, meaning: "There / that place / far", sequence: [{ p: lowDrone, pitch: 62, to: 38, dur: 3 }] }
+      - { label: Rising, meaning: "Here / this place / near", sequence: [{ p: lowDrone, pitch: 36, to: 82, dur: 3, contour: in }] }
+      - { label: Falling, meaning: "There / that place / far", sequence: [{ p: lowDrone, pitch: 82, to: 34, dur: 3, contour: out }] }
       - { label: Deeper, meaning: "Below / underground / the deep", sequence: [{ p: lowDrone, pitch: 36, dur: 3.5, beat: 0.4 }] }
 
   - id: flame-crackle
@@ -43,8 +43,8 @@ base_sounds:
     meaning: "The mist / danger"
     sequence: [{ p: hiss, dur: 1.2, pitch: 5500, attack: 0.04, release: 0.26 }]
     variants:
-      - { label: Rising, meaning: "The mist is coming / a threat approaches", sequence: [{ p: hiss, dur: 1.8, pitch: 3000, toPitch: 9000, attack: 0.6, release: 0.7 }] }
-      - { label: Falling, meaning: "The mist withdraws / the threat is gone", sequence: [{ p: hiss, dur: 1.8, pitch: 9000, toPitch: 3000, attack: 0.6, release: 0.7 }] }
+      - { label: Rising, meaning: "The mist is coming / a threat approaches", sequence: [{ p: hiss, dur: 2.2, pitch: 1500, toPitch: 10000, q: 3, contour: in }] }
+      - { label: Falling, meaning: "The mist withdraws / the threat is gone", sequence: [{ p: hiss, dur: 2.2, pitch: 10000, toPitch: 1500, q: 3, contour: out }] }
       - { label: Bursts, meaning: "Danger now! / alarm", sequence: [{ p: hiss, dur: 0.6, pitch: 6000, attack: 0.2, release: 0.3 }, { p: hiss, dur: 0.6, pitch: 6000, attack: 0.2, release: 0.3, gap: 0.05 }, { p: hiss, dur: 0.6, pitch: 6000, attack: 0.2, release: 0.3, gap: 0.05 }] }
 
   - id: high-drone
@@ -54,8 +54,8 @@ base_sounds:
     meaning: "Holy / artifact"
     sequence: [{ p: highDrone, dur: 3.5 }]
     variants:
-      - { label: Rising, meaning: "Prayer / asking (What?)", sequence: [{ p: highDrone, pitch: 500, to: 900, dur: 3 }] }
-      - { label: Falling, meaning: "Defiled / destroyed", sequence: [{ p: highDrone, pitch: 900, to: 450, dur: 3 }] }
+      - { label: Rising, meaning: "Prayer / asking (What?)", sequence: [{ p: highDrone, pitch: 450, to: 1000, dur: 3, contour: in }] }
+      - { label: Falling, meaning: "Defiled / destroyed", sequence: [{ p: highDrone, pitch: 1000, to: 400, dur: 3, contour: out }] }
       - { label: Higher, meaning: "The God himself", sequence: [{ p: highDrone, pitch: 1900, dur: 3, beat: 5, under: 0 }] }
 
   - id: hover
@@ -65,19 +65,19 @@ base_sounds:
     meaning: "Moving / travel"
     sequence: [{ p: hover, dur: 3.5 }]
     variants:
-      - { label: Coming, meaning: "Come / approach / toward us", sequence: [{ p: hover, dur: 3, pitch: 160, to: 230, rate: 3, toRate: 9 }] }
-      - { label: Going, meaning: "Go / leave / away from us", sequence: [{ p: hover, dur: 4, pitch: 200, to: 130, rate: 7, toRate: 2, fade: true }] }
-      - { label: Fast, meaning: "Hurry / charge / flee", sequence: [{ p: hover, dur: 3, rate: 11 }] }
+      - { label: Coming, meaning: "Come / approach / toward us", sequence: [{ p: hover, dur: 3, pitch: 110, to: 300, rate: 2, toRate: 12, contour: in }] }
+      - { label: Going, meaning: "Go / leave / away from us", sequence: [{ p: hover, dur: 3.5, pitch: 300, to: 100, rate: 12, toRate: 1.5, contour: out }] }
+      - { label: Fast, meaning: "Hurry / charge / flee", sequence: [{ p: hover, dur: 3, rate: 14 }] }
 
   - id: hush
     name: Hushing
     root: Tactics
     description: A soft, breathy "shhh", like wind or a whisper. Hiss's gentle twin.
     meaning: "Careful / a plan"
-    sequence: [{ p: hush, dur: 2.5 }]
+    sequence: [{ p: hush, dur: 1.8 }]
     variants:
-      - { label: Long swell, meaning: "Wait / hold position", sequence: [{ p: hush, dur: 4.5 }] }
-      - { label: Darker, meaning: "Hide / stay unseen", sequence: [{ p: hush, dur: 2.5, pitch: 900 }] }
+      - { label: Twice, slow, meaning: "Wait / hold position", sequence: [{ p: hush, dur: 1.6 }, { p: hush, dur: 1.6, gap: 0.6 }] }
+      - { label: Sinking, meaning: "Hide / stay unseen", sequence: [{ p: hush, dur: 2.8, pitch: 1600, toPitch: 400, contour: out }] }
       - { label: Repeated, meaning: "Quiet! / be still", sequence: [{ p: hush, dur: 0.7 }, { p: hush, dur: 0.7, gap: 0.1 }, { p: hush, dur: 0.7, gap: 0.1 }] }
 
 # One root per base sound, each with its own category. Every word is built from one or more of these.
@@ -104,10 +104,10 @@ roots:
 # Shapes change how a root is said. Any root can take any shape.
 shapes:
   - shape: Toward
-    how: The sound rises in pitch
+    how: The sound rises in pitch and swells in, like something arriving
     meaning: Approach, here, positive, a question
   - shape: Away
-    how: The sound falls in pitch (or recedes and fades)
+    how: The sound falls in pitch and fades off, like something leaving
     meaning: Departure, there, negative
   - shape: Repeated
     how: The sound is said two or three times
@@ -120,25 +120,28 @@ shapes:
 #   (default)  starts after the previous sound ends, plus `gap` seconds (default 0.06, may be negative)
 #   with: true starts at the same moment as the previous sound
 #   at: 1.2    starts 1.2 seconds after the word begins
+#
+# contour (every sound except crackle): `in` swells from quiet to full (Toward), `out` starts full
+# and fades off (Away). Leave it out for a steady sound.
 sounds:
   - id: lowDrone
     description: "Things. Deep beating hum, felt more than heard."
-    params: "pitch (Hz, ~35-70, default 48), to (pitch at the end), beat (Hz between the beating tones), dur, gain"
+    params: "pitch (Hz, ~35-80, default 48), to (pitch at the end), beat (Hz between the beating tones), dur, contour, gain"
   - id: crackle
     description: "Life. A fire: low flickering lapping, ringing crackles and a faint hiss."
     params: "dur, density (pops per second, default 20), toDensity, gain, toGain, size (1 = normal; bigger = lower, longer pops and more big ones), toSize, body (level of the low lapping under the pops, default 0.35), toBody, tone (brightness cutoff in Hz, lower = duller), toTone, dying (shortcut: thins out, quietens, shrinks and goes dull toward the end)"
   - id: hiss
     description: "Mist. Sharp steam venting."
-    params: "pitch, toPitch (filter sweep in Hz), dur, attack, release (fade in/out seconds; soft by default), gain"
+    params: "pitch, toPitch (filter sweep in Hz), q (band narrowness, default 0.8; ~3 makes sweeps audible), dur, attack, release (fade in/out seconds; soft by default), contour, gain"
   - id: highDrone
     description: "The God. Glassy tone with a slow shimmer, slight vibrato and deeper undertones."
-    params: "pitch (Hz, ~450-2000, default 650), to, beat, under (undertone amount, 0 = none, default 1), dur, gain"
+    params: "pitch (Hz, ~400-2000, default 650), to, beat, under (undertone amount, 0 = none, default 1), dur, contour, gain"
   - id: hover
     description: "Motion. Floating, throbbing tone. Volume pulses, pitch drifts."
-    params: "pitch, to, rate (throbs per second), toRate, fade (true fades out like it drifts away), dur, gain"
+    params: "pitch, to, rate (throbs per second), toRate, dur, contour, gain"
   - id: hush
     description: "Tactics. Soft, dark, breathy noise that swells and wavers."
-    params: "pitch (filter center, lower = darker, default 1600), toPitch (sweep), dur, gain"
+    params: "pitch (filter center, lower = darker, default 1600), toPitch (sweep), dur, contour, gain"
   - id: rest
     description: Silence.
     params: "dur"
@@ -159,7 +162,7 @@ words:
     note: More acknowledgment than greeting. "Alive, here." The brazier builds as the drone rises.
     sequence:
       - { p: crackle, dur: 2.0, density: 8, toDensity: 35, gain: 0.6, toGain: 1 }
-      - { p: lowDrone, pitch: 42, to: 60, dur: 2.0, with: true }
+      - { p: lowDrone, pitch: 38, to: 72, dur: 2.0, contour: in, with: true }
 
   - id: bye
     word: Bye
@@ -168,7 +171,7 @@ words:
     note: '"Alive, there." The brazier settles and the drone sinks away. They do not wait for a reply.'
     sequence:
       - { p: crackle, dur: 2.0, density: 30, toDensity: 6, gain: 1, toGain: 0.5 }
-      - { p: lowDrone, pitch: 60, to: 40, dur: 2.0, with: true }
+      - { p: lowDrone, pitch: 72, to: 36, dur: 2.0, contour: out, with: true }
 
   - id: "yes"
     word: Yes
@@ -177,7 +180,7 @@ words:
     note: '"I burn bright, it comes to me." The flame flares while the hover comes closer.'
     sequence:
       - { p: crackle, dur: 1.8, density: 6, toDensity: 70, gain: 0.4, toGain: 1.6, size: 0.7, toSize: 2, body: 0.1, toBody: 0.9 }
-      - { p: hover, dur: 1.8, pitch: 170, to: 230, rate: 4, toRate: 8, gain: 0.7, with: true }
+      - { p: hover, dur: 1.8, pitch: 120, to: 280, rate: 3, toRate: 11, gain: 0.8, contour: in, with: true }
 
   - id: "no"
     word: No
@@ -186,7 +189,7 @@ words:
     note: '"Mist, away." A hiss, and the hover pushed off.'
     sequence:
       - { p: hiss, dur: 1.4, pitch: 6500, attack: 0.1, release: 0.5 }
-      - { p: hover, dur: 1.8, pitch: 220, to: 140, rate: 7, toRate: 2, fade: true, gain: 0.7, with: true }
+      - { p: hover, dur: 1.8, pitch: 280, to: 110, rate: 11, toRate: 2, contour: out, gain: 0.8, with: true }
 
   - id: question
     word: What? (question)
@@ -194,7 +197,7 @@ words:
     roots: [The God, Toward]
     note: For them, asking is a kind of prayer. Put it after another word to make a question. "Relic · What?" is "Is that a relic?"
     sequence:
-      - { p: highDrone, pitch: 520, to: 1000, dur: 1.2 }
+      - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in }
 
   # ── Beings ───────────────────────────────────────────────────────
   - id: we
@@ -212,7 +215,7 @@ words:
     note: '"Small flame, coming." Mortals are sparks to them. Usually comes with the brazier turning toward someone.'
     sequence:
       - { p: crackle, dur: 1.4, density: 8, gain: 0.8, body: 0.12 }
-      - { p: hover, dur: 1.4, pitch: 170, to: 240, rate: 8, with: true }
+      - { p: hover, dur: 1.4, pitch: 120, to: 280, rate: 4, toRate: 11, contour: in, with: true }
 
   - id: friend
     word: Friend
@@ -221,7 +224,7 @@ words:
     note: Rare. "A flame we pray with." Said of someone who has fed or defended a flame.
     sequence:
       - { p: crackle, dur: 2.4, density: 12, gain: 0.6 }
-      - { p: highDrone, pitch: 560, to: 720, dur: 2.4, with: true }
+      - { p: highDrone, pitch: 480, to: 850, dur: 2.4, contour: in, with: true }
 
   - id: foe
     word: Foe
@@ -229,8 +232,8 @@ words:
     roots: [Mist, Motion, Toward]
     note: '"Mist, coming at us." A foe is danger that moves.'
     sequence:
-      - { p: hover, dur: 2.0, pitch: 150, to: 210, rate: 5, toRate: 10, gain: 0.7 }
-      - { p: hiss, dur: 1.6, pitch: 3000, toPitch: 8000, attack: 0.5, release: 0.4, at: 0.3 }
+      - { p: hover, dur: 2.0, pitch: 120, to: 280, rate: 4, toRate: 12, gain: 0.7, contour: in }
+      - { p: hiss, dur: 1.7, pitch: 1500, toPitch: 9000, q: 3, contour: in, at: 0.3 }
 
   - id: mist-born
     word: Mist Born
@@ -258,8 +261,8 @@ words:
     roots: [The God, Toward, Repeated]
     note: An urgent prayer. A Paladin with a guttering flame might make this sound.
     sequence:
-      - { p: highDrone, pitch: 500, to: 850, dur: 0.9 }
-      - { p: highDrone, pitch: 500, to: 900, dur: 0.9, gap: 0.12 }
+      - { p: highDrone, pitch: 450, to: 950, dur: 0.9, contour: in }
+      - { p: highDrone, pitch: 450, to: 1000, dur: 0.9, contour: in, gap: 0.12 }
 
   - id: come
     word: Come / Follow
@@ -267,14 +270,14 @@ words:
     roots: [Motion, Toward]
     note: The throb quickens as it rises, pulling you along.
     sequence:
-      - { p: hover, dur: 2.4, pitch: 160, to: 230, rate: 3, toRate: 9 }
+      - { p: hover, dur: 2.4, pitch: 110, to: 300, rate: 2, toRate: 12, contour: in }
 
   - id: leave
     word: Go / Leave
     category: Actions
     roots: [Motion, Away]
     sequence:
-      - { p: hover, dur: 2.8, pitch: 220, to: 130, rate: 8, toRate: 2, fade: true }
+      - { p: hover, dur: 2.8, pitch: 300, to: 100, rate: 12, toRate: 1.5, contour: out }
 
   - id: wait
     word: Wait / Hold
@@ -282,7 +285,8 @@ words:
     roots: [Tactics]
     note: One long hush.
     sequence:
-      - { p: hush, dur: 3.0 }
+      - { p: hush, dur: 1.6 }
+      - { p: hush, dur: 1.6, gap: 0.6 }
 
   - id: hide
     word: Hide
@@ -290,7 +294,7 @@ words:
     roots: [Tactics]
     note: The hush, darker and lower.
     sequence:
-      - { p: hush, dur: 2.2, pitch: 900 }
+      - { p: hush, dur: 2.6, pitch: 1600, toPitch: 400, contour: out }
 
   - id: quiet
     word: Quiet!
@@ -359,14 +363,14 @@ words:
     category: Places & States
     roots: [Things, Toward]
     sequence:
-      - { p: lowDrone, pitch: 42, to: 62, dur: 1.6 }
+      - { p: lowDrone, pitch: 36, to: 80, dur: 1.8, contour: in }
 
   - id: there
     word: There
     category: Places & States
     roots: [Things, Away]
     sequence:
-      - { p: lowDrone, pitch: 62, to: 40, dur: 1.6 }
+      - { p: lowDrone, pitch: 80, to: 34, dur: 1.8, contour: out }
 
   - id: location
     word: Location / Place
@@ -393,7 +397,7 @@ words:
     note: Flame, and the mist withdrawing.
     sequence:
       - { p: crackle, dur: 2.4, density: 20, gain: 0.8 }
-      - { p: hiss, dur: 2.0, pitch: 7000, toPitch: 2500, attack: 0.5, release: 0.9, gain: 0.6, at: 0.3 }
+      - { p: hiss, dur: 2.0, pitch: 9000, toPitch: 1500, q: 3, contour: out, gain: 0.6, at: 0.3 }
 
   - id: defiled
     word: Defiled / Destroyed
@@ -401,7 +405,7 @@ words:
     roots: [The God, Away]
     note: A holy thing broken or desecrated. To them, both are the same loss.
     sequence:
-      - { p: highDrone, pitch: 900, to: 450, dur: 2.4 }
+      - { p: highDrone, pitch: 1000, to: 400, dur: 2.4, contour: out }
 
   - id: death
     word: Death / Extinguished

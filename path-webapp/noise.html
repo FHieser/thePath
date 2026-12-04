@@ -145,6 +145,34 @@
         .variant-btn:hover { border-color: var(--accent-amber); }
         .variant-btn.playing { border-color: var(--accent-amber); color: var(--accent-amber); }
 
+        /* Player learning */
+        .learn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.6rem; font-size: 0.85rem; }
+        .learn-summary { font-weight: 700; color: var(--accent-amber); }
+        .learn-filter, .learn-toggle { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+        .learn-toggle { font-size: 0.75rem; opacity: 0.8; align-self: start; }
+        .learn-toggle input, .learn-filter input { accent-color: var(--success-green); cursor: pointer; }
+        .base-card.learned { border-color: #6f9a78; background: rgba(74, 107, 82, 0.18); }
+        .base-card.learned .learn-toggle { opacity: 1; color: #9fd0a9; font-weight: 700; }
+        .word-parts-slot { grid-column: 1 / -1; }
+        .word-parts {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem;
+            font-size: 0.72rem; padding: 0.2rem 0.35rem; border-radius: 0.2rem;
+            background: rgba(20, 70, 100, 0.25); border: 1px dashed rgba(20, 70, 100, 0.9);
+        }
+        .word-parts .part {
+            padding: 0 0.35rem; border-radius: 0.2rem; text-transform: uppercase; letter-spacing: 0.05em;
+            background: rgba(212, 165, 116, 0.12); color: var(--accent-amber); opacity: 0.75;
+        }
+        .word-parts .part.known { background: rgba(74, 107, 82, 0.55); color: #c9ecd0; opacity: 1; }
+        .word-parts .part-plus { opacity: 0.5; }
+        .word-parts .part-said { font-style: italic; opacity: 0.7; }
+        .word-parts .part-status { margin-left: auto; font-style: italic; opacity: 0.6; }
+        .word-parts.complete { background: rgba(74, 107, 82, 0.4); border: 1px solid #6f9a78; }
+        .word-parts.complete .part-status { opacity: 1; font-style: normal; font-weight: 700; color: #9fd0a9; }
+        .word-parts.complete .part-status::before { content: '✓ '; }
+        .word-card.understood { border-color: #6f9a78; }
+        .only-understood .word-card:not(.understood) { display: none; }
+
         details.noise-ref { margin-top: 1rem; border-top: 1px solid var(--primary-blue); padding-top: 0.75rem; }
         details.noise-ref summary { cursor: pointer; font-weight: 700; color: var(--accent-amber); margin-bottom: 0.5rem; }
         .roots-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -171,7 +199,12 @@
 
             <section class="nav-section">
                 <h2>Base Sounds <span class="wip-tag">WIP</span></h2>
-                <p class="base-hint">The six sounds the language is built from. Each one is a root with its own category, and each way of saying it is a word of its own.</p>
+                <p class="base-hint">The six sounds the language is built from. Each one is a root with its own category, and each way of saying it is a word of its own. Tick <strong>Learned</strong> when the players have picked up a root: every word below shows which of its roots they know, and turns green once they know them all.</p>
+                <div class="learn-bar">
+                    <span id="learn-summary" class="learn-summary"></span>
+                    <label class="learn-filter"><input type="checkbox" id="only-understood"> Only show words the players understand</label>
+                    <button id="learn-reset" class="noise-btn">Reset learning</button>
+                </div>
                 <div id="noise-base" class="word-grid"></div>
             </section>
 
