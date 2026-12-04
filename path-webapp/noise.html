@@ -110,23 +110,43 @@
         .dict-group + .dict-group { margin-top: 0.9rem; }
         .dict-group h3 { font-size: 0.75rem; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 0.35rem; }
         .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        /* A word button: [▶ | Name | +] */
         .word-chip {
-            font: inherit; font-size: 0.9rem; font-weight: 600;
+            display: inline-flex;
+            align-items: stretch;
             color: var(--text-light);
             background: rgba(20, 70, 100, 0.25);
             border: 1px solid var(--primary-blue);
             border-radius: 1rem;
-            padding: 0.3rem 0.8rem;
-            cursor: pointer;
+            overflow: hidden;
             transition: border-color 0.15s, background 0.15s;
         }
+        .word-chip[hidden] { display: none; }
         .word-chip:hover { border-color: var(--accent-amber); }
+        .word-chip button {
+            font: inherit; color: inherit; background: none; border: none; cursor: pointer;
+            padding: 0.3rem 0.45rem;
+        }
+        .word-chip button:hover { background: rgba(212, 165, 116, 0.15); }
+        .chip-name { font-size: 0.9rem; font-weight: 600; }
+        .chip-play, .chip-add { font-size: 0.8rem; opacity: 0.65; }
+        .chip-play:hover, .chip-add:hover { opacity: 1; }
+        .chip-play { padding-left: 0.65rem !important; border-right: 1px solid rgba(20, 70, 100, 0.8) !important; }
+        .chip-add { padding-right: 0.65rem !important; border-left: 1px solid rgba(20, 70, 100, 0.8) !important; }
+        .chip-add.added { color: var(--accent-amber); opacity: 1; }
         .word-chip.partial { border-style: dashed; border-color: var(--known-border); }
         .word-chip.understood { background: var(--known-bg); border-color: var(--known-border); color: #e4f5e7; }
-        .word-chip.understood::before { content: '✓ '; color: var(--known); }
+        .word-chip.understood .chip-name::before { content: '✓ '; color: var(--known); }
         .word-chip.selected { outline: 2px solid var(--accent-amber); outline-offset: 1px; }
         .dict-legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.75rem; opacity: 0.75; margin-bottom: 0.75rem; }
-        .dict-legend .word-chip { font-size: 0.7rem; padding: 0 0.5rem; cursor: default; pointer-events: none; }
+        .dict-legend .word-chip { font-size: 0.7rem; padding: 0 0.5rem; pointer-events: none; }
+        .dict-legend .word-chip.understood::before { content: '✓ '; color: var(--known); }
+        .dict-sub { font-weight: 300; text-transform: none; letter-spacing: 0; opacity: 0.8; }
+        .basic-row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; align-items: center; padding: 0.25rem 0; }
+        .basic-row + .basic-row { border-top: 1px solid rgba(20, 70, 100, 0.5); }
+        .basic-row[hidden] { display: none; }
+        .basic-root { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-amber); }
+        @media (max-width: 520px) { .basic-row { grid-template-columns: 1fr; gap: 0.2rem; } }
 
         /* ── Word detail panel ─────────────────────────────────── */
         .detail-empty { font-size: 0.85rem; opacity: 0.6; font-style: italic; }
@@ -239,7 +259,7 @@
 
                 <section class="noise-section">
                     <h2>Dictionary</h2>
-                    <p class="section-hint">Click a word to see which sounds it's made of. Play it or add it to the phrase from there.</p>
+                    <p class="section-hint">▶ plays a word, + adds it to the phrase. Click the word itself to see which sounds it's made of and what each one means.</p>
                     <div class="dict-legend">
                         <span><span class="word-chip">Word</span> nothing learned</span>
                         <span><span class="word-chip partial">Word</span> partly learned</span>

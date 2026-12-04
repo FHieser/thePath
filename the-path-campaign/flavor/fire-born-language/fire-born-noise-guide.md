@@ -80,6 +80,8 @@ Every base sound has a steady form and three variants on the Noise page, and eac
 | | Sinking | Hide / stay unseen |
 | | Repeated | Quiet! / be still |
 
+The Noise page's dictionary starts with these 24 as its **Basics** section, one word per sound, generated straight from `base_sounds` (the button name is the first part of the meaning). So don't add a word under `words` that is just one base sound; it would duplicate a Basics word. `words` is for combinations.
+
 These are stored in the YAML under `base_sounds`: `meaning:` on the base sound for the steady form, and `meaning:` on each variant. When you add a variant, give it a meaning too.
 
 **Yes and No are combination words.** Each is an evaluation plus a direction:

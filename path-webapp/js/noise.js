@@ -533,16 +533,54 @@ function renderBaseCard(b) {
         </article>`;
 }
 
-function renderDictionary(categories, words) {
-    return categories.map(cat => {
+// The Basics: one word per learnable sound, generated from base_sounds so they never drift
+// from the base cards. The button name is the first part of the meaning ("Here / this place"
+// → "Here"); the full meaning shows in the detail panel.
+const BASICS = 'Basics';
+
+function buildBasicWords() {
+    return partKeys.map(key => {
+        const p = partsByKey[key];
+        return {
+            id: `sound:${key}`,
+            word: (p.meaning || p.label).split(' / ')[0],
+            category: BASICS,
+            root: p.root,
+            note: p.meaning,
+            parts: [key],
+            sequence: p.sequence,
+        };
+    });
+}
+
+// A word button: ▶ plays it, the name opens its details, + adds it to the phrase.
+function renderChip(w) {
+    const id = escapeAttr(w.id);
+    return `<span class="word-chip" data-chip="${id}">` +
+        `<button class="chip-play" data-play="${id}" title="Play">▶</button>` +
+        `<button class="chip-name" data-word="${id}" title="Show details">${escapeHtml(w.word)}</button>` +
+        `<button class="chip-add" data-add="${id}" title="Add to phrase">+</button>` +
+        `</span>`;
+}
+
+function renderDictionary(categories, words, basics) {
+    const basicRows = baseSounds.map(b => `
+        <div class="basic-row">
+            <span class="basic-root">${escapeHtml(b.root)}</span>
+            <div class="chip-row">${basics.filter(w => w.root === b.root).map(renderChip).join('')}</div>
+        </div>`).join('');
+    const basicsGroup = `
+        <section class="dict-group basics">
+            <h3>${BASICS} <span class="dict-sub">— the base meanings, what makes the Fire Born the Fire Born</span></h3>
+            ${basicRows}
+        </section>`;
+    return basicsGroup + categories.filter(cat => cat !== BASICS).map(cat => {
         const inCat = words.filter(w => w.category === cat);
         if (!inCat.length) return '';
         return `
             <section class="dict-group">
                 <h3>${escapeHtml(cat)}</h3>
-                <div class="chip-row">${inCat.map(w =>
-                    `<button class="word-chip" data-word="${escapeAttr(w.id)}">${escapeHtml(w.word)}</button>`).join('')}
-                </div>
+                <div class="chip-row">${inCat.map(renderChip).join('')}</div>
             </section>`;
     }).join('');
 }
@@ -621,15 +659,18 @@ function updateLearning() {
     });
 
     let understood = 0;
-    document.querySelectorAll('.word-chip[data-word]').forEach(chip => {
-        const word = wordsById[chip.dataset.word];
+    document.querySelectorAll('.word-chip[data-chip]').forEach(chip => {
+        const word = wordsById[chip.dataset.chip];
         const { known, total } = learnedCount(word);
         const all = total > 0 && known === total;
         if (all) understood++;
         chip.classList.toggle('understood', all);
         chip.classList.toggle('partial', known > 0 && !all);
-        chip.classList.toggle('selected', chip.dataset.word === selectedWord);
+        chip.classList.toggle('selected', chip.dataset.chip === selectedWord);
         chip.hidden = onlyUnderstood && !all;
+    });
+    document.querySelectorAll('.basic-row').forEach(row => {
+        row.hidden = !row.querySelector('.word-chip:not([hidden])');
     });
     document.querySelectorAll('.dict-group').forEach(group => {
         group.hidden = !group.querySelector('.word-chip:not([hidden])');
@@ -645,10 +686,11 @@ function updateLearning() {
 function render(d) {
     data = d;
     const words = d.words || [];
-    wordsById = Object.fromEntries(words.map(w => [w.id, w]));
     rootsByName = Object.fromEntries((d.roots || []).map(r => [r.root, r]));
     baseSounds = d.base_sounds || [];
     buildParts();
+    const basics = buildBasicWords();
+    wordsById = Object.fromEntries([...basics, ...words].map(w => [w.id, w]));
     words.forEach(w => (w.parts || []).forEach(k => {
         if (!partsByKey[k]) console.warn(`Word "${w.id}" names unknown sound "${k}"`);
     }));
@@ -656,7 +698,7 @@ function render(d) {
 
     document.getElementById('noise-intro').innerHTML = formatDescription(d.description || '');
     document.getElementById('noise-base').innerHTML = baseSounds.map(renderBaseCard).join('');
-    document.getElementById('noise-words').innerHTML = renderDictionary(categories, words);
+    document.getElementById('noise-words').innerHTML = renderDictionary(categories, words, basics);
     document.getElementById('learn-rules').innerHTML = renderLearningRules(d.learning);
 
     const rootRows = (d.roots || []).map(r => `
@@ -702,13 +744,15 @@ function wireEvents() {
         }
         const play = e.target.closest('[data-play]');
         if (play) {
-            toggleSound(play, [wordsById[play.dataset.play]]);
+            toggleSound(play.closest('.word-chip') || play, [wordsById[play.dataset.play]]);
             return;
         }
         const add = e.target.closest('[data-add]');
         if (add) {
             phrase.push(add.dataset.add);
             renderPhrase();
+            add.classList.add('added');
+            setTimeout(() => add.classList.remove('added'), 500);
             return;
         }
         if (e.target.closest('[data-close]')) {

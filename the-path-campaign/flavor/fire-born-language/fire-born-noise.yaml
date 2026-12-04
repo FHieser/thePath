@@ -49,7 +49,7 @@ base_sounds:
     variants:
       - { label: Flaring, meaning: "Strong / burning bright", sequence: [{ p: crackle, dur: 4, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2 }] }
       - { label: Dying, meaning: "Weak / fading / hurt", sequence: [{ p: crackle, dur: 3.5, density: 35, tone: 9000, dying: true }] }
-      - { label: Sparse, meaning: "A spark: small / few / young", sequence: [{ p: crackle, dur: 2.5, density: 6, body: 0.12 }] }
+      - { label: Sparse, meaning: "Spark / small / few / young", sequence: [{ p: crackle, dur: 2.5, density: 6, body: 0.12 }] }
 
   - id: hiss
     name: Hiss
@@ -161,6 +161,8 @@ sounds:
     description: Silence.
     params: "dur"
 
+# "Basics" comes first on the page and is generated from base_sounds: one word per sound.
+# Words that are a single base sound live there, so they are not repeated below.
 categories:
   - Greetings & Answers
   - Beings
@@ -206,23 +208,7 @@ words:
       - { p: hiss, dur: 1.4, pitch: 6500, attack: 0.1, release: 0.5 }
       - { p: hover, dur: 1.8, pitch: 280, to: 110, rate: 11, toRate: 2, contour: out, gain: 0.8, with: true }
 
-  - id: question
-    word: What? (question)
-    category: Greetings & Answers
-    parts: ["The God: Rising"]
-    note: For them, asking is a kind of prayer. Put it after another word to make a question. "Relic · What?" is "Is that a relic?"
-    sequence:
-      - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in }
-
   # ── Beings ───────────────────────────────────────────────────────
-  - id: we
-    word: We (the Fire Born)
-    category: Beings
-    parts: ["Life"]
-    note: The plain, steady crackle. It is also simply "alive".
-    sequence:
-      - { p: crackle, dur: 2.4, density: 26 }
-
   - id: you
     word: You
     category: Beings
@@ -279,47 +265,6 @@ words:
       - { p: highDrone, pitch: 450, to: 950, dur: 0.9, contour: in }
       - { p: highDrone, pitch: 450, to: 1000, dur: 0.9, contour: in, gap: 0.12 }
 
-  - id: come
-    word: Come / Follow
-    category: Actions
-    parts: ["Motion: Coming"]
-    note: The throb quickens as it rises, pulling you along.
-    sequence:
-      - { p: hover, dur: 2.4, pitch: 110, to: 300, rate: 2, toRate: 12, contour: in }
-
-  - id: leave
-    word: Go / Leave
-    category: Actions
-    parts: ["Motion: Going"]
-    sequence:
-      - { p: hover, dur: 2.8, pitch: 300, to: 100, rate: 12, toRate: 1.5, contour: out }
-
-  - id: wait
-    word: Wait / Hold
-    category: Actions
-    parts: ["Tactics: Twice"]
-    note: One long hush.
-    sequence:
-      - { p: hush, dur: 1.6 }
-      - { p: hush, dur: 1.6, gap: 0.6 }
-
-  - id: hide
-    word: Hide
-    category: Actions
-    parts: ["Tactics: Sinking"]
-    note: The hush, darker and lower.
-    sequence:
-      - { p: hush, dur: 2.6, pitch: 1600, toPitch: 400, contour: out }
-
-  - id: quiet
-    word: Quiet!
-    category: Actions
-    parts: ["Tactics: Repeated"]
-    sequence:
-      - { p: hush, dur: 0.6 }
-      - { p: hush, dur: 0.6, gap: 0.1 }
-      - { p: hush, dur: 0.6, gap: 0.1 }
-
   # ── Things ───────────────────────────────────────────────────────
   - id: sacred-flame
     word: Sacred Flame
@@ -329,30 +274,6 @@ words:
     sequence:
       - { p: crackle, dur: 2.6, density: 14, toDensity: 40, gain: 0.7, toGain: 1.1 }
       - { p: highDrone, pitch: 620, dur: 2.6, under: 0.6, with: true }
-
-  - id: mist
-    word: Mist
-    category: Things
-    parts: ["Mist"]
-    note: Water hitting the brazier. Naming the mist sounds like being smothered by it.
-    sequence:
-      - { p: hiss, dur: 2.0, pitch: 4500, attack: 0.4, release: 0.8 }
-
-  - id: object
-    word: Object / Thing
-    category: Things
-    parts: ["Things"]
-    note: A single short weight.
-    sequence:
-      - { p: lowDrone, pitch: 58, dur: 0.9 }
-
-  - id: relic
-    word: Relic / Holy
-    category: Things
-    parts: ["The God"]
-    note: Holy and artifact are the same word. Includes Fire Born items the players carry.
-    sequence:
-      - { p: highDrone, dur: 2.2 }
 
   - id: chain
     word: Chain
@@ -364,29 +285,7 @@ words:
       - { p: lowDrone, pitch: 52, to: 46, dur: 0.7, gap: 0.1 }
       - { p: lowDrone, pitch: 44, to: 38, dur: 0.9, gap: 0.1 }
 
-  - id: god
-    word: God
-    category: Things
-    parts: ["The God: Higher"]
-    note: The imprisoned god of War and Expansion. The highest tone in the language.
-    sequence:
-      - { p: highDrone, pitch: 1900, dur: 3.5, beat: 5, under: 0 }
-
   # ── Places & States ──────────────────────────────────────────────
-  - id: here
-    word: Here
-    category: Places & States
-    parts: ["Things: Rising"]
-    sequence:
-      - { p: lowDrone, pitch: 36, to: 80, dur: 1.8, contour: in }
-
-  - id: there
-    word: There
-    category: Places & States
-    parts: ["Things: Falling"]
-    sequence:
-      - { p: lowDrone, pitch: 80, to: 34, dur: 1.8, contour: out }
-
   - id: location
     word: Location / Place
     category: Places & States
@@ -396,15 +295,6 @@ words:
       - { p: lowDrone, pitch: 48, dur: 2.2 }
       - { p: hover, dur: 2.2, pitch: 190, rate: 2.5, gain: 0.7, with: true }
 
-  - id: danger
-    word: Danger
-    category: Places & States
-    parts: ["Mist: Bursts"]
-    sequence:
-      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3 }
-      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
-      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
-
   - id: safe
     word: Safe
     category: Places & States
@@ -413,14 +303,6 @@ words:
     sequence:
       - { p: crackle, dur: 2.4, density: 20, gain: 0.8 }
       - { p: hiss, dur: 2.0, pitch: 9000, toPitch: 1500, q: 3, contour: out, gain: 0.6, at: 0.3 }
-
-  - id: defiled
-    word: Defiled / Destroyed
-    category: Places & States
-    parts: ["The God: Falling"]
-    note: A holy thing broken or desecrated. To them, both are the same loss.
-    sequence:
-      - { p: highDrone, pitch: 1000, to: 400, dur: 2.4, contour: out }
 
   - id: death
     word: Death / Extinguished
