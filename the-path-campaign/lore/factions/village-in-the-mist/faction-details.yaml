@@ -36,13 +36,14 @@ goals:
 territory:
   type: Fixed Stable
   description: |
-    The village occupies the area protected by the Sacred Flame's aura. Five established locations: the Sanctuary, the Forge, the Community Hearth, the Flame Gatherer's Lodge, and the Supply Cache. Beyond the flame's reach: mist. The village does not expand without additional Flame Essence or without pushing the mist back.
+    The village occupies the area protected by the Sacred Flame's aura. Six established locations: the Sanctuary, the Forge, the Community Hearth, the Old Flame Gatherer Lair, the Salvage Yard, and the Village Defenses palisade. Beyond the flame's reach: mist. The village does not expand without additional Flame Essence or without pushing the mist back.
   locations:
     - Sacred Flame Sanctuary (Brenner's domain)
     - The Forge (Brenner's workshop)
     - Community Hearth (Nix's domain)
-    - Flame Gatherer's Lodge (Donatello's base)
-    - Supply Cache
+    - Old Flame Gatherer Lair (Donatello's home)
+    - Salvage Yard (Nix's trade post)
+    - Village Defenses (Nix builds them up)
 
 mist_protection:
   type: Sacred Flame

@@ -157,7 +157,7 @@ async function displayLocation(loc) {
         <div class="location-detail">
             <div class="location-header">
                 <h1>${loc.name}</h1>
-                <div class="location-type">${loc.tier}</div>
+                ${loc.tier ? `<div class="location-type">${loc.tier}</div>` : ''}
             </div>
 
             <div class="stat-block">
@@ -166,30 +166,31 @@ async function displayLocation(loc) {
                 </div>
 
                 <div style="margin: 0.5rem 0;">
-                    <div class="meta-inline"><strong>Difficulty:</strong> ${loc.difficulty}</div>
+                    ${loc.difficulty ? `<div class="meta-inline"><strong>Difficulty:</strong> ${loc.difficulty}</div>` : ''}
                     ${loc.tarotCard ? `<div class="meta-inline"><strong>Tarot Card:</strong> ${tarotCardName(loc.tarotCard)}</div>` : ''}
                     ${loc.soundtracks ? `<div class="meta-inline"><strong>Soundtrack:</strong> ${soundtrackLinks(loc.soundtracks)}</div>` : ''}
-                    <div class="meta-inline"><strong>Modifiers:</strong> ${loc.modifiers.map(m => {
+                    ${(loc.modifiers || []).length ? `<div class="meta-inline"><strong>Modifiers:</strong> ${loc.modifiers.map(m => {
                         const modName = typeof m === 'object' ? m.name : m;
                         const modValue = typeof m === 'object' ? m.value : undefined;
                         const modLabel = modValue !== undefined ? `${modName} (${modValue})` : modName;
                         const modData = modifierDescriptions[modName.toLowerCase()];
                         const tooltip = modData ? modData.description.trim() : '';
                         return `<span class="tag modifier-tooltip" data-tooltip="${escapeHtml(tooltip)}">${modLabel}</span>`;
-                    }).join('')}</div>
+                    }).join('')}</div>` : ''}
                 </div>
 
-                <p class="stat-line"><strong>Impulses:</strong> <em>${loc.impulses}</em></p>
-                <p class="stat-line"><strong>Potential Adversaries:</strong> ${loc.potentialAdversaries}</p>
+                ${loc.impulses ? `<p class="stat-line"><strong>Impulses:</strong> <em>${loc.impulses}</em></p>` : ''}
+                ${loc.potentialAdversaries ? `<p class="stat-line"><strong>Potential Adversaries:</strong> ${loc.potentialAdversaries}</p>` : ''}
 
                 <h3 style="margin-top: 1rem; margin-bottom: 0.5rem; border-top: 0.1rem solid var(--border-color); padding-top: 0.5rem;">Features</h3>
-                ${loc.features.map(f => `
+                ${(loc.features || []).map(f => `
                     <div class="location-feature">
                         <div class="feature-header">
                             <strong style="color: var(--accent-amber); text-transform: uppercase; font-size: 0.9rem;">${f.name}</strong>
                             <span class="feature-type ${f.type.toLowerCase().replace(/[^a-z0-9]/g, '-')}">${f.type}</span>
                         </div>
                         <div style="margin: 0.25rem 0; font-size: 0.9rem;">${formatDescription(f.description)}</div>
+                        ${f.link ? `<div style="font-size: 0.85rem;"><a href="${escapeHtml(f.link)}">→ Open ${escapeHtml(f.link.replace('.html', '').replace(/-/g, ' '))} page</a></div>` : ''}
                         ${f.questions ? `<div class="feature-questions">${formatDescription(f.questions)}</div>` : ''}
                     </div>
                 `).join('')}

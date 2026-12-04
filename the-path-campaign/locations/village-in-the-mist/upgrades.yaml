@@ -1,0 +1,122 @@
+# Village upgrade catalog. Shown on the village page (path-webapp/village.html).
+# Which upgrades are built in a campaign is stored in that campaign's save on the village page, not here.
+upgrades:
+  # --- Sacred Flame Sanctuary ---
+  - id: mithril-vaults
+    name: Mithril Vaults
+    description: Mithril vaults added to the brazier hold more Flame Essence.
+    target: sacred-flame-sanctuary
+    provider: Brenner
+    requirement: Mithril Ore
+    effects:
+      - { stat: storage, value: 5 }
+
+  # --- Forge ---
+  - id: improved-forge
+    name: Improved Forge
+    description: A hotter channel from the flame and a second anvil let Brenner work stronger metal.
+    target: forge
+    provider: Brenner
+    requirement: The party reaches Tier 2.
+    effects:
+      - { stat: forge-tier, op: add, value: 1 }
+
+  - id: masterwork-forge
+    name: Masterwork Forge
+    description: The forge is rebuilt around the flame's heat. Brenner can work metal few smiths have touched.
+    target: forge
+    provider: Brenner
+    requirement: The party reaches Tier 3. Improved Forge is built.
+    effects:
+      - { stat: forge-tier, op: add, value: 1 }
+
+  - id: legendary-forge
+    name: Legendary Forge
+    description: The forge burns almost as hot as the Sacred Flame itself.
+    target: forge
+    provider: Brenner
+    requirement: The party reaches Tier 4. Masterwork Forge is built.
+    effects:
+      - { stat: forge-tier, op: add, value: 1 }
+
+  - id: forge-master
+    name: Forge Master
+    description: A second smith works beside Brenner, and the forge handles more orders each day.
+    target: forge
+    provider: Brenner
+    requirement: A second smith.
+    effects:
+      - { stat: forge-produce, op: add, value: 1 }
+
+  # --- Community Hearth ---
+  - id: great-messhall
+    name: Great Messhall
+    description: A long hall big enough for the whole village to eat together.
+    target: community-hearth
+    provider: Nix
+    requirement: Proper time investment and a reasonable amount of material brought in from the mist (GM discretion).
+    effects:
+      - { stat: hearth-hope, op: add, value: 1 }
+
+  # --- Old Flame Gatherer Lair ---
+  - id: relic-augury
+    name: Relic Augury
+    description: An item from the mist is worked into the bone dice ritual, tying the augury more reliably to the mist.
+    target: old-flame-gatherer-lair
+    provider: Donatello
+    requirement: |
+      An item linked deeply to the mist. Example: a central part of one of the Leviathans in the mist (the Eye of the Pale Shell Drifter).
+    effects:
+      - { stat: foresight, value: "1d3+3" }
+      - { stat: omens, value: "1d2+1" }
+
+  # --- Village Defenses ---
+  - id: the-bunker
+    name: The Bunker
+    description: A dug-in shelter where villagers can hide during an attack.
+    target: village-defenses
+    provider: Nix
+    requirement: Someone who can properly dig and make tunnels.
+    effects:
+      - { stat: siege, op: add, value: 1 }
+      - { stat: fearCap, op: add, value: 1 }
+
+  - id: militia-training
+    name: Militia Training
+    description: More villagers learn to hold a spear and keep a line.
+    target: village-defenses
+    provider: Nix
+    requirement: Proper time investment and a reasonable amount of material brought in from the mist (GM discretion).
+    effects:
+      - type: addFeature
+        feature:
+          name: Third Militia
+          type: Passive
+          link: siege.html
+          description: |
+            Another Villager Militia joins the defenders in a village siege, with the same stats as Militia A and B.
+
+  - id: stables
+    name: Stables
+    description: Mounts for the defenders, kept at the foot of the hill.
+    target: village-defenses
+    provider: Nix
+    requirement: Proper time investment and a reasonable amount of material brought in from the mist (GM discretion).
+    effects:
+      - type: addFeature
+        feature:
+          name: Mounted
+          type: Passive
+          link: siege.html
+          description: |
+            In a village siege, a PC who has not encountered any enemies this turn can move one additional zone.
+
+  # --- The Undergate ---
+  - id: dig-the-undergate
+    name: Dig the Undergate
+    description: A shaft is dug and shored up from the village down to the underground network.
+    target: undergate
+    provider: A tunnel expert
+    requirement: Someone who can properly dig and make tunnels.
+    effects:
+      - { type: addArea, area: undergate }

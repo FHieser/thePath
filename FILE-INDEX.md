@@ -182,8 +182,9 @@ Auto-generated index of all tracked, non-gitignored files. Organized by director
 #### Special Locations
 | File | Description |
 |------|-------------|
-| [the-path-campaign/locations/path-locations/special-locations/vanishing-mist.md](the-path-campaign/locations/path-locations/special-locations/vanishing-mist.md) | Vanishing Mist — special event location |
-| [the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.md](the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.md) | Village in the Mist — central hub location (special) |
+| [the-path-campaign/locations/path-locations/special-locations/vanishing-mist.yaml](the-path-campaign/locations/path-locations/special-locations/vanishing-mist.yaml) | Vanishing Mist — special card: drawn during travel, the navigator is lost (effect coded in off-path.js) |
+| [the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.yaml](the-path-campaign/locations/path-locations/special-locations/village-in-the-mist.yaml) | Village in the Mist — Path card marking the village's position (rules on the village page) |
+| [the-path-campaign/locations/path-locations/special-locations/the-undergate.yaml](the-path-campaign/locations/path-locations/special-locations/the-undergate.yaml) | The Undergate — Path card under the village, way into the underground |
 
 #### Path Location Reference Files
 | File | Description |
@@ -238,12 +239,14 @@ Auto-generated index of all tracked, non-gitignored files. Organized by director
 | File | Description |
 |------|-------------|
 | [the-path-campaign/locations/village-in-the-mist/village-overview.md](the-path-campaign/locations/village-in-the-mist/village-overview.md) | Village overview, layout, and narrative context |
-| [the-path-campaign/locations/village-in-the-mist/upgrades.md](the-path-campaign/locations/village-in-the-mist/upgrades.md) | Village upgrade options and costs |
+| [the-path-campaign/locations/village-in-the-mist/upgrades.yaml](the-path-campaign/locations/village-in-the-mist/upgrades.yaml) | Village upgrade catalog (shown on the village page) |
 | [the-path-campaign/locations/village-in-the-mist/sacred-flame-sanctuary-card.yaml](the-path-campaign/locations/village-in-the-mist/sacred-flame-sanctuary-card.yaml) | Sacred Flame Sanctuary — village location card |
 | [the-path-campaign/locations/village-in-the-mist/forge-card.yaml](the-path-campaign/locations/village-in-the-mist/forge-card.yaml) | Forge — village location card |
 | [the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml](the-path-campaign/locations/village-in-the-mist/community-hearth-card.yaml) | Community Hearth — village location card |
-| [the-path-campaign/locations/village-in-the-mist/flame-gatherers-lodge-card.yaml](the-path-campaign/locations/village-in-the-mist/flame-gatherers-lodge-card.yaml) | Flame Gatherer's Lodge — village location card |
-| [the-path-campaign/locations/village-in-the-mist/supply-cache-card.yaml](the-path-campaign/locations/village-in-the-mist/supply-cache-card.yaml) | Supply Cache — village location card |
+| [the-path-campaign/locations/village-in-the-mist/old-flame-gatherer-lair-card.yaml](the-path-campaign/locations/village-in-the-mist/old-flame-gatherer-lair-card.yaml) | Old Flame Gatherer Lair — village location card (Donatello's bone dice augury) |
+| [the-path-campaign/locations/village-in-the-mist/salvage-yard-card.yaml](the-path-campaign/locations/village-in-the-mist/salvage-yard-card.yaml) | Salvage Yard — Nix's junk heap and the village trade post |
+| [the-path-campaign/locations/village-in-the-mist/village-defenses-card.yaml](the-path-campaign/locations/village-in-the-mist/village-defenses-card.yaml) | Village Defenses — palisade, siege trigger, Fear cap |
+| [the-path-campaign/locations/village-in-the-mist/layout.yaml](the-path-campaign/locations/village-in-the-mist/layout.yaml) | Village layout: area order top to bottom = levels |
 
 ---
 

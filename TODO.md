@@ -1,4 +1,6 @@
 # Todo
+- Village upgrade requirement idea: a treasure hunt (find a clue in a location and follow it to a special location)
+
 - Holzschwert
 
 - Add rust clan items tobuild

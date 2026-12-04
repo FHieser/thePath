@@ -1,7 +1,7 @@
 name: Nix
 faction: village-in-the-mist
 role: Hearth Keeper
-location: Community Hearth
+location: Community Hearth / Salvage Yard
 ancestry: Goblin
 
 appearance:
@@ -25,6 +25,7 @@ wants:
 
 offers:
   - Hot meals and information — the information is always true, the framing is always Nix's
+  - Trading at the Salvage Yard — Village items for Trade Points (The Heap, see salvage-yard-card.yaml); Nix knows where everything in the heap is
   - Connections between villagers ("You should talk to Brenner about that. He was asking the same thing.")
   - Random useful items from chaotic pockets — the success rate is improbable
   - Knowledge of every village secret, offered selectively and never weaponized

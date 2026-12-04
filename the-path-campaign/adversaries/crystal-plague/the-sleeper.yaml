@@ -140,6 +140,8 @@ adjacent_segments:
 description: |
   The crust of crystal over the star, thick and cracked.
 
+map_position: [1, 1]
+
 difficulty: 14
 hp: 8
 
@@ -159,6 +161,8 @@ adjacent_segments:
 
 description: |
   A single limb of crystal grown out of the star, long enough to reach the rim and ending in a solid mass like a club.
+
+map_position: [0, 1]
 
 difficulty: 16
 hp: 5
@@ -191,6 +195,8 @@ adjacent_segments:
 description: |
   A tall open mesh of thin crystal rods rising from the top of the star. Lightning arcs across its tip, and crystal shards form in the air around it and hang there.
 
+map_position: [1, 0]
+
 difficulty: 15
 hp: 4
 
@@ -219,6 +225,8 @@ adjacent_segments:
 description: |
   The star under the broken shell, glowing through its cracks.
 
+map_position: [1, 1]
+
 difficulty: 16
 hp: 8
 
@@ -238,6 +246,8 @@ adjacent_segments:
 
 description: |
   A long arm ending in a hand of crystal fingers that reaches out of the hollow.
+
+map_position: [0, 1]
 
 difficulty: 16
 hp: 5
@@ -265,6 +275,8 @@ adjacent_segments:
 description: |
   An arm sunk into the crater floor, pulling at it. The ground around it cracks.
 
+map_position: [2, 1]
+
 difficulty: 15
 hp: 6
 
@@ -286,6 +298,8 @@ adjacent_segments:
 
 description: |
   An opening in the star's surface, ringed with crystal teeth.
+
+map_position: [1, 0]
 
 difficulty: 17
 hp: 5
@@ -323,6 +337,8 @@ adjacent_segments:
 description: |
   The heart of the star, a mass of light at the centre of everything else.
 
+map_position: [1, 1]
+
 difficulty: 17
 hp: 6
 
@@ -355,6 +371,8 @@ adjacent_segments:
 description: |
   A huge eye of clear crystal set in the star, with light moving behind it.
 
+map_position: [0.5, 0]
+
 difficulty: 18
 hp: 4
 
@@ -380,6 +398,8 @@ adjacent_segments:
 
 description: |
   Lightning gathers above the star and forms a single huge spear of crystal.
+
+map_position: [1.5, 0]
 
 difficulty: 16
 hp: 5
@@ -412,6 +432,8 @@ adjacent_segments:
 description: |
   A ring of crystal rods under the star, crackling with the lightning that holds it in the air.
 
+map_position: [0, 1]
+
 difficulty: 15
 hp: 5
 
@@ -436,6 +458,8 @@ adjacent_segments:
 
 description: |
   A long arm of crystal that reaches across the star's surface and down to the ground below it.
+
+map_position: [2, 1]
 
 difficulty: 16
 hp: 5

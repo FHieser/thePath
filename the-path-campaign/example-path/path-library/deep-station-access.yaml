@@ -18,7 +18,7 @@ gridSurface:
   "5,2": { location: sacred-mountain-pass, modifiers: [Stable] }
 
 gridUnderground:
-  "0,2": { location: underground-access-card, modifiers: [Stable] }
+  "0,2": { location: the-undergate, modifiers: [Stable] }
   "1,2": sanctum-line
   "2,2": deep-station
   "3,2": outer-mine-line

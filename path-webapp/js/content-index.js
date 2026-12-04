@@ -11,6 +11,11 @@ const CONTENT_INDEX = {
     "blood-fern-predator.yaml",
     "eeligator.yaml"
   ],
+  "../the-path-campaign/adversaries/beasts/ironteeth/": [
+    "ironfang.yaml",
+    "ironmaw.yaml",
+    "ironshade.yaml"
+  ],
   "../the-path-campaign/adversaries/mist/": [
     "fallen-lord.yaml",
     "ghost-fish.yaml",
@@ -44,6 +49,7 @@ const CONTENT_INDEX = {
     "trap-crystal.yaml"
   ],
   "../the-path-campaign/adversaries/siege/": [
+    "ember-eater-leviathan.yaml",
     "giant-cloud-drifter.yaml",
     "mist-anchor.yaml",
     "pale-shell-drifter-leviathan.yaml"
@@ -68,8 +74,10 @@ const CONTENT_INDEX = {
     "coldspire-keep.yaml",
     "dark-forest.yaml",
     "devils-rock.yaml",
+    "eisenwald.yaml",
     "forest-refuge.yaml",
     "hanging-gardens.yaml",
+    "hibernia.yaml",
     "highland-circle.yaml",
     "highland-creek.yaml",
     "highland-watch.yaml",
@@ -110,7 +118,8 @@ const CONTENT_INDEX = {
     "red-cellar.yaml",
     "reed-marsh-caverns.yaml",
     "sacred-underground.yaml",
-    "sanctum-line.yaml"
+    "sanctum-line.yaml",
+    "sporerain-bridge.yaml"
   ],
   "../the-path-campaign/locations/path-locations/starfall-city/": [
     "council-hall.yaml",
@@ -123,13 +132,21 @@ const CONTENT_INDEX = {
     "sealed-district.yaml",
     "university-burning-fields.yaml"
   ],
+  "../the-path-campaign/locations/path-locations/special-locations/": [
+    "the-undergate.yaml",
+    "vanishing-mist.yaml",
+    "village-in-the-mist.yaml"
+  ],
   "../the-path-campaign/locations/village-in-the-mist/": [
     "community-hearth-card.yaml",
-    "flame-gatherers-lodge-card.yaml",
     "forge-card.yaml",
+    "layout.yaml",
+    "old-flame-gatherer-lair-card.yaml",
     "sacred-flame-sanctuary-card.yaml",
-    "supply-cache-card.yaml",
-    "underground-access-card.yaml"
+    "salvage-yard-card.yaml",
+    "undergate-card.yaml",
+    "upgrades.yaml",
+    "village-defenses-card.yaml"
   ],
   "../the-path-campaign/example-path/path-library/": [
     "3.7-the-long-way-round.yaml",
@@ -146,10 +163,13 @@ const CONTENT_INDEX = {
     "needle-descent.yaml",
     "new-ways.yaml",
     "plague-march.yaml",
+    "spore-descent.yaml",
     "wetlands.yaml"
   ],
   "../the-path-campaign/lore/events/": [
+    "apotheosis.yaml",
     "dont-wake-the-beast.yaml",
+    "flame-crisis.yaml",
     "guardian-projection.yaml",
     "in-the-eye-of-the-titan.yaml",
     "left-to-the-mist.yaml",

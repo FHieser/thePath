@@ -11,7 +11,9 @@ let searchFilter = "";
 async function loadLocations() {
   try {
     const loaded = {};
-    for (const { path: folderPath } of LOCATION_FOLDERS) {
+    for (const { path: folderPath, type: folderType } of LOCATION_FOLDERS) {
+      // Village areas aren't drawable; the village itself is the special Path card.
+      if (folderType === 'village') continue;
       const filenames = await discoverYamlFiles(folderPath);
       for (const filename of filenames) {
         if (filename.includes('template') || filename.includes('mechanics')) continue;
@@ -19,7 +21,9 @@ async function loadLocations() {
         try {
           const response = await fetch(`${folderPath}${filename}`);
           if (response.ok) {
-            loaded[id] = jsyaml.load(await response.text());
+            const data = jsyaml.load(await response.text());
+            // Skip catalog files that share a folder with locations (village upgrades.yaml, levels.yaml).
+            if (data && data.name) loaded[id] = data;
           }
         } catch (e) {
           console.warn(`Failed to load ${filename}:`, e);
@@ -38,19 +42,6 @@ async function loadLocations() {
       isPath: false,
       isStable: (data.modifiers || []).some(m => getModifierName(m) === 'Stable'),
     }));
-
-    // Add Vanishing Mist — a special gameplay card, not a campaign location
-    availableLocations.push({
-      id: 'vanishing-mist',
-      name: 'Vanishing Mist',
-      data: {
-        tier: 'Special',
-        description: 'The mist claims another soul. A character is lost to the void.',
-        modifiers: ['Mist-Touched', 'Unstable'],
-      },
-      isPath: false,
-      isStable: false,
-    });
 
     await applyPathFromUrl();
 
@@ -93,8 +84,7 @@ async function applyPathFromUrl() {
       if (stableIds.has(loc.id)) loc.isStable = true;
     });
 
-    // The village hub is a grid marker, not a drawable card.
-    const missing = [...pathIds].filter((id) => id !== "village-in-the-mist" && !availableLocations.some((loc) => loc.id === id));
+    const missing = [...pathIds].filter((id) => !availableLocations.some((loc) => loc.id === id));
     if (missing.length) console.warn("Path locations not found in the off-path pool:", missing);
 
     if (banner) {
@@ -275,7 +265,7 @@ function displayCurrentLocation(location) {
   container.innerHTML = `
         <a href="location.html?id=${location.id}" target="_blank" class="location-display" style="text-decoration: none; display: block; color: inherit;">
             <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">${location.name}</h2>
-            <div class="tier" style="font-size: 0.9rem; margin-bottom: 0.5rem;">${location.data.tier}</div>
+            ${location.data.tier ? `<div class="tier" style="font-size: 0.9rem; margin-bottom: 0.5rem;">${location.data.tier}</div>` : ''}
             <div class="modifiers" style="margin-bottom: 0.5rem;">${modifierTags}</div>
             <div class="description" style="font-size: 0.95rem; line-height: 1.4;">${location.data.description}</div>
         </a>

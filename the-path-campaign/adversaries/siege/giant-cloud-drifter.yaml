@@ -69,6 +69,8 @@ segment_of: Giant Cloud Drifter
 adjacent_segments:
   - Anchor Station
 
+map_position: [1, 3]
+
 difficulty: 12
 
 features:
@@ -94,6 +96,8 @@ segment_of: Giant Cloud Drifter
 adjacent_segments:
   - Drift Tentacles
   - Prayer Platform
+
+map_position: [1, 2]
 
 difficulty: 14
 hp: 5
@@ -121,6 +125,8 @@ segment_of: Giant Cloud Drifter
 adjacent_segments:
   - Anchor Station
   - Bell Membrane
+
+map_position: [1, 1]
 
 difficulty: 14
 hp: 4
@@ -151,6 +157,8 @@ adjacent_segments:
   - Prayer Platform
   - Mist Core
 
+map_position: [1, 0]
+
 difficulty: 16
 hp: 8
 
@@ -176,6 +184,8 @@ name: Mist Core
 segment_of: Giant Cloud Drifter
 adjacent_segments:
   - Bell Membrane
+
+map_position: [2, 0]
 
 difficulty: 11
 hp: 5

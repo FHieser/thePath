@@ -16,7 +16,7 @@ This is "The Path" - a custom Daggerheart RPG campaign frame featuring a mist-sh
     - `path-locations/underground-locations/` - 15 underground environment files
     - `path-locations/starfall-city/` - 9 location files for the Starfall City sub-area (Craftsmen's Ward, Sealed District, Council Hall, etc.)
     - `path-locations/special-locations/` - Non-standard locations (Vanishing Mist, Village in the Mist overview)
-    - `village-in-the-mist/` - Central hub: 6 location cards (incl. `underground-access-card.yaml`) plus `village-overview.md` and `upgrades.md`
+    - `village-in-the-mist/` - Central hub: 7 location cards (incl. `undergate-card.yaml`, `village-defenses-card.yaml`) plus `layout.yaml` (level order) and `upgrades.yaml` (rendered by `path-webapp/village.html` / `js/village.js`), and `village-overview.md`
   - `items/` - Equipment and item catalogs (`items.yaml`, `starfall-crystals.yaml`, `rune-stones.yaml` — small runes and their blood-ritual charging, shown on `rune-stones.html`)
   - `adversaries/` - Custom adversaries organized by type: `mist/`, `beasts/`, `siege/`, `crystal-plague/`, `spider-queen/`, `the-croak/`, `antagonists/`
   - `lore/` - Campaign lore and worldbuilding
@@ -77,7 +77,7 @@ Locations are organized in `the-path-campaign/locations/` with detailed descript
 - **Underground Locations** (15 environments) in `path-locations/underground-locations/` - e.g. Flooded Network, Fungal Depths, Geothermal Caverns, Mining Complex, Sacred Underground, Sanctum Line, Brood Throne
 - **Starfall City** (9 locations) in `path-locations/starfall-city/` - a self-contained sub-area (Craftsmen's Ward, Sealed District, Scaffold Square, Sanctuary Keep, Old Gate, Riot Market, Mechanics Workshop, Council Hall, University/Burning Fields)
 - **Special Locations** in `path-locations/special-locations/` - non-standard entries (Vanishing Mist, Village in the Mist overview)
-- **Village in the Mist** (hub): 6 location cards (Sacred Flame Sanctuary, Forge, Community Hearth, Flame Gatherer's Lodge, Supply Cache, Underground Access)
+- **Village in the Mist** (hub): 7 location cards (Sacred Flame Sanctuary, Forge, Community Hearth, Old Flame Gatherer Lair, Salvage Yard, The Undergate, Village Defenses)
 - Each location uses Daggerheart environment structure with Features, Difficulty, and Modifiers
 - Locations connect via "The Path" using tarot-based generation system
 - Underground locations connect only to other Underground or Cave Mouth locations
@@ -135,7 +135,7 @@ Locations are organized in `the-path-campaign/locations/` with detailed descript
 
 - Core framework and Path network mechanics
 - 49 Path locations on disk: 25 surface, 15 underground, 9 in the Starfall City sub-area
-- Village in the Mist hub with 6 location cards
+- Village in the Mist hub with 7 location cards
 - Sacred Flame resource management system
 - Location modifier system (Stable/Unstable, Underground, Cave Mouth, etc.)
 - Tarot-based Path generation mechanics, plus a 12-entry reusable `path-library/`

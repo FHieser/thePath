@@ -1,0 +1,67 @@
+name: Flame Crisis
+category: Combat
+description: Every dawn without Essence, the mist comes one step closer.
+impulses: Drive the party out onto the Path in search of Essence, punish every dawn that passes without feeding the flame, let the mist press its advantage
+potentialAdversaries: Mist Born siege forces (see Village Siege)
+
+trigger: |
+  A Sacred Flame's reserve is at zero at dawn, and there is no Essence on hand to feed it.
+
+  Examples: the village burns through the night with an empty vault; Starfall City is anchored and the doubled burn outruns the party's expeditions; the last Essence was spent founding a new sanctuary; a planted brazier too close to the flame drained the reserve.
+
+  This event works at any tier. The siege scales itself through the Village Siege rules.
+
+features:
+  - name: The Flame Gutters
+    type: Reaction
+    description: |
+      When this event triggers, designate the Sacred Flame whose reserve ran out.
+      The flame shrinks to embers and the edge of its light pulls back. Everyone it protects can see what that means.
+      The flame stops using its daily burn; this event's **Cold** counter replaces it, starting at **Cold 0**.
+      The GM gains **3 Fear**.
+    questions: What do the people under this flame see first when it gutters?
+
+  - name: Cold
+    type: Passive
+    description: |
+      Each dawn while the flame has no Essence, **Cold** rises by 1.
+      Each Flame Essence fed to the flame lowers Cold by 1. When Cold is 0 and one more Essence is fed, the flame catches again: the event ends and the flame's reserve starts at 1.
+    questions: How does the cold show in the sanctuary as it deepens?
+
+  - name: The Cold Seeps into the Bones
+    type: Reaction
+    description: |
+      Each dawn, before the siege, every PC:
+      - loses 1 Hope. If they can't, they mark 1 Stress instead.
+      - gains Mist tokens equal to **Cold**.
+    questions: Who in the sanctuary breaks first under the cold?
+
+  - name: Residual Heat
+    type: Passive
+    description: |
+      While this event lasts, **Mist Cleansing** at the flame removes 1 fewer Mist token per point of **Cold**:
+      - **Short rest:** 1d4 + Tier − Cold (minimum 0).
+      - **Long rest:** all of the PC's Mist tokens minus Cold.
+    questions: What does a rest by the dying flame feel like?
+
+  - name: The Mist Comes at Dawn
+    type: Reaction
+    description: |
+      Each dawn, after the cold seeps into the bones, the creatures of the mist attack: run a **Village Siege** (see Siege).
+      The siege comes every dawn regardless of the GM's Fear, but the GM's Fear cap still applies.
+      Winning the siege does not lower Cold; only Essence does. Losing it ends this event: the sanctuary is lost.
+    questions: What do the attackers go for first now that the light is weak?
+
+  - name: Holding the Line Alone
+    type: Passive
+    description: |
+      The party can leave to search for Essence, but the siege does not wait for them. When a siege is fought without the party:
+      - If the only PC defenders are those whose players are absent, the villagers carry most of the fight. After the siege, **Cold rises by 1** (no matter how many absent PCs defended).
+      - If no PC defends, the villagers hold the line alone and are left exhausted. After the siege, **Cold rises by 2**.
+    questions: Who among the villagers stands in the gap when the heroes are gone?
+
+featureQuestions:
+  - Has this flame gone cold before, and who still remembers it?
+  - What led to the empty reserve, and could it have been avoided?
+  - What does the sanctuary look like after a few nights of cold and siege?
+  - Who blames whom while the flame is out?

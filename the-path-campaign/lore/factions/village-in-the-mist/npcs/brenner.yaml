@@ -25,9 +25,9 @@ wants:
   - Players to contribute to the village, not just extract from it
 
 offers:
-  - Sacred Rest (clear Mist Marks)
-  - Equipment repair and crafting
-  - Flame Canister production
+  - Mist Cleansing at the Sacred Flame (Sacred Cleansing, see sacred-flame-sanctuary-card.yaml)
+  - Daily forge orders — craft or enhance equipment, taken at dawn and ready at dusk (Flame Smithing, see forge-card.yaml)
+  - Flame Canister production (Mithril Ore)
   - Custom weapons and armor using Sacred Flame heat
   - Flame Essence reserve status reports (never exact numbers, always "we're fine" until they aren't)
 

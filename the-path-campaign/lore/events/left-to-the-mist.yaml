@@ -58,7 +58,7 @@ tiers:
 
           - **They walk out.** Reaching the current Path — drawing a location that is part of it — puts them back on known ground at its grid coordinates. At night the Path consists only of Stable locations, so the way out narrows after dark.
           - **They are found.** Help arrives through **Voices in the Mist**, on whatever terms that background demands.
-          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see `vanishing-mist.md` for recovery hooks.
+          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see the Vanishing Mist card (`vanishing-mist.yaml`) for recovery hooks.
           - **They die.** If they mark their last Hit Point, the character is dead. Not lost, not recoverable. This really is the end.
         questions: If they walk out, what came out with them?
 
@@ -110,7 +110,7 @@ tiers:
 
           - **They walk out.** Reaching the current Path — drawing a location that is part of it — puts them back on known ground at its grid coordinates. At night the Path consists only of Stable locations, so the way out narrows after dark.
           - **They are found.** Help arrives through **Voices in the Mist**, on whatever terms that background demands.
-          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see `vanishing-mist.md` for recovery hooks.
+          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see the Vanishing Mist card (`vanishing-mist.yaml`) for recovery hooks.
           - **They die.** If they mark their last Hit Point, the character is dead. Not lost, not recoverable. This really is the end.
         questions: If they walk out, what came out with them?
 
@@ -162,7 +162,7 @@ tiers:
 
           - **They walk out.** Reaching the current Path — drawing a location that is part of it — puts them back on known ground at its grid coordinates. At night the Path consists only of Stable locations, so the way out narrows after dark.
           - **They are found.** Help arrives through **Voices in the Mist**, on whatever terms that background demands.
-          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see `vanishing-mist.md` for recovery hooks.
+          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see the Vanishing Mist card (`vanishing-mist.yaml`) for recovery hooks.
           - **They die.** If they mark their last Hit Point, the character is dead. Not lost, not recoverable. This really is the end.
         questions: If they walk out, what came out with them?
 
@@ -214,7 +214,7 @@ tiers:
 
           - **They walk out.** Reaching the current Path — drawing a location that is part of it — puts them back on known ground at its grid coordinates. At night the Path consists only of Stable locations, so the way out narrows after dark.
           - **They are found.** Help arrives through **Voices in the Mist**, on whatever terms that background demands.
-          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see `vanishing-mist.md` for recovery hooks.
+          - **The mist keeps them.** Reaching 10 Mist tokens, or drawing the Vanishing Mist, marks them **Lost in the Mist** — removed from the active roster, and the player creates a new character. They are not necessarily dead; see the Vanishing Mist card (`vanishing-mist.yaml`) for recovery hooks.
           - **They die.** If they mark their last Hit Point, the character is dead. Not lost, not recoverable. This really is the end.
         questions: If they walk out, what came out with them?
 

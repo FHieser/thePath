@@ -1,0 +1,17 @@
+name: The Undergate
+tarotCard:
+  type: Major
+  number: 7
+description: |
+  The bottom of the village's shaft. A short tunnel leads from the foot of the ladder into the underground.
+modifiers:
+  - name: Stable
+  - name: Underground
+features:
+  - name: Beneath the Village
+    type: Passive
+    link: village.html
+    description: |
+      This card is on the underground grid directly under the Village in the Mist.
+      Players can climb up to the village from here, and come down from the village, without spending a Path card.
+      See The Undergate on the village page.

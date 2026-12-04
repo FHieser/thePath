@@ -1,0 +1,13 @@
+name: The Undergate
+icon: 🚪
+built: false
+description: |
+  A reinforced shaft that descends into the dark, down into the underground.
+features:
+  - id: path-into-the-underground
+    name: Path into the Underground
+    main: true
+    type: Passive
+    description: |
+      Place the **Undergate** card on the underground grid, directly under the Village in the Mist.
+      Players can enter the underground here at any time.

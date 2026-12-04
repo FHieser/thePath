@@ -1,0 +1,14 @@
+name: Salvage Yard
+icon: ⚙
+description: |
+  A heap of crates, salvage and junk that only makes sense to one person. Nix dives through it
+  and always surfaces with the thing someone asked for. It looks like chaos, but there is a method to it.
+features:
+  - id: the-heap
+    name: The Heap
+    main: true
+    type: Passive
+    description: |
+      Players can trade with Nix here using Trade Points (see Crafting & Trading):
+      - **Buy** any Village item from the item catalog at its trade value.
+      - **Sell** items and raw materials for their trade value.

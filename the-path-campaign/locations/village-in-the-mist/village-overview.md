@@ -14,8 +14,9 @@ The village is built on terraced levels ascending a natural hill:
 - **Summit**: **Sacred Flame Sanctuary** - The eternal Sacred Flame burns alongside a watchtower, providing protection and hope
 - **Upper Terrace**: **Village Forge** - Smithy using Sacred Flame heat for equipment crafting and repair
 - **Middle Terrace**: **Community Hearth** - Social center where residents gather for meals, news, and stories
-- **Lower Terrace**: **Flame Gatherer's Lodge** - Rough quarters where expedition teams plan dangerous flame-gathering missions
-- **Base Level**: **Supply Cache** - Storage areas and project coordination center for village improvements
+- **Lower Terrace**: **Old Flame Gatherer Lair** - The old gatherers' quarters, now home only to Donatello the Veteran and his bone dice augury
+- **Base Level**: **Salvage Yard** - Nix's heap of crates and salvage, and the village's trade post
+- **Foot of the Hill**: **Village Defenses** - A log palisade ringing the village, out to where the flame's light ends; the siege is fought here
 - **Connecting Paths**: Switchback trails and stone steps between levels
 
 ### **The Sacred Flame**
@@ -121,29 +122,20 @@ Services can be paid for through:
 
 ### **Core Residents** *(Essential NPCs)*
 
-#### **The Flame Keeper** *(Sacred Flame Sanctuary)*
-- **Role**: Maintains Sacred Flame and manages Essence reserves
-- **Services**: Sacred Rest for clearing Mist Marks, flame tending guidance, watchtower vigil coordination
-- **Knowledge**: Ancient flame lore, sacred site locations, flame crisis management
-- **Personality**: Wise, protective, deeply concerned with village safety
+#### **Brenner** *(Sacred Flame Sanctuary / The Forge)*
+- **Role**: Flame Keeper and master smith. Tends the Sacred Flame, keeps the Essence reserves, and runs the Forge
+- **Services**: Mist Cleansing at the flame, daily forge orders (Flame Smithing), Flame Canisters
+- **Details**: `lore/factions/village-in-the-mist/npcs/brenner.yaml`
 
-#### **The Smith** *(Village Forge)*
-- **Role**: Equipment crafting and repair using Sacred Flame heat
-- **Services**: Weapon/armor creation, equipment repair, flame canister crafting
-- **Knowledge**: Metalworking techniques, equipment durability, specialized crafting
-- **Personality**: Skilled artisan, practical, takes pride in quality work
+#### **Donatello, the Veteran** *(Old Flame Gatherer Lair)*
+- **Role**: The last of the old flame gatherers. Guides the new gatherers with survival knowledge and his bone dice augury
+- **Services**: Casting the Bones before a new Path (and teaching it), Path condition reports, expedition rituals
+- **Details**: `lore/factions/village-in-the-mist/npcs/donatello.yaml`
 
-#### **Senior Flame Gatherer** *(Flame Gatherer's Lodge)*
-- **Role**: Coordinates dangerous expedition teams and survival knowledge
-- **Services**: Path condition reports, veteran's advice, emergency expedition planning
-- **Knowledge**: Path dangers, Mist activity, expedition survival techniques
-- **Personality**: Weathered explorer, protective of team members, honors the fallen
-
-#### **The Hearth Keeper** *(Community Hearth)*
-- **Role**: Maintains community bonds and village morale
-- **Services**: Communal meals, story coordination, crisis counseling
-- **Knowledge**: Village relationships, community needs, conflict resolution
-- **Personality**: Warm, welcoming, natural mediator who brings people together
+#### **Nix** *(Community Hearth)*
+- **Role**: Hearth Keeper. Feeds the village at the evening meal and knows every village secret
+- **Services**: Hot meals, news and connections between villagers, builds up the Village Defenses
+- **Details**: `lore/factions/village-in-the-mist/npcs/nix.yaml`
 
 ### **General Population**
 - **Refugees**: Recent arrivals seeking safety from the Mist
@@ -162,7 +154,7 @@ Services can be paid for through:
 
 ## **Village Project System**
 
-The village can be expanded through ongoing improvement projects coordinated at the **Supply Cache**. These include both community-driven village projects that advance automatically each day, and PC-driven Path security projects that enhance travel safety. See the Supply Cache location card for detailed project mechanics and examples.
+The village grows through upgrades. Each area card lists what can be built there; the catalog is `upgrades.yaml`, and the village page tracks which upgrades are available, in progress or built (`path-webapp/village.html`).
 
 ---
 

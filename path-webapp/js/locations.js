@@ -33,6 +33,8 @@ async function loadLocations() {
 
         allLocations = {};
         for (const { path: folderPath, type: folderType } of LOCATION_FOLDERS) {
+            // Village areas live on the village page; the village itself is the special Path card.
+            if (folderType === 'village') continue;
             const filenames = await discoverYamlFiles(folderPath);
             for (const filename of filenames) {
                 if (filename.includes('template') || filename.includes('mechanics')) continue;
@@ -41,6 +43,8 @@ async function loadLocations() {
                     const response = await fetch(`${folderPath}${filename}`);
                     if (response.ok) {
                         const data = jsyaml.load(await response.text());
+                        // Skip catalog files that share a folder with locations (village upgrades.yaml, levels.yaml).
+                        if (!data || !data.name) continue;
                         data._folderType = folderType;
                         allLocations[id] = data;
                     }
@@ -157,11 +161,11 @@ function createLocationCard(id, location) {
     return `
         <a href="location.html?id=${id}" class="location-overview-card">
             <h3>${location.name}</h3>
-            <div class="location-tier">${location.tier}</div>
+            ${location.tier ? `<div class="location-tier">${location.tier}</div>` : ''}
             <div class="location-overview-desc">${location.description}</div>
             <div class="location-modifiers">${modifierTags}</div>
             <div class="location-stats">
-                <span>Difficulty ${location.difficulty}</span>
+                ${location.difficulty ? `<span>Difficulty ${location.difficulty}</span>` : ''}
                 ${location.tarotCard ? `<span>${tarotCardName(location.tarotCard)}</span>` : ''}
                 <span>${featureCount} Features</span>
             </div>

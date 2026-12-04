@@ -71,6 +71,8 @@ adjacent_segments:
   - Torso
   - Pilot Shrine (one-way from Shrine)
 
+map_position: [0, 1.2]
+
 difficulty: 15
 hp: 4
 
@@ -105,6 +107,8 @@ adjacent_segments:
   - Shell Temple
   - Mist Vents
   - Pilot Shrine
+
+map_position: [2, 1.2]
 
 difficulty: 15
 hp: 8
@@ -145,6 +149,8 @@ adjacent_segments:
   - Torso
   - Mist Vents
 
+map_position: [3, 0]
+
 difficulty: 14
 hp: 4
 
@@ -167,6 +173,8 @@ adjacent_segments:
   - Torso
   - Mist Vents
   - Head (one-way to Head)
+
+map_position: [1, 0]
 
 difficulty: 14
 hp: 3
@@ -196,6 +204,8 @@ adjacent_segments:
   - Torso
   - Shell Temple
   - Pilot Shrine
+
+map_position: [2, 0]
 
 difficulty: 14
 hp: 3

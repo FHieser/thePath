@@ -392,7 +392,7 @@ mistMechanics:
       As players move forward, remove the previous location card. It vanishes back into the mist, cutting off retreat. They can only press onward, drawing new locations and hoping to find salvation. If players draw a Stable location, they emerge from the mist at that location's grid coordinates—back on known ground.
 
       All off-Path locations are Mist-Touched, carrying all the dangers above—possible mist adversary encounters and harsh rest penalties. Additionally, the GM can spend Fear more cheaply to corrupt the party while off-Path (2 Fear instead of 3), representing the mist's stronger grip in uncharted areas. Off-Path travel is a last resort gamble.
-      Note: If players draw the Vanishing Mist (Death XIII) while off-Path or on the surface, the visiting character is immediately marked Lost in the Mist and removed from the active roster; the player may create a new PC. The GM may elect to later restore the lost character through narrative recovery hooks (see locations/path-locations/special-locations/vanishing-mist.md).
+      Note: If players draw the Vanishing Mist (Death XIII) while off-Path or on the surface, the visiting character is immediately marked Lost in the Mist and removed from the active roster; the player may create a new PC. The GM may elect to later restore the lost character through narrative recovery hooks (see the Bringing Them Back feature on locations/path-locations/special-locations/vanishing-mist.yaml).
 
     procedure:
       - step: 1
