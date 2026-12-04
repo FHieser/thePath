@@ -441,17 +441,37 @@ function playWords(words, { onWord, onEnd } = {}) {
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 const phrase = [];
+let data = {};
 let wordsById = {};
 let baseSounds = [];
 let rootsByName = {};
-let shapeNames = new Set();
+// Every learnable sound: a base sound's steady form ("Life") or one of its variants
+// ("Life: Flaring"). Words name their parts with these keys in the YAML.
+let partsByKey = {};
+let partKeys = [];
+let selectedWord = null;
+
+function buildParts() {
+    partsByKey = {};
+    partKeys = [];
+    baseSounds.forEach(b => {
+        const add = (key, label, meaning, sequence) => {
+            partsByKey[key] = { key, root: b.root, label, meaning, sound: b.name, sequence };
+            partKeys.push(key);
+        };
+        add(b.root, 'Steady', b.meaning, b.sequence);
+        (b.variants || []).forEach(v => add(`${b.root}: ${v.label}`, v.label, v.meaning, v.sequence));
+    });
+}
+
+const wordParts = word => (word.parts || []).map(k => partsByKey[k]).filter(Boolean);
 
 // ─── Player learning ─────────────────────────────────────────────────────────
-// The GM ticks off the roots (base sounds) the players have learned. Words are never ticked
-// themselves: a word is understood once every root it is built from is learned. Stored in
-// this browser only (localStorage), so it survives reloads but not a different device.
+// The GM ticks off each sound the players have learned (a Presence Roll, see `learning` in
+// the YAML). Words are never ticked themselves: a word is understood once all of its parts
+// are learned. Stored in this browser only (localStorage).
 
-const LEARNED_KEY = 'thePath.fireBornNoise.learnedRoots';
+const LEARNED_KEY = 'thePath.fireBornNoise.learnedSounds';
 const ONLY_KEY = 'thePath.fireBornNoise.onlyUnderstood';
 let learned = new Set();
 let onlyUnderstood = false;
@@ -468,101 +488,118 @@ function saveLearning() {
     } catch { /* private window or blocked storage: works for this visit only */ }
 }
 
-const wordRoots = word => [...new Set((word.roots || []).filter(r => !shapeNames.has(r)))];
-const wordShapes = word => (word.roots || []).filter(r => shapeNames.has(r));
-
-// "Made of ✓ Life + Motion, said Toward": which base sounds a word uses, and which are known.
-function renderWordParts(word) {
-    const roots = wordRoots(word);
-    if (!roots.length) return '';
-    const known = roots.filter(r => learned.has(r)).length;
-    const all = known === roots.length;
-    const parts = roots.map(r => {
-        const sound = rootsByName[r]?.sound;
-        const k = learned.has(r);
-        return `<span class="part${k ? ' known' : ''}" title="${escapeAttr(sound || r)}${k ? ' (learned)' : ' (not learned yet)'}">${k ? '✓ ' : ''}${escapeHtml(r)}</span>`;
-    }).join('<span class="part-plus">+</span>');
-    const shapes = wordShapes(word);
-    const said = shapes.length ? `<span class="part-said">said ${escapeHtml(shapes.join(', ').toLowerCase())}</span>` : '';
-    const status = all ? 'players understand this'
-        : known ? `${known} of ${roots.length} learned` : 'nothing learned yet';
-    return `<p class="word-parts${all ? ' complete' : ''}">Made of ${parts}${said}<span class="part-status">${status}</span></p>`;
+function learnedCount(word) {
+    const parts = wordParts(word);
+    return { known: parts.filter(p => learned.has(p.key)).length, total: parts.length };
 }
 
-function updateLearning() {
-    document.querySelectorAll('.base-card').forEach(card =>
-        card.classList.toggle('learned', learned.has(card.dataset.root)));
-    let understood = 0;
-    document.querySelectorAll('#noise-words .word-card').forEach(card => {
-        const word = wordsById[card.dataset.id];
-        const roots = wordRoots(word);
-        const all = roots.length > 0 && roots.every(r => learned.has(r));
-        if (all) understood++;
-        card.classList.toggle('understood', all);
-        const slot = card.querySelector('.word-parts-slot');
-        if (slot) slot.innerHTML = renderWordParts(word);
-    });
-    document.querySelectorAll('#noise-words .nav-section').forEach(sec => {
-        sec.hidden = onlyUnderstood && !sec.querySelector('.word-card.understood');
-    });
-    document.getElementById('noise-words').classList.toggle('only-understood', onlyUnderstood);
-    const only = document.getElementById('only-understood');
-    if (only) only.checked = onlyUnderstood;
-    const summary = document.getElementById('learn-summary');
-    if (summary) {
-        const total = Object.keys(wordsById).length;
-        summary.textContent = `Players know ${learned.size} of ${baseSounds.length} roots · understand ${understood} of ${total} words`;
+const isUnderstood = word => {
+    const { known, total } = learnedCount(word);
+    return total > 0 && known === total;
+};
+
+// ─── Rendering ───────────────────────────────────────────────────────────────
+
+function learnBox(key, withLabel) {
+    return `<label class="learn-box" title="Tick when the players have learned this sound">
+        <input type="checkbox" data-learn="${escapeAttr(key)}"${learned.has(key) ? ' checked' : ''}>${withLabel ? ' Learned' : ''}
+    </label>`;
+}
+
+function renderBaseCard(b) {
+    const root = rootsByName[b.root];
+    const keys = [b.root, ...(b.variants || []).map(v => `${b.root}: ${v.label}`)];
+    const lines = keys.map(k => {
+        const p = partsByKey[k];
+        return `
+            <li class="sound-line" data-key="${escapeAttr(k)}">
+                ${learnBox(k, false)}
+                <button class="line-play" data-part="${escapeAttr(k)}">▶ ${escapeHtml(p.label)}</button>
+                <span class="line-meaning">${escapeHtml(p.meaning || '')}</span>
+            </li>`;
+    }).join('');
+    return `
+        <article class="base-card" data-root="${escapeAttr(b.root)}">
+            <div class="base-head">
+                <div>
+                    <span class="base-root">${escapeHtml(b.root)}</span>
+                    <span class="base-sound-name">${escapeHtml(b.name)}</span>
+                </div>
+                <span class="base-count" data-count="${escapeAttr(b.root)}"></span>
+            </div>
+            <p class="base-desc">${escapeHtml(b.description || '')}</p>
+            ${root ? `<p class="base-cat">${escapeHtml(root.meaning)}</p>` : ''}
+            <ul class="sound-lines">${lines}</ul>
+        </article>`;
+}
+
+function renderDictionary(categories, words) {
+    return categories.map(cat => {
+        const inCat = words.filter(w => w.category === cat);
+        if (!inCat.length) return '';
+        return `
+            <section class="dict-group">
+                <h3>${escapeHtml(cat)}</h3>
+                <div class="chip-row">${inCat.map(w =>
+                    `<button class="word-chip" data-word="${escapeAttr(w.id)}">${escapeHtml(w.word)}</button>`).join('')}
+                </div>
+            </section>`;
+    }).join('');
+}
+
+function renderDetail() {
+    const el = document.getElementById('word-detail');
+    const word = wordsById[selectedWord];
+    document.body.classList.toggle('detail-open', !!word);
+    if (!word) {
+        el.innerHTML = '<p class="detail-empty">Click a word in the dictionary to see which sounds it is made of and what each one means.</p>';
+        return;
     }
+    const parts = wordParts(word);
+    const { known, total } = learnedCount(word);
+    const all = total > 0 && known === total;
+    el.innerHTML = `
+        <div class="detail-head">
+            <div>
+                <p class="detail-cat">${escapeHtml(word.category || '')}</p>
+                <h3 class="detail-word">${escapeHtml(word.word)}</h3>
+            </div>
+            <button class="detail-close" data-close title="Close">×</button>
+        </div>
+        <div class="detail-actions">
+            <button class="noise-btn primary" data-play="${escapeAttr(word.id)}">▶ Play</button>
+            <button class="noise-btn" data-add="${escapeAttr(word.id)}">+ Add to phrase</button>
+        </div>
+        ${word.note ? `<p class="detail-note">${escapeHtml(word.note)}</p>` : ''}
+        <p class="detail-status${all ? ' complete' : ''}">${all
+            ? '✓ The players understand this word'
+            : `${known} of ${total} sound${total === 1 ? '' : 's'} learned`}</p>
+        <h4 class="detail-sub">Made of</h4>
+        <ol class="detail-parts">${parts.map(p => `
+            <li class="detail-part${learned.has(p.key) ? ' known' : ''}">
+                <button class="line-play" data-part="${escapeAttr(p.key)}" title="Play this sound">▶</button>
+                <div>
+                    <div class="part-name"><strong>${escapeHtml(p.root)}</strong> · ${escapeHtml(p.label)} <span class="part-sound">${escapeHtml(p.sound)}</span></div>
+                    <div class="part-meaning">${escapeHtml(p.meaning || '')}</div>
+                </div>
+                ${learnBox(p.key, true)}
+            </li>`).join('')}
+        </ol>`;
 }
 
-function renderBaseSound(s, i) {
-    const root = rootsByName[s.root];
-    const steady = s.meaning ? `
-        <div class="variant-line">
-            <button class="variant-btn" data-base="${i}" data-variant="-1">▶ Steady</button>
-            <span class="variant-meaning">${escapeHtml(s.meaning)}</span>
-        </div>` : '';
-    const variants = steady + (s.variants || []).map((v, j) => `
-        <div class="variant-line">
-            <button class="variant-btn" data-base="${i}" data-variant="${j}">▶ ${escapeHtml(v.label)}</button>
-            ${v.meaning ? `<span class="variant-meaning">${escapeHtml(v.meaning)}</span>` : ''}
-        </div>`).join('');
-    return `
-        <div class="word-card base-card" data-root="${escapeAttr(s.root || '')}">
-            <button class="word-play" data-base="${i}" data-variant="-1" title="Play">
-                <span class="word-icon">▶</span>
-                <span class="base-title">
-                    <span class="base-root">${escapeHtml(s.root || s.name)}</span>
-                    ${s.root ? `<span class="base-sound-name">${escapeHtml(s.name)}</span>` : ''}
-                </span>
-            </button>
-            ${s.root ? `<label class="learn-toggle" title="Tick when the players have learned this root">
-                <input type="checkbox" data-learn="${escapeAttr(s.root)}"${learned.has(s.root) ? ' checked' : ''}> Learned
-            </label>` : ''}
-            <p class="base-desc">${escapeHtml(s.description || '')}</p>
-            ${root ? `<p class="word-note">${escapeHtml(root.meaning)}</p>` : ''}
-            ${variants ? `<div class="variant-row">${variants}</div>` : ''}
-        </div>`;
-}
-
-function renderWordCard(word) {
-    return `
-        <div class="word-card" data-id="${escapeAttr(word.id)}">
-            <button class="word-play" data-play="${escapeAttr(word.id)}" title="Play">
-                <span class="word-icon">▶</span>
-                <span class="word-name">${escapeHtml(word.word)}</span>
-            </button>
-            <button class="word-add" data-add="${escapeAttr(word.id)}" title="Add to phrase">+</button>
-            <div class="word-parts-slot">${renderWordParts(word)}</div>
-            ${word.note ? `<p class="word-note">${escapeHtml(word.note)}</p>` : ''}
-        </div>`;
+function renderLearningRules(l) {
+    if (!l) return '';
+    document.getElementById('learn-title').textContent = `Learning: ${l.roll} Roll (${l.difficulty})`;
+    const rows = (l.outcomes || []).map(o =>
+        `<tr class="${/failure with fear/i.test(o.result) ? 'bad' : ''}"><th>${escapeHtml(o.result)}</th><td>${escapeHtml(o.effect)}</td></tr>`).join('');
+    return `${l.how ? `<p class="learn-how">${escapeHtml(l.how)}</p>` : ''}<table class="roll-table">${rows}</table>`;
 }
 
 function renderPhrase() {
     const bar = document.getElementById('phrase-words');
     bar.innerHTML = phrase.length
         ? phrase.map((id, i) => `<button class="phrase-chip" data-remove="${i}" title="Remove">${escapeHtml(wordsById[id].word)} ×</button>`).join('')
-        : '<span class="phrase-empty">Press + on words to build a phrase</span>';
+        : '<span class="phrase-empty">Select a word and press "+ Add to phrase"</span>';
     document.getElementById('phrase-play').disabled = !phrase.length;
     document.getElementById('phrase-clear').disabled = !phrase.length;
 }
@@ -572,37 +609,65 @@ function setPlaying(el) {
     if (el) el.classList.add('playing');
 }
 
-function render(data) {
-    const words = data.words || [];
+// Brings every checkbox, card, chip and the detail panel in line with `learned`.
+function updateLearning() {
+    document.querySelectorAll('[data-learn]').forEach(box => { box.checked = learned.has(box.dataset.learn); });
+    document.querySelectorAll('.sound-line').forEach(line => line.classList.toggle('known', learned.has(line.dataset.key)));
+    document.querySelectorAll('.base-card').forEach(card => {
+        const lines = card.querySelectorAll('.sound-line');
+        const known = card.querySelectorAll('.sound-line.known').length;
+        card.classList.toggle('learned', lines.length > 0 && known === lines.length);
+        card.querySelector('.base-count').textContent = `${known} / ${lines.length} learned`;
+    });
+
+    let understood = 0;
+    document.querySelectorAll('.word-chip[data-word]').forEach(chip => {
+        const word = wordsById[chip.dataset.word];
+        const { known, total } = learnedCount(word);
+        const all = total > 0 && known === total;
+        if (all) understood++;
+        chip.classList.toggle('understood', all);
+        chip.classList.toggle('partial', known > 0 && !all);
+        chip.classList.toggle('selected', chip.dataset.word === selectedWord);
+        chip.hidden = onlyUnderstood && !all;
+    });
+    document.querySelectorAll('.dict-group').forEach(group => {
+        group.hidden = !group.querySelector('.word-chip:not([hidden])');
+    });
+
+    document.getElementById('only-understood').checked = onlyUnderstood;
+    const knownSounds = partKeys.filter(k => learned.has(k)).length;
+    document.getElementById('learn-summary').textContent =
+        `Players know ${knownSounds} of ${partKeys.length} sounds · understand ${understood} of ${Object.keys(wordsById).length} words`;
+    renderDetail();
+}
+
+function render(d) {
+    data = d;
+    const words = d.words || [];
     wordsById = Object.fromEntries(words.map(w => [w.id, w]));
-    rootsByName = Object.fromEntries((data.roots || []).map(r => [r.root, r]));
-    shapeNames = new Set((data.shapes || []).map(s => s.shape));
-    const categories = data.categories || [...new Set(words.map(w => w.category))];
+    rootsByName = Object.fromEntries((d.roots || []).map(r => [r.root, r]));
+    baseSounds = d.base_sounds || [];
+    buildParts();
+    words.forEach(w => (w.parts || []).forEach(k => {
+        if (!partsByKey[k]) console.warn(`Word "${w.id}" names unknown sound "${k}"`);
+    }));
+    const categories = d.categories || [...new Set(words.map(w => w.category))];
 
-    document.getElementById('noise-intro').innerHTML = formatDescription(data.description || '');
+    document.getElementById('noise-intro').innerHTML = formatDescription(d.description || '');
+    document.getElementById('noise-base').innerHTML = baseSounds.map(renderBaseCard).join('');
+    document.getElementById('noise-words').innerHTML = renderDictionary(categories, words);
+    document.getElementById('learn-rules').innerHTML = renderLearningRules(d.learning);
 
-    baseSounds = data.base_sounds || [];
-    document.getElementById('noise-base').innerHTML = baseSounds.map(renderBaseSound).join('');
-
-    document.getElementById('noise-words').innerHTML = categories.map(cat => {
-        const inCat = words.filter(w => w.category === cat);
-        if (!inCat.length) return '';
-        return `
-            <section class="nav-section">
-                <h2>${escapeHtml(cat)}</h2>
-                <div class="word-grid">${inCat.map(renderWordCard).join('')}</div>
-            </section>`;
-    }).join('');
-
-    const rootRows = (data.roots || []).map(r => `
+    const rootRows = (d.roots || []).map(r => `
         <tr><td><span class="root-chip">${escapeHtml(r.root)}</span></td><td>${escapeHtml(r.sound)}</td><td>${escapeHtml(r.meaning)}</td></tr>`);
-    const shapeRows = (data.shapes || []).map(s => `
+    const shapeRows = (d.shapes || []).map(s => `
         <tr><td><span class="root-chip shape">${escapeHtml(s.shape)}</span></td><td>${escapeHtml(s.how)}</td><td>${escapeHtml(s.meaning)}</td></tr>`);
     document.getElementById('noise-roots').innerHTML =
         '<tr><th colspan="3">Roots — one per base sound</th></tr>' + rootRows.join('') +
         '<tr><th colspan="3">Shapes — how a root is said</th></tr>' + shapeRows.join('');
 
-    document.getElementById('noise-sounds').innerHTML = (data.sounds || []).map(s => `
+    document.getElementById('noise-sounds').innerHTML = (d.sounds || []).map(s => `
         <div class="sound-row">
             <button class="sound-play" data-sound="${escapeAttr(s.id)}" title="Play with defaults">▶ ${escapeHtml(s.id)}</button>
             <div><p>${escapeHtml(s.description)}</p><p class="sound-params">${escapeHtml(s.params || '')}</p></div>
@@ -612,31 +677,43 @@ function render(data) {
     updateLearning();
 }
 
+// ─── Events ──────────────────────────────────────────────────────────────────
+
+// Plays `sequence`, highlighting `el`; pressing the same element again stops it.
+function toggleSound(el, words) {
+    if (el.classList.contains('playing')) { stopAll(); setPlaying(null); return; }
+    setPlaying(el);
+    playWords(words, { onEnd: () => setPlaying(null) });
+}
+
 function wireEvents() {
     document.addEventListener('click', e => {
-        const base = e.target.closest('[data-base]');
-        if (base) {
-            const s = baseSounds[Number(base.dataset.base)];
-            const variant = Number(base.dataset.variant);
-            const sequence = variant >= 0 ? s.variants[variant].sequence : s.sequence;
-            const el = variant >= 0 ? base : base.closest('.base-card');
-            if (el.classList.contains('playing')) { stopAll(); setPlaying(null); return; }
-            setPlaying(el);
-            playWords([{ sequence }], { onEnd: () => setPlaying(null) });
+        const part = e.target.closest('[data-part]');
+        if (part) {
+            const p = partsByKey[part.dataset.part];
+            if (p) toggleSound(part, [{ sequence: p.sequence }]);
+            return;
+        }
+        const chip = e.target.closest('[data-word]');
+        if (chip) {
+            selectedWord = chip.dataset.word;
+            updateLearning();
             return;
         }
         const play = e.target.closest('[data-play]');
         if (play) {
-            const card = play.closest('.word-card');
-            if (card.classList.contains('playing')) { stopAll(); setPlaying(null); return; }
-            setPlaying(card);
-            playWords([wordsById[play.dataset.play]], { onEnd: () => setPlaying(null) });
+            toggleSound(play, [wordsById[play.dataset.play]]);
             return;
         }
         const add = e.target.closest('[data-add]');
         if (add) {
             phrase.push(add.dataset.add);
             renderPhrase();
+            return;
+        }
+        if (e.target.closest('[data-close]')) {
+            selectedWord = null;
+            updateLearning();
             return;
         }
         const remove = e.target.closest('[data-remove]');
@@ -646,10 +723,7 @@ function wireEvents() {
             return;
         }
         const sound = e.target.closest('[data-sound]');
-        if (sound) {
-            setPlaying(sound);
-            playWords([{ sequence: [{ p: sound.dataset.sound }] }], { onEnd: () => setPlaying(null) });
-        }
+        if (sound) toggleSound(sound, [{ sequence: [{ p: sound.dataset.sound }] }]);
     });
 
     document.addEventListener('change', e => {
@@ -663,10 +737,17 @@ function wireEvents() {
         saveLearning();
         updateLearning();
     });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && selectedWord) {
+            selectedWord = null;
+            updateLearning();
+        }
+    });
+
     document.getElementById('learn-reset').addEventListener('click', () => {
-        if (!learned.size || !confirm('Forget everything the players have learned?')) return;
+        if (!learned.size || !confirm('Forget every sound the players have learned?')) return;
         learned.clear();
-        document.querySelectorAll('[data-learn]').forEach(b => { b.checked = false; });
         saveLearning();
         updateLearning();
     });
@@ -690,6 +771,12 @@ function wireEvents() {
         engine.volume = Number(e.target.value);
         if (engine.chain) engine.chain.master.gain.setTargetAtTime(engine.volume, engine.ctx.currentTime, 0.05);
     });
+
+    // The side panel sticks just below the phrase bar, whose height changes as words are added.
+    const bar = document.getElementById('phrase-bar');
+    const syncBarHeight = () => document.documentElement.style.setProperty('--phrase-h', `${bar.offsetHeight}px`);
+    if (window.ResizeObserver) new ResizeObserver(syncBarHeight).observe(bar);
+    syncBarHeight();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

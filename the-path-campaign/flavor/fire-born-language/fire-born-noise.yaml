@@ -11,6 +11,21 @@ description: |
 
   See fire-born-noise-guide.md in this folder for how to make new words and how the synthesis works.
 
+# How the players learn the noise. A "sound" is one base sound or one of its variants (24 in all).
+# Words are never learned on their own: a word is understood once all of its parts are learned.
+learning:
+  roll: Presence
+  difficulty: 15
+  how: >-
+    When the players try to learn the Fire Born's noise, one of them makes a Presence Roll (15).
+    They learn sounds they have heard, usually the ones they were just trying to work out.
+  outcomes:
+    - { result: Critical Success, effect: They learn 3 sounds. }
+    - { result: Success with Hope, effect: They learn 2 sounds. }
+    - { result: Success with Fear, effect: They learn 1 sound. }
+    - { result: Failure with Hope, effect: They learn nothing. }
+    - { result: Failure with Fear, effect: They offend the Fire Born. }
+
 # The six base sounds. Each one is a single root of the language (see `roots`). Shown at the top
 # of the Noise page so each can be heard on its own; every variant carries its own meaning.
 base_sounds:
@@ -76,7 +91,7 @@ base_sounds:
     meaning: "Careful / a plan"
     sequence: [{ p: hush, dur: 1.8 }]
     variants:
-      - { label: Twice, slow, meaning: "Wait / hold position", sequence: [{ p: hush, dur: 1.6 }, { p: hush, dur: 1.6, gap: 0.6 }] }
+      - { label: Twice, meaning: "Wait / hold position", sequence: [{ p: hush, dur: 1.6 }, { p: hush, dur: 1.6, gap: 0.6 }] }
       - { label: Sinking, meaning: "Hide / stay unseen", sequence: [{ p: hush, dur: 2.8, pitch: 1600, toPitch: 400, contour: out }] }
       - { label: Repeated, meaning: "Quiet! / be still", sequence: [{ p: hush, dur: 0.7 }, { p: hush, dur: 0.7, gap: 0.1 }, { p: hush, dur: 0.7, gap: 0.1 }] }
 
@@ -158,7 +173,7 @@ words:
   - id: hello
     word: Hello
     category: Greetings & Answers
-    roots: [Life, Things, Toward]
+    parts: ["Life", "Things: Rising"]
     note: More acknowledgment than greeting. "Alive, here." The brazier builds as the drone rises.
     sequence:
       - { p: crackle, dur: 2.0, density: 8, toDensity: 35, gain: 0.6, toGain: 1 }
@@ -167,7 +182,7 @@ words:
   - id: bye
     word: Bye
     category: Greetings & Answers
-    roots: [Life, Things, Away]
+    parts: ["Life", "Things: Falling"]
     note: '"Alive, there." The brazier settles and the drone sinks away. They do not wait for a reply.'
     sequence:
       - { p: crackle, dur: 2.0, density: 30, toDensity: 6, gain: 1, toGain: 0.5 }
@@ -176,7 +191,7 @@ words:
   - id: "yes"
     word: Yes
     category: Greetings & Answers
-    roots: [Life, Motion, Toward]
+    parts: ["Life: Flaring", "Motion: Coming"]
     note: '"I burn bright, it comes to me." The flame flares while the hover comes closer.'
     sequence:
       - { p: crackle, dur: 1.8, density: 6, toDensity: 70, gain: 0.4, toGain: 1.6, size: 0.7, toSize: 2, body: 0.1, toBody: 0.9 }
@@ -185,7 +200,7 @@ words:
   - id: "no"
     word: No
     category: Greetings & Answers
-    roots: [Mist, Motion, Away]
+    parts: ["Mist", "Motion: Going"]
     note: '"Mist, away." A hiss, and the hover pushed off.'
     sequence:
       - { p: hiss, dur: 1.4, pitch: 6500, attack: 0.1, release: 0.5 }
@@ -194,7 +209,7 @@ words:
   - id: question
     word: What? (question)
     category: Greetings & Answers
-    roots: [The God, Toward]
+    parts: ["The God: Rising"]
     note: For them, asking is a kind of prayer. Put it after another word to make a question. "Relic · What?" is "Is that a relic?"
     sequence:
       - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in }
@@ -203,7 +218,7 @@ words:
   - id: we
     word: We (the Fire Born)
     category: Beings
-    roots: [Life]
+    parts: ["Life"]
     note: The plain, steady crackle. It is also simply "alive".
     sequence:
       - { p: crackle, dur: 2.4, density: 26 }
@@ -211,7 +226,7 @@ words:
   - id: you
     word: You
     category: Beings
-    roots: [Life, Motion, Toward]
+    parts: ["Life: Sparse", "Motion: Coming"]
     note: '"Small flame, coming." Mortals are sparks to them. Usually comes with the brazier turning toward someone.'
     sequence:
       - { p: crackle, dur: 1.4, density: 8, gain: 0.8, body: 0.12 }
@@ -220,7 +235,7 @@ words:
   - id: friend
     word: Friend
     category: Beings
-    roots: [Life, The God, Toward]
+    parts: ["Life", "The God: Rising"]
     note: Rare. "A flame we pray with." Said of someone who has fed or defended a flame.
     sequence:
       - { p: crackle, dur: 2.4, density: 12, gain: 0.6 }
@@ -229,7 +244,7 @@ words:
   - id: foe
     word: Foe
     category: Beings
-    roots: [Mist, Motion, Toward]
+    parts: ["Motion: Coming", "Mist: Rising"]
     note: '"Mist, coming at us." A foe is danger that moves.'
     sequence:
       - { p: hover, dur: 2.0, pitch: 120, to: 280, rate: 4, toRate: 12, gain: 0.7, contour: in }
@@ -238,7 +253,7 @@ words:
   - id: mist-born
     word: Mist Born
     category: Beings
-    roots: [Mist, Things]
+    parts: ["Things: Deeper", "Mist"]
     note: '"The mist from the deep." A hiss over the deepest drone.'
     sequence:
       - { p: lowDrone, pitch: 36, dur: 2.6, beat: 0.4 }
@@ -248,7 +263,7 @@ words:
   - id: attack
     word: Attack
     category: Actions
-    roots: [Motion, Mist, Repeated]
+    parts: ["Motion: Fast", "Mist: Bursts"]
     sequence:
       - { p: hover, dur: 1.9, pitch: 150, to: 200, rate: 12 }
       - { p: hiss, dur: 0.5, pitch: 6500, attack: 0.08, release: 0.3, at: 0.3 }
@@ -258,7 +273,7 @@ words:
   - id: help
     word: Help
     category: Actions
-    roots: [The God, Toward, Repeated]
+    parts: ["The God: Rising"]
     note: An urgent prayer. A Paladin with a guttering flame might make this sound.
     sequence:
       - { p: highDrone, pitch: 450, to: 950, dur: 0.9, contour: in }
@@ -267,7 +282,7 @@ words:
   - id: come
     word: Come / Follow
     category: Actions
-    roots: [Motion, Toward]
+    parts: ["Motion: Coming"]
     note: The throb quickens as it rises, pulling you along.
     sequence:
       - { p: hover, dur: 2.4, pitch: 110, to: 300, rate: 2, toRate: 12, contour: in }
@@ -275,14 +290,14 @@ words:
   - id: leave
     word: Go / Leave
     category: Actions
-    roots: [Motion, Away]
+    parts: ["Motion: Going"]
     sequence:
       - { p: hover, dur: 2.8, pitch: 300, to: 100, rate: 12, toRate: 1.5, contour: out }
 
   - id: wait
     word: Wait / Hold
     category: Actions
-    roots: [Tactics]
+    parts: ["Tactics: Twice"]
     note: One long hush.
     sequence:
       - { p: hush, dur: 1.6 }
@@ -291,7 +306,7 @@ words:
   - id: hide
     word: Hide
     category: Actions
-    roots: [Tactics]
+    parts: ["Tactics: Sinking"]
     note: The hush, darker and lower.
     sequence:
       - { p: hush, dur: 2.6, pitch: 1600, toPitch: 400, contour: out }
@@ -299,7 +314,7 @@ words:
   - id: quiet
     word: Quiet!
     category: Actions
-    roots: [Tactics, Repeated]
+    parts: ["Tactics: Repeated"]
     sequence:
       - { p: hush, dur: 0.6 }
       - { p: hush, dur: 0.6, gap: 0.1 }
@@ -309,7 +324,7 @@ words:
   - id: sacred-flame
     word: Sacred Flame
     category: Things
-    roots: [Life, The God]
+    parts: ["Life", "The God"]
     note: A living, holy flame. Any brazier, and the Village's Sacred Flame.
     sequence:
       - { p: crackle, dur: 2.6, density: 14, toDensity: 40, gain: 0.7, toGain: 1.1 }
@@ -318,7 +333,7 @@ words:
   - id: mist
     word: Mist
     category: Things
-    roots: [Mist]
+    parts: ["Mist"]
     note: Water hitting the brazier. Naming the mist sounds like being smothered by it.
     sequence:
       - { p: hiss, dur: 2.0, pitch: 4500, attack: 0.4, release: 0.8 }
@@ -326,7 +341,7 @@ words:
   - id: object
     word: Object / Thing
     category: Things
-    roots: [Things]
+    parts: ["Things"]
     note: A single short weight.
     sequence:
       - { p: lowDrone, pitch: 58, dur: 0.9 }
@@ -334,7 +349,7 @@ words:
   - id: relic
     word: Relic / Holy
     category: Things
-    roots: [The God]
+    parts: ["The God"]
     note: Holy and artifact are the same word. Includes Fire Born items the players carry.
     sequence:
       - { p: highDrone, dur: 2.2 }
@@ -342,7 +357,7 @@ words:
   - id: chain
     word: Chain
     category: Things
-    roots: [Things, Away, Repeated]
+    parts: ["Things: Falling"]
     note: The god's chains. Said link by link, every link lower.
     sequence:
       - { p: lowDrone, pitch: 60, to: 54, dur: 0.7 }
@@ -352,7 +367,7 @@ words:
   - id: god
     word: God
     category: Things
-    roots: [The God]
+    parts: ["The God: Higher"]
     note: The imprisoned god of War and Expansion. The highest tone in the language.
     sequence:
       - { p: highDrone, pitch: 1900, dur: 3.5, beat: 5, under: 0 }
@@ -361,21 +376,21 @@ words:
   - id: here
     word: Here
     category: Places & States
-    roots: [Things, Toward]
+    parts: ["Things: Rising"]
     sequence:
       - { p: lowDrone, pitch: 36, to: 80, dur: 1.8, contour: in }
 
   - id: there
     word: There
     category: Places & States
-    roots: [Things, Away]
+    parts: ["Things: Falling"]
     sequence:
       - { p: lowDrone, pitch: 80, to: 34, dur: 1.8, contour: out }
 
   - id: location
     word: Location / Place
     category: Places & States
-    roots: [Things, Motion]
+    parts: ["Things", "Motion"]
     note: A thing you come and go from.
     sequence:
       - { p: lowDrone, pitch: 48, dur: 2.2 }
@@ -384,7 +399,7 @@ words:
   - id: danger
     word: Danger
     category: Places & States
-    roots: [Mist, Repeated]
+    parts: ["Mist: Bursts"]
     sequence:
       - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3 }
       - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
@@ -393,7 +408,7 @@ words:
   - id: safe
     word: Safe
     category: Places & States
-    roots: [Life, Mist, Away]
+    parts: ["Life", "Mist: Falling"]
     note: Flame, and the mist withdrawing.
     sequence:
       - { p: crackle, dur: 2.4, density: 20, gain: 0.8 }
@@ -402,7 +417,7 @@ words:
   - id: defiled
     word: Defiled / Destroyed
     category: Places & States
-    roots: [The God, Away]
+    parts: ["The God: Falling"]
     note: A holy thing broken or desecrated. To them, both are the same loss.
     sequence:
       - { p: highDrone, pitch: 1000, to: 400, dur: 2.4, contour: out }
@@ -410,7 +425,7 @@ words:
   - id: death
     word: Death / Extinguished
     category: Places & States
-    roots: [Life, Mist]
+    parts: ["Life: Dying", "Mist"]
     note: For a Fire Born, death and a flame going out are the same word. The fire dies and the mist douses it with a hiss.
     sequence:
       - { p: crackle, dur: 3.0, density: 35, dying: true }

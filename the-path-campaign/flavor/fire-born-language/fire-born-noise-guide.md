@@ -91,9 +91,21 @@ These are stored in the YAML under `base_sounds`: `meaning:` on the base sound f
 
 ### Teaching it to the players
 
-The Noise page has a **Learned** checkbox on each base sound. Tick it once the players have worked out a root. You never tick words: each word card shows which roots it's made of, marks the ones the players know, and turns green once they know all of them. At that point the players can piece the word together themselves. **Only show words the players understand** narrows the dictionary to those words, which is useful at the table. The ticks are saved in your browser, so they survive reloads but don't carry over to another device.
+Each of the 24 sounds (every root's steady form and its three variants) is learned on its own. Words are never learned directly: a word is understood once the players know every sound it's made of.
 
-Let the players learn the roots one at a time, the base sound together with its variants. The combination words then come for free.
+**Learning roll.** When the players try to learn the noise, one of them makes a **Presence Roll (15)**. They learn sounds they have heard, usually the ones they were just trying to work out:
+
+| Result | Effect |
+|---|---|
+| Critical Success | They learn 3 sounds |
+| Success with Hope | They learn 2 sounds |
+| Success with Fear | They learn 1 sound |
+| Failure with Hope | They learn nothing |
+| Failure with Fear | They offend the Fire Born |
+
+The rule lives under `learning` in the YAML, and the Noise page shows it in its side panel.
+
+**On the page.** Each sound on a base card has a checkbox: tick it when the players learn that sound. In the dictionary, words the players understand turn green, and partly learned words get a dashed border. Click a word to see in the side panel which sounds it's made of, what each one means and which ones the players know; you can tick sounds there too. **Only show words the players understand** narrows the dictionary to those words, which is useful at the table. The ticks are saved in your browser, so they survive reloads but don't carry over to another device.
 
 ### Building a new word
 
@@ -101,11 +113,11 @@ Let the players learn the roots one at a time, the base sound together with its 
 2. **Decide the shape.** Is it toward, away, urgent, or neutral (steady)?
 3. **Let one root lead.** Make it the loudest, or put it first. Three equal roots sound like mush.
 
-**Example: "Carrier".** A carrier is a thing (Things) that holds a living flame (Life) and walks (Motion). So: a low drone with crackle on top and a slow hover underneath. Tag it `roots: [Things, Life, Motion]`.
+**Example: "Carrier".** A carrier is a thing (Things) that holds a living flame (Life) and walks (Motion). So: a low drone with crackle on top and a slow hover underneath. Its parts are `["Things", "Life", "Motion"]`.
 
-**Example: "Ambush".** Hiding (Tactics), then danger (Mist) coming at someone. So: a dark hush, then a hiss rising in pitch (Toward). Tag it `roots: [Tactics, Mist, Toward]`.
+**Example: "Ambush".** Hiding (Tactics), then danger (Mist) coming at someone. So: a dark hush, then a hiss rising in pitch (Toward). Its parts are `["Tactics: Sinking", "Mist: Rising"]`.
 
-**Example: "Mortals".** Small flames (Life, sparse), many of them. So: a sparse crackle, said twice. Tag it `roots: [Life, Repeated]`.
+**Example: "Mortals".** Small flames (Life, sparse), many of them. So: a sparse crackle, said twice. Its parts are `["Life: Sparse"]`; the repetition is in the sequence.
 
 ### Rules of thumb
 
@@ -177,13 +189,15 @@ Every word goes through a reverb (an echo built from decaying noise, so it sound
 - id: carrier                    # unique, kebab-case
   word: Carrier                  # shown on the button
   category: Things               # must match one of `categories`
-  roots: [Things, Life, Motion]  # roots and shapes it uses (shown as tags)
+  parts: ["Things", "Life", "Motion"]  # the sounds it is made of (see below)
   note: Optional GM note shown under the word.
   sequence:
     - { p: lowDrone, pitch: 44, dur: 2.5 }
     - { p: crackle, dur: 2.5, density: 15, gain: 0.7, with: true }
     - { p: hover, dur: 2.5, pitch: 160, rate: 2, gain: 0.6, with: true }
 ```
+
+`parts` lists the learnable sounds the word is made of: a root on its own for its steady form (`"Life"`), or root and variant label (`"Life: Flaring"`), exactly as they appear on the base cards. The side panel uses it to explain the word, and the learning tracker uses it to decide whether the players understand the word. List each sound once, even if the word repeats it.
 
 Each step in `sequence` names a sound (`p`) plus any parameters. The full parameter list for each sound is in the YAML under `sounds`. Leave a parameter out to use its default.
 
