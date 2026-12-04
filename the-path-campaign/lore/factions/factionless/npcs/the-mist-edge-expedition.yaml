@@ -1,0 +1,41 @@
+# WIP — the research group that hired the Coven PC. Members and details TBD.
+
+name: The Mist-Edge Expedition # TBD — working name
+faction: factionless
+role: Outsider research group, swallowed by the mist
+location: Scattered across the Path — TBD
+
+appearance:
+  - TBD
+
+the_twist: |
+  TBD
+
+theme: |
+  Outsiders who came to measure the mist and were taken by it. What they left behind teaches the players how the mist behaves.
+
+backstory: |
+  An outsider researcher put together an expedition to study the edges of the mist, where the edge fluctuates. They hired a young fungril initiate from the Coven as their guide — the PC. On the day they reached the edge, the mist swallowed the whole group, the guide with them.
+
+members:
+  - name: TBD
+    role: Lead researcher — organised the expedition and hired the PC
+    fate: TBD
+  - name: TBD
+    role: TBD
+    fate: TBD
+
+wants:
+  - TBD
+
+offers:
+  - Insight into the consistency of the mist and how its edge behaves, through their notes and measurements
+  - TBD
+
+traces: |
+  Researcher traces on the Path: notes, instruments, abandoned camps, measurements of the mist. They deliver lore about the mist — its consistency, where the edge is thinnest — and point toward the Coven's trail. See the trace system in the-coven/faction-details.yaml (gm_notes).
+
+gm_notes:
+  - Linked to The Coven (the-coven) through the PC and the Swallowing.
+  - TBD — why the edge fluctuates. Candidate, not confirmed - Capwyrms feeding near the edge thin it, and it creeps back when they leave.
+  - TBD — which researchers survived, where they ended up, and who is still alive.

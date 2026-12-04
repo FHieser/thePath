@@ -1,0 +1,123 @@
+# WIP — created with /create-faction, paused after Step 2.
+# Locked: Step 1 (concept, core tension, Capwyrms). Draft: Step 2 (themes, philosophy). Open: Steps 3–11.
+
+name: The Coven # TBD — placeholder, the player hasn't named it yet
+id: the-coven
+alignment: Underground
+tier: Established
+
+identity:
+  pitch: A colony of fungril witch covens who wear crystals grown from creatures that eat the mist — and who would rather stay lost than let anyone find them. # draft
+  description: |
+    The Coven is a colony of fungril — mushroom folk — living in a web of caverns, burrow-homes and ritual chambers just outside the mist's edge. It is not one coven but many: each a circle of witches with its own rites, bound together by the mycelium that runs beneath all of them and by one secret they all keep. The witches wear crystals grown into their own bodies, openly, and those crystals make a witch's power bloom — but where the crystals come from is the one thing the Coven never tells.
+  core_tension: |
+    The Coven guards a secret that walks the sky: a few great cap-headed salamanders — the Capwyrms — that run through the mist and swallow it, blinking through stone and leaving crystal gardens wherever they return. The witches tend their hidden breeding grounds below and wear the crystals that grow from them. They hide this not out of greed but care — the creatures are few, the mist's own creatures hunt them, and anything that eats the mist is something every power would want to take. The way out of the mist runs through their breeding ground. To reach it, you must first find the Coven, then earn its trust, and prove you won't be the one who leads the hunters home.
+  # Step 2 — draft, not yet confirmed
+  themes:
+    - Keepers, not owners — the Coven tends the Capwyrms but the Capwyrms don't belong to them; everything they have is a gift to be cared for
+    - Secrecy as care — their silence protects something fragile and few; it isn't hoarding, it's what you do when the thing you love is hunted
+    - Hidden in plain sight — every witch wears the secret openly on her body; outsiders see the crystals daily and never ask the right question
+    - The mist can be eaten — where everyone sees an ending, the Coven knows mist becomes condensate, condensate becomes mushroom, mushroom becomes crystal
+    - One body, many strands — covens, burrows and witches bound by the same mycelium; rank comes from how long you've tended, not from power
+  philosophy: |
+    Nothing that grows belongs to anyone. The Coven sees itself as soil, not as masters: the ground the Capwyrms return to, the hands that keep the breeding grounds safe, the bodies that carry what the Capwyrms leave behind. Their eldest are not rulers but the ones who have tended longest, and authority among them means duty, not command.
+
+    They believe something no one else does: that the mist is not eternal. It can be eaten, and what is eaten becomes life. The Coven has watched it happen for generations, and they understand better than anyone how fragile that hope is. Hope that fragile isn't shouted. It's kept, quietly, until someone proves they will keep it too.
+
+# The Coven's secret. Not part of the standard faction schema.
+capwyrms:
+  appearance: |
+    Large salamanders whose upper jaw and head form a mushroom cap. The back is a carpet of mold and small mushrooms. Three pairs of legs.
+  movement: |
+    They run through the sky in undulating waves, like a Chinese dragon, all six legs pacing the air. With a blink they vanish — phasing through solid matter — and reappear elsewhere.
+  feeding: |
+    While running, the mouth balloons wide like a windsock filling with air, scooping in mist.
+  crystal_cycle: |
+    When a Capwyrm phases back into the world it releases condensed mist — a heavy, wet discharge of what it ate — and sheds mushrooms and spores from its back at the spot. The mushrooms feed on the condensate and crystallize, leaving a crystal garden. Inside rock, a manifestation leaves a clean-cut hollow, as if carved out of the stone, filled with crystallized mushrooms. A fresh site is still wet with soft mushrooms; an old one is fully crystal — the age of a trace can be read.
+  why_fungril: |
+    The crystals are fungal — crystallized mushrooms. That is why only fungril, a mushroom people, can take them into their bodies.
+  population: |
+    Few, not many. They live and breed underground; the Coven reaches their breeding ground through its own tunnels.
+  threats: |
+    Hunted by mist creatures, because a Capwyrm left unchecked thins the mist.
+  stat_block: TBD
+
+history:
+  origin: |
+    TBD
+  events:
+    - name: The Swallowing
+      description: |
+        TBD — candidate event. An outsider research expedition (see The Mist-Edge Expedition, Factionless) came to study the fluctuating mist edge and hired a young Coven initiate as guide. On the day they reached the edge, the mist took the whole expedition and her. How the Coven reacted is open.
+    - name: TBD
+      description: |
+        TBD
+
+goals:
+  primary: TBD
+  secondary:
+    - TBD
+  long_term: TBD
+
+territory:
+  type: TBD # likely Hidden
+  description: |
+    TBD — home caverns just outside the mist's edge; the Coven's tunnels reach the Capwyrm breeding ground underground (likely a new underground location).
+  locations:
+    - TBD — Capwyrm breeding ground (location not yet created)
+
+mist_protection:
+  type: TBD
+  description: |
+    TBD
+
+subgroups:
+  - name: TBD
+    role: TBD
+    description: |
+      TBD
+
+relationships:
+  - faction: TBD
+    stance: TBD
+    description: |
+      TBD
+
+item_identity:
+  theme: |
+    TBD — fungal crystal. A non-fungril handling or wearing the crystals likely needs a cost or limit.
+  cost: |
+    TBD
+
+rumors:
+  - TBD
+
+plot_hooks:
+  - id: TBD
+    name: TBD
+    description: |
+      TBD
+
+storylines:
+  - id: TBD
+    name: TBD
+    summary: |
+      TBD — the way out: find the Coven → earn its trust → prove you won't lead the hunters home. Each layer of trust becomes a milestone.
+    status: dormant
+    phases: []
+
+npcs: [] # TBD
+
+# Working notes — remove once the faction is finished
+gm_notes:
+  pc: |
+    A fungril witch from the Coven (FreeMountain), an initiate — she knew the crystals' effect from the rites, but not their source. Hired as guide by the Mist-Edge Expedition; the mist swallowed the whole expedition and her. As an initiate she can recognize Coven signs that mean nothing to others, but was never taught where they lead.
+  trace_system: |
+    Three kinds of traces spread across Path locations, guiding the players toward the Coven:
+      - Creature traces: phase-hollows with crystal gardens, condensed-mist residue, mist-free pockets, a dead or lost Capwyrm — "something here eats mist"
+      - Coven traces: carved signs, cultivated mushrooms, offerings, tending tools, sealed tunnel mouths — "someone tends them, and knows the way"
+      - Researcher traces: notes, instruments, abandoned camps, mist measurements — "how the mist behaves, where the edge is thinnest"
+    Escalation: early = odd and unexplained → middle = connections → late = direction toward the breeding ground and a sealed Coven door.
+  trace_locations: |
+    - Sporerain Bridge — Level 3, The Crystal Origin: a Capwyrm phase-hollow with condensate and crystallized mushrooms (creature trace).
+    - Candidates: Black Beach (fungal "witch lights" — open question whether their spores can be cultivated), Fungal Depths, Reed Marsh Caverns. Highland Circle has a Rootbound mushroom ring — the Coven's relation to the Rootbound is TBD.

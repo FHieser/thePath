@@ -112,6 +112,9 @@ npcs:
   - id: timothy
     file: npcs/timothy.yaml
     role: Wandering Trader / Evie's Teacher
+  - id: the-mist-edge-expedition
+    file: npcs/the-mist-edge-expedition.yaml
+    role: Outsider research group, swallowed by the mist (WIP)
 
 adversaries:
   - id: archon-of-mercy
