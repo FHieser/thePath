@@ -11,55 +11,24 @@ description: |
 
   See fire-born-noise-guide.md in this folder for how to make new words and how the synthesis works.
 
-# TEMPORARY: options for each mode of the Life root's fire, built from layers (roar, body,
-# tongues, hiss, cracks) that join and drop out. Pick one per mode; the picks replace the
-# Flame Crackle and this section is removed.
+# TEMPORARY: options for the Life root's Flaring, built from fire layers (roar, body, tongues,
+# hiss, cracks, whoosh). Once one is picked it replaces Flaring and this section is removed.
 fire_modes:
-  - mode: Steady
-    meaning: "We / the Fire Born / alive"
-    options:
-      - name: "1 · Full fire"
-        description: "Roar, body and timber cracks together, all the time."
-        sequence: [{ p: fire, dur: 3, layers: { roar: 1, body: 0.8, cracks: { rate: 11, len: 1.5 } } }]
-      - name: "2 · Calm"
-        description: "Mostly the deep roar, a little body, a few cracks. A fire at rest."
-        sequence: [{ p: fire, dur: 3, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } } }]
-      - name: "3 · Lively"
-        description: "Less roar, more body and licking tongues on top."
-        sequence: [{ p: fire, dur: 3, layers: { roar: 0.7, body: 1, tongues: 0.7, cracks: { rate: 11, len: 1.5 } } }]
   - mode: Flaring
     meaning: "Strong / burning bright"
     options:
-      - name: "1 · Stacking up"
-        description: "Starts as roar and a few cracks; body joins, then tongues, then the sizzle. Cracks multiply."
-        sequence: [{ p: fire, dur: 4.5, layers: { roar: 1, body: { level: 0.9, in: 0.25 }, tongues: { level: 0.9, in: 0.5 }, hiss: { level: 0.8, in: 0.72 }, cracks: { rate: 4, toRate: 22, len: 1.2, toLen: 1.8 } } }]
-      - name: "2 · Catching"
-        description: "A few cracks alone, then every layer catches within a second or two."
-        sequence: [{ p: fire, dur: 4, layers: { roar: { level: 1, in: 0.15 }, body: { level: 1, in: 0.25 }, tongues: { level: 1, in: 0.35 }, hiss: { level: 0.8, in: 0.45 }, cracks: { rate: 6, toRate: 25, len: 1, toLen: 1.8 } } }]
-      - name: "3 · Roaring up"
-        description: "The deep layers build first, then the tongues burst in late."
-        sequence: [{ p: fire, dur: 4.5, layers: { roar: 1, body: { level: 1, in: 0.2 }, tongues: { level: 1.2, in: 0.65, fade: 0.3 }, hiss: { level: 0.6, in: 0.7, fade: 0.3 }, cracks: { rate: 6, toRate: 18, len: 1.5 } } }]
-  - mode: Dying
-    meaning: "Weak / fading / hurt"
-    options:
-      - name: "1 · Layers dropping"
-        description: "Starts full; the tongues go first, then the body, then the roar. A few cracks remain."
-        sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, out: 0.7 }, body: { level: 0.9, out: 0.42 }, tongues: { level: 0.8, out: 0.15 }, cracks: { rate: 14, toRate: 2, len: 1.5, toLen: 0.7 } } }]
-      - name: "2 · Embers"
-        description: "The fire collapses early, then only tiny ember ticks and a faint sizzle."
-        sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }]
-  - mode: Sparse
-    meaning: "Spark / small / few / young"
-    options:
-      - name: "1 · Lone cracks"
-        description: "No roar at all, just a few distinct cracks."
-        sequence: [{ p: fire, dur: 2.5, layers: { cracks: { rate: 4, len: 1.3 } } }]
-      - name: "2 · Kindling"
-        description: "Quick small ticks and a faint sizzle: a young fire catching."
-        sequence: [{ p: fire, dur: 2.5, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } } }]
-      - name: "3 · Small flame"
-        description: "A thin licking flame with a few cracks, no deep roar."
-        sequence: [{ p: fire, dur: 2.5, layers: { tongues: 0.5, hiss: 0.3, cracks: { rate: 4, len: 1 } } }]
+      - name: "1 · Ignition"
+        description: "Calm fire, then a whoosh as it catches; body, tongues and sizzle come in right behind it and the roar brightens."
+        sequence: [{ p: fire, dur: 4, layers: { roar: { level: 1, toRumble: 600 }, body: { level: 1, in: 0.3, fade: 0.4 }, whoosh: { level: 1.2, in: 0.2, out: 0.5, fade: 0.3 }, tongues: { level: 1, in: 0.4 }, hiss: { level: 0.7, in: 0.5 }, cracks: { rate: 5, toRate: 22, len: 1.5, toLen: 1.8 } } }]
+      - name: "2 · Ladder"
+        description: "Three steps, each with a short whoosh, each adding layers: calm, then fuller, then a blaze."
+        sequence: [{ p: fire, dur: 1.6, layers: { roar: 1, body: 0.4, whoosh: { level: 0.6, from: 200, to: 900, out: 0.5 }, cracks: { rate: 5 } } }, { p: fire, dur: 1.6, layers: { roar: 1, body: 0.9, whoosh: { level: 0.8, from: 300, to: 1500, out: 0.5 }, cracks: { rate: 10 } }, gap: -0.4 }, { p: fire, dur: 2.2, layers: { roar: { level: 1, rumble: 400 }, body: 1, tongues: 1, hiss: 0.7, whoosh: { level: 1, from: 400, to: 2500, out: 0.4 }, cracks: { rate: 20, len: 1.8 } }, gap: -0.4 }]
+      - name: "3 · Opening up"
+        description: "No whoosh: the roar itself brightens from dark to open while body and tongues fade in and the cracks grow."
+        sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, rumble: 200, toRumble: 1000 }, body: { level: 1, in: 0.35 }, tongues: { level: 1, in: 0.6 }, cracks: { rate: 5, toRate: 16, len: 1.5, toLen: 2.2 } } }]
+      - name: "4 · Flare-up"
+        description: "A big whoosh at once and everything at full; a burst of cracks that settles into a blaze."
+        sequence: [{ p: fire, dur: 3.5, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } } }]
 
 # How the players learn the noise. A "sound" is one base sound or one of its variants (24 in all).
 # Words are never learned on their own: a word is understood once all of its parts are learned.
@@ -91,15 +60,15 @@ base_sounds:
       - { label: Deeper, meaning: "Below / underground / the deep", sequence: [{ p: lowDrone, pitch: 36, dur: 3.5, beat: 0.4 }] }
 
   - id: flame-crackle
-    name: Flame Crackle
+    name: Fire
     root: Life
-    description: Embers popping, uneven and alive.
+    description: A deep roar with timber cracking in it, uneven and alive.
     meaning: "We / the Fire Born / alive"
-    sequence: [{ p: crackle, dur: 2.5, density: 20 }]
+    sequence: [{ p: fire, dur: 3, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } } }]
     variants:
       - { label: Flaring, meaning: "Strong / burning bright", sequence: [{ p: crackle, dur: 4, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2 }] }
-      - { label: Dying, meaning: "Weak / fading / hurt", sequence: [{ p: crackle, dur: 3.5, density: 35, tone: 9000, dying: true }] }
-      - { label: Sparse, meaning: "Spark / small / few / young", sequence: [{ p: crackle, dur: 2.5, density: 6, body: 0.12 }] }
+      - { label: Dying, meaning: "Weak / fading / hurt", sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }] }
+      - { label: Sparse, meaning: "Spark / small / few / young", sequence: [{ p: fire, dur: 2.5, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } } }] }
 
   - id: hiss
     name: Hiss
@@ -151,7 +120,7 @@ roots:
     sound: Low Drone
     meaning: Objects and places, here and there, the deep
   - root: Life
-    sound: Flame Crackle
+    sound: Fire
     meaning: We, the Fire Born, being alive, strength and weakness
   - root: Mist
     sound: Hiss
@@ -192,8 +161,11 @@ sounds:
   - id: lowDrone
     description: "Things. Deep beating hum, felt more than heard."
     params: "pitch (Hz, ~35-80, default 48), to (pitch at the end), beat (Hz between the beating tones), dur, contour, gain"
+  - id: fire
+    description: "Life. A fire built from layers that join and drop out: roar, body, tongues, hiss, cracks, whoosh."
+    params: "dur, gain, layers: { roar (rumble, toRumble), body, tongues, hiss, cracks (rate, toRate, len, toLen), whoosh (from, to) }; each layer is a level or { level, in, out, fade }"
   - id: crackle
-    description: "Life. A fire: low flickering lapping, ringing crackles and a faint hiss."
+    description: "The old fire sound (ringing crackles), still used by Flaring until it is replaced."
     params: "dur, density (pops per second, default 20), toDensity, gain, toGain, size (1 = normal; bigger = lower, longer pops and more big ones), toSize, body (level of the low lapping under the pops, default 0.35), toBody, tone (brightness cutoff in Hz, lower = duller), toTone, dying (shortcut: thins out, quietens, shrinks and goes dull toward the end)"
   - id: hiss
     description: "Mist. Sharp steam venting."
@@ -231,7 +203,7 @@ words:
     parts: ["Life", "Things: Rising"]
     note: More acknowledgment than greeting. "Alive, here." The brazier builds as the drone rises.
     sequence:
-      - { p: crackle, dur: 2.0, density: 8, toDensity: 35, gain: 0.6, toGain: 1 }
+      - { p: fire, dur: 2.0, layers: { roar: 1, body: { level: 0.7, in: 0.4 }, cracks: { rate: 4, toRate: 9, len: 1.5 } }, gain: 0.6 }
       - { p: lowDrone, pitch: 38, to: 72, dur: 2.0, contour: in, with: true }
 
   - id: bye
@@ -240,7 +212,7 @@ words:
     parts: ["Life", "Things: Falling"]
     note: '"Alive, there." The brazier settles and the drone sinks away. They do not wait for a reply.'
     sequence:
-      - { p: crackle, dur: 2.0, density: 30, toDensity: 6, gain: 1, toGain: 0.5 }
+      - { p: fire, dur: 2.0, layers: { roar: { level: 1, out: 0.6 }, body: { level: 0.7, out: 0.3 }, cracks: { rate: 9, toRate: 3, len: 1.5 } }, gain: 1 }
       - { p: lowDrone, pitch: 72, to: 36, dur: 2.0, contour: out, with: true }
 
   - id: "yes"
@@ -268,7 +240,7 @@ words:
     parts: ["Life: Sparse", "Motion: Coming"]
     note: '"Small flame, coming." Mortals are sparks to them. Usually comes with the brazier turning toward someone.'
     sequence:
-      - { p: crackle, dur: 1.4, density: 8, gain: 0.8, body: 0.12 }
+      - { p: fire, dur: 1.4, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, gain: 0.8 }
       - { p: hover, dur: 1.4, pitch: 120, to: 280, rate: 4, toRate: 11, contour: in, with: true }
 
   - id: friend
@@ -277,7 +249,7 @@ words:
     parts: ["Life", "The God: Rising"]
     note: Rare. "A flame we pray with." Said of someone who has fed or defended a flame.
     sequence:
-      - { p: crackle, dur: 2.4, density: 12, gain: 0.6 }
+      - { p: fire, dur: 2.4, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.6 }
       - { p: highDrone, pitch: 480, to: 850, dur: 2.4, contour: in, with: true }
 
   - id: foe
@@ -295,7 +267,7 @@ words:
     parts: ["Mist", "Life"]
     note: '"Mist that lives like us." Their name for the enemy sounds like their name for themselves. Neither side admits the kinship.'
     sequence:
-      - { p: crackle, dur: 2.4, density: 20, gain: 0.6 }
+      - { p: fire, dur: 2.4, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.6 }
       - { p: hiss, dur: 2.2, pitch: 4000, toPitch: 3000, attack: 0.5, release: 0.8, gain: 0.8, at: 0.2 }
 
   # ── Actions ──────────────────────────────────────────────────────
@@ -325,7 +297,7 @@ words:
     parts: ["Life", "The God"]
     note: A living, holy flame. Any brazier, and the Village's Sacred Flame.
     sequence:
-      - { p: crackle, dur: 2.6, density: 14, toDensity: 40, gain: 0.7, toGain: 1.1 }
+      - { p: fire, dur: 2.6, layers: { roar: 1, body: { level: 0.7, in: 0.4 }, cracks: { rate: 4, toRate: 9, len: 1.5 } }, gain: 0.7 }
       - { p: highDrone, pitch: 620, dur: 2.6, under: 0.6, with: true }
 
   - id: chain
@@ -354,7 +326,7 @@ words:
     parts: ["Life", "Mist: Falling"]
     note: Flame, and the mist withdrawing.
     sequence:
-      - { p: crackle, dur: 2.4, density: 20, gain: 0.8 }
+      - { p: fire, dur: 2.4, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.8 }
       - { p: hiss, dur: 2.0, pitch: 9000, toPitch: 1500, q: 3, contour: out, gain: 0.6, at: 0.3 }
 
   - id: death
@@ -363,7 +335,7 @@ words:
     parts: ["Life: Dying", "Mist"]
     note: For a Fire Born, death and a flame going out are the same word. The fire dies and the mist douses it with a hiss.
     sequence:
-      - { p: crackle, dur: 3.0, density: 35, dying: true }
+      - { p: fire, dur: 3.0, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }
       - { p: hiss, dur: 2.4, pitch: 3500, toPitch: 2000, attack: 0.6, release: 1.0, gain: 0.7, at: 1.0 }
 
   # ── Rites ────────────────────────────────────────────────────────
@@ -373,7 +345,7 @@ words:
     parts: ["Life: Dying", "Life: Flaring", "The God: Rising"]
     note: Relighting a dead flame. Their holiest act. The fire nearly dies, then roars back up under a rising prayer.
     sequence:
-      - { p: crackle, density: 35, tone: 9000, dying: true, dur: 2.5 }
+      - { p: fire, dur: 2.5, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }
       - { p: crackle, dur: 3, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, gap: -0.3 }
       - { p: highDrone, pitch: 450, to: 1000, dur: 3, contour: in, with: true }
 
@@ -403,7 +375,7 @@ words:
     parts: ["Life: Dying", "The God: Falling"]
     note: A Fire Born has gone out. "A flame the god lost."
     sequence:
-      - { p: crackle, density: 35, tone: 9000, dying: true, dur: 3.5 }
+      - { p: fire, dur: 3.5, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }
       - { p: highDrone, pitch: 1000, to: 400, dur: 3.5, contour: out, with: true }
 
   - id: pilgrimage
@@ -423,7 +395,7 @@ words:
     note: Home, body, weapon and life support at once.
     sequence:
       - { p: lowDrone, pitch: 46, dur: 3 }
-      - { p: crackle, dur: 3, density: 18, gain: 0.7, with: true }
+      - { p: fire, dur: 3, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.7, with: true }
       - { p: hover, dur: 3, pitch: 160, rate: 2.5, gain: 0.6, with: true }
 
   - id: waypoint
@@ -432,7 +404,7 @@ words:
     parts: ["Life", "The God", "Things: Falling"]
     note: '"A sacred flame, there." A flame on their route. Not for mortals; they are just passing through.'
     sequence:
-      - { p: crackle, dur: 2.6, density: 16, gain: 0.7 }
+      - { p: fire, dur: 2.6, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.7 }
       - { p: highDrone, pitch: 620, dur: 2.6, under: 0.6, with: true }
       - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 2.2, at: 0.8 }
 
@@ -451,7 +423,7 @@ words:
     parts: ["Life: Dying", "Things: Falling"]
     note: Chained to the brazier, their punishment. A weak flame, then the chain link by link. Said without self-pity.
     sequence:
-      - { p: crackle, density: 35, tone: 9000, dying: true, dur: 3.2 }
+      - { p: fire, dur: 3.2, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }
       - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 0.8, at: 0.6 }
       - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 0.8, gap: 0.1 }
       - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 0.9, gap: 0.1 }
@@ -462,9 +434,9 @@ words:
     parts: ["Life: Sparse"]
     note: Many small flames. A spark, said three times, overlapping. Usually dismissive.
     sequence:
-      - { p: crackle, dur: 1.2, density: 6, body: 0.12 }
-      - { p: crackle, dur: 1.2, density: 6, body: 0.12, gap: -0.6 }
-      - { p: crackle, dur: 1.2, density: 6, body: 0.12, gap: -0.6 }
+      - { p: fire, dur: 1.2, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } } }
+      - { p: fire, dur: 1.2, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, gap: -0.6 }
+      - { p: fire, dur: 1.2, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, gap: -0.6 }
 
   # ── Perspectives ─────────────────────────────────────────────────
   - id: jailers
@@ -503,6 +475,6 @@ words:
     note: A carrier that stopped and never moved again. The Village in the Mist. Whether the Fire Born recognize it is up to the GM.
     sequence:
       - { p: lowDrone, pitch: 44, dur: 3.8, beat: 0.4 }
-      - { p: crackle, dur: 3.8, density: 10, gain: 0.5, with: true }
+      - { p: fire, dur: 3.8, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.5, with: true }
       - { p: hush, dur: 1.6, at: 0.6 }
       - { p: hush, dur: 1.6, gap: 0.6 }

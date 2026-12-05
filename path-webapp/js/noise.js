@@ -256,11 +256,14 @@ const SOUNDS = {
     // Life (new, being tuned on the page). A fire built from independent layers, so a fire
     // grows by layers joining and dies by layers dropping out, not just by getting louder.
     // Each layer wanders on its own, so two layers together sound like more fire, not a copy.
-    //   roar      deep base rumble (`rumble` sets its cutoff, default 250 Hz)
+    //   roar      deep base rumble (`rumble` sets its cutoff, default 250 Hz; `toRumble` ramps it,
+    //             so a rising cutoff sounds like the fire opening up)
     //   body      the fuller middle of the fire, flickering faster
     //   tongues   licking flames: a fast flutter in the mid-highs
     //   hiss      faint high sizzle
     //   cracks    timber cracks: rate → toRate (per second), len → toLen (size)
+    //   whoosh    the sound of catching: noise whose pitch sweeps up (from → to Hz, default
+    //             200 → 2500) between its `in` and `out` (or the end)
     // `layers` maps each layer to a level (0.8) or to { level, in, out, fade, ... }: `in` and
     // `out` are fractions of the sound's length where the layer fades in or out (over `fade`
     // seconds, default 0.6). Layers left out are silent.
@@ -297,9 +300,12 @@ const SOUNDS = {
         const roar = spec(L.roar);
         if (roar) {
             const surge = wander(rnd, sr, 0.6), fl = wander(rnd, sr, 5);
-            const a = onePole(roar.rumble ?? 250, sr);
-            let b = 0, lp = 0;
+            const r0 = roar.rumble ?? 250, r1 = roar.toRumble ?? r0;
+            let a = onePole(r0, sr);
+            let b = 0, lp = 0, i = 0;
             each(roar, () => {
+                if (r1 !== r0 && i % 64 === 0) a = onePole(r0 * Math.pow(r1 / r0, i / n), sr);
+                i++;
                 b = (b + (rnd() * 2 - 1) * 0.05) * 0.995;
                 lp += a * (b - lp);
                 return lp * 0.8 * (0.35 + surge()) * (0.6 + 0.6 * fl());
@@ -338,6 +344,26 @@ const SOUNDS = {
                 lp += a * (w - lp);
                 const f = fl();
                 return (w - lp) * 0.25 * f * f;
+            });
+        }
+        const whoosh = spec(L.whoosh);
+        if (whoosh) {
+            // A state-variable bandpass filter, so its centre can move every sample.
+            const f0 = whoosh.from ?? 200, f1 = whoosh.to ?? 2500;
+            const t0 = (whoosh.in ?? 0) * dur;
+            const t1 = whoosh.out != null ? whoosh.out * dur : dur;
+            const damp = 0.7;
+            let low = 0, band = 0, i = 0, fc = 0;
+            each(whoosh, () => {
+                if (i % 32 === 0) {
+                    const x = Math.min(1, Math.max(0, (i / sr - t0) / Math.max(t1 - t0, 0.05)));
+                    fc = 2 * Math.sin(Math.PI * Math.min(f0 * Math.pow(f1 / f0, x), sr / 6) / sr);
+                }
+                i++;
+                const high = (rnd() * 2 - 1) - low - damp * band;
+                band += fc * high;
+                low += fc * band;
+                return band * 1.2;
             });
         }
         const cracks = spec(L.cracks);
