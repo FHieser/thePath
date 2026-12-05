@@ -18,9 +18,9 @@ Their speech is not a voice. It is the sound of what they are: the drone of some
 
 The cosmology pits **Fire Born = Everything (sound, presence)** against **Mist Born = Nothing (silence, absence)**. Lean into it:
 
-- Fire Born words **fill the air**. Drones hang, crackle lives.
+- Fire Born words **fill the air**. Drones hang, fire roars and cracks.
 - The Mist root is the **hiss**: water hitting a brazier. When a Fire Born names the mist, it makes the sound of itself being smothered. To them, the mist and danger are one and the same thing.
-- **Flame (Life) against hiss (Mist)** is the core opposition of the language. Death is the two together: a dying crackle doused by a hiss.
+- **Flame (Life) against hiss (Mist)** is the core opposition of the language. Death is the two together: a fire sinking into embers, doused by a hiss.
 
 ### Six roots, one per sound
 
@@ -29,7 +29,7 @@ Each base sound is one root with its own category. Every word is one root on its
 | Base sound | Root | Use it for |
 |---|---|---|
 | Low Drone | **Things** | Objects and places, here and there, the deep |
-| Flame Crackle | **Life** | We, the Fire Born, being alive, strength and weakness |
+| Fire | **Life** | We, the Fire Born, being alive, strength and weakness |
 | Hiss | **Mist** | The mist, the Mist Born, danger, threat, foes |
 | High Drone | **The God** | The god, holy things and artifacts (the same word), prayer, asking |
 | Hovering | **Motion** | Coming and going |
@@ -47,7 +47,7 @@ A root can be said in different shapes. The shape changes the meaning:
 | **Away** | The sound falls in pitch **and fades off**, like something leaving | Departure, there, negative |
 | **Repeated** | The sound is said two or three times | Urgency, emphasis |
 
-Hello and Bye are the clearest example: both are Life + Things, said Toward ("alive, here": the drone rises, the crackle builds) or Away ("alive, there": the drone sinks, the crackle settles).
+Hello and Bye are the clearest example: both are Life + Things, said Toward ("alive, here": the drone rises, the fire builds) or Away ("alive, there": the drone sinks, the fire settles).
 
 ### Each root in its shapes
 
@@ -115,11 +115,11 @@ The rule lives under `learning` in the YAML, and the Noise page shows it in its 
 2. **Decide the shape.** Is it toward, away, urgent, or neutral (steady)?
 3. **Let one root lead.** Make it the loudest, or put it first. Three equal roots sound like mush.
 
-**Example: "Carrier".** A carrier is a thing (Things) that holds a living flame (Life) and walks (Motion). So: a low drone with crackle on top and a slow hover underneath. Its parts are `["Things", "Life", "Motion"]`.
+**Example: "Carrier".** A carrier is a thing (Things) that holds a living flame (Life) and walks (Motion). So: a low drone with fire on top and a slow hover underneath. Its parts are `["Things", "Life", "Motion"]`.
 
 **Example: "Ambush".** Hiding (Tactics), then danger (Mist) coming at someone. So: a dark hush, then a hiss rising in pitch (Toward). Its parts are `["Tactics: Sinking", "Mist: Rising"]`.
 
-**Example: "Mortals".** Small flames (Life, sparse), many of them. So: a sparse crackle, said twice. Its parts are `["Life: Sparse"]`; the repetition is in the sequence.
+**Example: "Mortals".** Small flames (Life, sparse), many of them. So: a kindling spark, said three times. Its parts are `["Life: Sparse"]`; the repetition is in the sequence.
 
 ### Rules of thumb
 
@@ -127,11 +127,13 @@ The rule lives under `learning` in the YAML, and the Noise page shows it in its 
 2. **Keep words short:** about 1 to 3 seconds. Phrases are built by chaining words in the phrase bar. Long words make phrases tiring.
 3. **One meaning, one sound.** Don't let a root drift. If Hiss means Mist, never use it for something friendly, or the players can't learn it.
 4. **The shape carries the most meaning.** If you're unsure how a word should sound, decide first whether it's toward or away.
+5. **Their god has a word of his own.** "The God himself" (the highest drone) means only the imprisoned god they serve. Every other god or divine thing is just **Holy**: the imprisoning gods (Jailers), the Ancestor, the devil. Never use "The God himself" for anyone else.
+6. **Holy, but defiled.** Things from the holy realm that went wrong, like the devil and everything from Starfall, are Holy + Defiled. The Fire Born dislike them.
 
 ### Using it in play
 
-- Use the **phrase bar** for conversation: queue words with **+**, then press **Speak**. "Mist Born · Here · Hide" is a whole message.
-- Add **What?** after a word to make it a question: "Relic · What?" is "Is that a relic?"
+- Use the **phrase bar** for conversation: queue words with **+**, then press **Speak**. "Marauders · Here · Hide" is a whole message.
+- Press **?** in the phrase bar (or use the **?** in the dictionary) to end a phrase as a question: "Relic · ?" is "Is that a relic?". It is a short rising Prayer: for the Fire Born, asking is a kind of prayer. It lives under `question` in the YAML.
 - The Fire Born talk through their flame as well. Describe the brazier brightening toward allies and dimming toward threats while the sound plays. Together, the sound and the flame are all the players get.
 - When players start guessing roots correctly, let them. Their sense of slowly understanding is the payoff.
 
@@ -145,23 +147,27 @@ All sound is made in the browser with the **Web Audio API**: oscillators (pure t
 
 Several deep tones (around 48 Hz by default) plus an octave below and a couple of harmonics above. The trick is **beating**: two of the tones sit a fraction of a Hz apart (`beat`), so they drift in and out of step and the volume swells and dips slowly. A single pure tone sounds electronic; a beating pair sounds like a presence in the room. `pitch` → `to` glides it up (Toward) or down (Away).
 
-### Flame Crackle (`crackle`): Life
+### Fire (`fire`): Life
 
-A fire in three layers. Random pops alone sound like static or rain; it's the layers together that make the ear hear "fire":
+A fire built from **layers**, each with its own movement, so that a growing fire sounds like more fire, not just a louder one:
 
-1. **Lapping:** low, rumbling noise whose volume flickers at random. This is the body of the fire. `body` sets how loud it is (default 0.35).
-2. **Crackles:** each pop is a tiny burst of noise sent through a **resonator**, a filter that rings at one pitch. Every pop gets its own random pitch and ring length, so it sounds like wood splitting rather than static. Most pops are small, bright ticks; a few are big, low snaps.
-3. **Hiss:** a faint, bright layer that rides the same flicker as the lapping.
+| Layer | Sound |
+|---|---|
+| `roar` | The deep base rumble. `rumble` sets how dark it is (default 250 Hz); `toRumble` lets it brighten or darken while it plays |
+| `body` | The fuller middle of the fire, flickering faster |
+| `tongues` | Licking flames: a fast flutter in the mid-highs |
+| `hiss` | A faint high sizzle |
+| `cracks` | Timber cracks: `rate` → `toRate` per second, `len` → `toLen` for their size |
+| `whoosh` | The sound of a fire catching: noise whose pitch sweeps up (`from` → `to`, default 200 → 2,500 Hz) |
 
-The engine places pops one at a time by asking "how long until the next one?", based on the density at that moment. Everything can change over the length of the sound:
+Each layer is a level (`body: 0.4`) or `{ level, in, out, fade }`, where `in` and `out` are the points (as a fraction of the sound's length) where the layer fades in or out. Layers left out are silent. The four ways of saying Life are four layer recipes:
 
-- `density` → `toDensity`: pops per second.
-- `gain` → `toGain`: overall loudness.
-- `size` → `toSize`: bigger pops are lower and ring longer, and more of them are big snaps. A flare grows; a dying fire shrinks to tiny ticks.
-- `body` → `toBody`: the lapping underneath. A flare's body swells; a dying fire's falls away.
-- `tone` → `toTone`: brightness. Sweeping it down muffles the fire, like embers under ash.
+- **Steady (We):** roar, a little body, a few cracks. A fire at rest.
+- **Flaring (Strong):** a big whoosh, then every layer at once, and a burst of cracks that settles into a blaze.
+- **Dying (Weak):** the tongues drop out first, then the body, then the roar, leaving tiny ember ticks and a faint sizzle.
+- **Sparse (Spark):** no roar at all: quick small ticks and a faint sizzle, like kindling.
 
-`dying: true` is a shortcut that does all of it at once: fewer pops, quieter, smaller, less body and duller toward the end.
+Copy a recipe from the base card in the YAML when a word needs one of them.
 
 ### Hiss (`hiss`): Mist
 
@@ -195,7 +201,7 @@ Every word goes through a reverb (an echo built from decaying noise, so it sound
   note: Optional GM note shown under the word.
   sequence:
     - { p: lowDrone, pitch: 44, dur: 2.5 }
-    - { p: crackle, dur: 2.5, density: 15, gain: 0.7, with: true }
+    - { p: fire, dur: 2.5, layers: { roar: 1, body: 0.4, cracks: { rate: 5 } }, gain: 0.7, with: true }
     - { p: hover, dur: 2.5, pitch: 160, rate: 2, gain: 0.6, with: true }
 ```
 
@@ -216,7 +222,7 @@ Each step in `sequence` names a sound (`p`) plus any parameters. The full parame
 
 | Shape | How to write it |
 |---|---|
-| Toward | Drones and hover: `to` higher than `pitch`. Hiss and hush: `toPitch` higher (hiss also `q: 3`). Add `contour: in`. Crackle: `toDensity` and `toSize` higher |
+| Toward | Drones and hover: `to` higher than `pitch`. Hiss and hush: `toPitch` higher (hiss also `q: 3`). Add `contour: in`. Fire: layers joining (`in`) and a `whoosh` |
 | Away | The same, but lower, with `contour: out` |
 | Repeated | The same step two or three times, with a small `gap` |
 

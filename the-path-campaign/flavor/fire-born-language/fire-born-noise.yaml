@@ -11,24 +11,14 @@ description: |
 
   See fire-born-noise-guide.md in this folder for how to make new words and how the synthesis works.
 
-# TEMPORARY: options for the Life root's Flaring, built from fire layers (roar, body, tongues,
-# hiss, cracks, whoosh). Once one is picked it replaces Flaring and this section is removed.
-fire_modes:
-  - mode: Flaring
-    meaning: "Strong / burning bright"
-    options:
-      - name: "1 · Ignition"
-        description: "Calm fire, then a whoosh as it catches; body, tongues and sizzle come in right behind it and the roar brightens."
-        sequence: [{ p: fire, dur: 4, layers: { roar: { level: 1, toRumble: 600 }, body: { level: 1, in: 0.3, fade: 0.4 }, whoosh: { level: 1.2, in: 0.2, out: 0.5, fade: 0.3 }, tongues: { level: 1, in: 0.4 }, hiss: { level: 0.7, in: 0.5 }, cracks: { rate: 5, toRate: 22, len: 1.5, toLen: 1.8 } } }]
-      - name: "2 · Ladder"
-        description: "Three steps, each with a short whoosh, each adding layers: calm, then fuller, then a blaze."
-        sequence: [{ p: fire, dur: 1.6, layers: { roar: 1, body: 0.4, whoosh: { level: 0.6, from: 200, to: 900, out: 0.5 }, cracks: { rate: 5 } } }, { p: fire, dur: 1.6, layers: { roar: 1, body: 0.9, whoosh: { level: 0.8, from: 300, to: 1500, out: 0.5 }, cracks: { rate: 10 } }, gap: -0.4 }, { p: fire, dur: 2.2, layers: { roar: { level: 1, rumble: 400 }, body: 1, tongues: 1, hiss: 0.7, whoosh: { level: 1, from: 400, to: 2500, out: 0.4 }, cracks: { rate: 20, len: 1.8 } }, gap: -0.4 }]
-      - name: "3 · Opening up"
-        description: "No whoosh: the roar itself brightens from dark to open while body and tongues fade in and the cracks grow."
-        sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, rumble: 200, toRumble: 1000 }, body: { level: 1, in: 0.35 }, tongues: { level: 1, in: 0.6 }, cracks: { rate: 5, toRate: 16, len: 1.5, toLen: 2.2 } } }]
-      - name: "4 · Flare-up"
-        description: "A big whoosh at once and everything at full; a burst of cracks that settles into a blaze."
-        sequence: [{ p: fire, dur: 3.5, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } } }]
+# The "?" button in the phrase bar: a short rising prayer added at the end of a phrase turns it
+# into a question. For the Fire Born, asking is a kind of prayer.
+question:
+  word: "?"
+  parts: ["The God: Rising"]
+  note: 'A short rising prayer at the end of a phrase makes it a question. "Relic · ?" is "Is that a relic?"'
+  sequence:
+    - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in }
 
 # How the players learn the noise. A "sound" is one base sound or one of its variants (24 in all).
 # Words are never learned on their own: a word is understood once all of its parts are learned.
@@ -66,7 +56,7 @@ base_sounds:
     meaning: "We / the Fire Born / alive"
     sequence: [{ p: fire, dur: 3, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } } }]
     variants:
-      - { label: Flaring, meaning: "Strong / burning bright", sequence: [{ p: crackle, dur: 4, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2 }] }
+      - { label: Flaring, meaning: "Strong / burning bright", sequence: [{ p: fire, dur: 3.5, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } } }] }
       - { label: Dying, meaning: "Weak / fading / hurt", sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }] }
       - { label: Sparse, meaning: "Spark / small / few / young", sequence: [{ p: fire, dur: 2.5, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } } }] }
 
@@ -79,7 +69,7 @@ base_sounds:
     variants:
       - { label: Rising, meaning: "The mist is coming / a threat approaches", sequence: [{ p: hiss, dur: 2.2, pitch: 1500, toPitch: 10000, q: 3, contour: in }] }
       - { label: Falling, meaning: "The mist withdraws / the threat is gone", sequence: [{ p: hiss, dur: 2.2, pitch: 10000, toPitch: 1500, q: 3, contour: out }] }
-      - { label: Bursts, meaning: "Danger now! / alarm", sequence: [{ p: hiss, dur: 0.6, pitch: 6000, attack: 0.2, release: 0.3 }, { p: hiss, dur: 0.6, pitch: 6000, attack: 0.2, release: 0.3, gap: 0.05 }, { p: hiss, dur: 0.6, pitch: 6000, attack: 0.2, release: 0.3, gap: 0.05 }] }
+      - { label: Bursts, meaning: "Danger now! / alarm", sequence: [{ p: hiss, pitch: 6000, attack: 0.2, release: 0.3 }, { p: hiss, pitch: 6000, attack: 0.2, release: 0.3, gap: 0.05 }, { p: hiss, dur: 0.6, pitch: 6000, attack: 0.2, release: 0.3, gap: 0.05 }] }
 
   - id: high-drone
     name: High Drone
@@ -110,9 +100,9 @@ base_sounds:
     meaning: "Careful / a plan"
     sequence: [{ p: hush, dur: 1.8 }]
     variants:
-      - { label: Twice, meaning: "Wait / hold position", sequence: [{ p: hush, dur: 1.6 }, { p: hush, dur: 1.6, gap: 0.6 }] }
+      - { label: Twice, meaning: "Wait / hold position", sequence: [{ p: hush, dur: 1.6 }, { p: hush, gap: 0.6 }] }
       - { label: Sinking, meaning: "Hide / stay unseen", sequence: [{ p: hush, dur: 2.8, pitch: 1600, toPitch: 400, contour: out }] }
-      - { label: Repeated, meaning: "Quiet! / be still", sequence: [{ p: hush, dur: 0.7 }, { p: hush, dur: 0.7, gap: 0.1 }, { p: hush, dur: 0.7, gap: 0.1 }] }
+      - { label: Repeated, meaning: "Quiet! / be still", sequence: [{ p: hush, dur: 0.7 }, { p: hush, gap: 0.1 }, { p: hush, gap: 0.1 }] }
 
 # One root per base sound, each with its own category. Every word is built from one or more of these.
 roots:
@@ -164,9 +154,6 @@ sounds:
   - id: fire
     description: "Life. A fire built from layers that join and drop out: roar, body, tongues, hiss, cracks, whoosh."
     params: "dur, gain, layers: { roar (rumble, toRumble), body, tongues, hiss, cracks (rate, toRate, len, toLen), whoosh (from, to) }; each layer is a level or { level, in, out, fade }"
-  - id: crackle
-    description: "The old fire sound (ringing crackles), still used by Flaring until it is replaced."
-    params: "dur, density (pops per second, default 20), toDensity, gain, toGain, size (1 = normal; bigger = lower, longer pops and more big ones), toSize, body (level of the low lapping under the pops, default 0.35), toBody, tone (brightness cutoff in Hz, lower = duller), toTone, dying (shortcut: thins out, quietens, shrinks and goes dull toward the end)"
   - id: hiss
     description: "Mist. Sharp steam venting."
     params: "pitch, toPitch (filter sweep in Hz), q (band narrowness, default 0.8; ~3 makes sweeps audible), dur, attack, release (fade in/out seconds; soft by default), contour, gain"
@@ -194,6 +181,8 @@ categories:
   - Rites
   - Habits
   - Perspectives
+  - Factions
+  - Starfall
 
 words:
   # ── Greetings & Answers ──────────────────────────────────────────
@@ -221,7 +210,7 @@ words:
     parts: ["Life: Flaring", "Motion: Coming"]
     note: '"I burn bright, it comes to me." The flame flares while the hover comes closer.'
     sequence:
-      - { p: crackle, dur: 1.8, density: 6, toDensity: 70, gain: 0.4, toGain: 1.6, size: 0.7, toSize: 2, body: 0.1, toBody: 0.9 }
+      - { p: fire, dur: 1.8, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } } }
       - { p: hover, dur: 1.8, pitch: 120, to: 280, rate: 3, toRate: 11, gain: 0.8, contour: in, with: true }
 
   - id: "no"
@@ -260,15 +249,6 @@ words:
     sequence:
       - { p: hover, dur: 2.0, pitch: 120, to: 280, rate: 4, toRate: 12, gain: 0.7, contour: in }
       - { p: hiss, dur: 1.7, pitch: 1500, toPitch: 9000, q: 3, contour: in, at: 0.3 }
-
-  - id: mist-born
-    word: Mist Born
-    category: Beings
-    parts: ["Mist", "Life"]
-    note: '"Mist that lives like us." Their name for the enemy sounds like their name for themselves. Neither side admits the kinship.'
-    sequence:
-      - { p: fire, dur: 2.4, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.6 }
-      - { p: hiss, dur: 2.2, pitch: 4000, toPitch: 3000, attack: 0.5, release: 0.8, gain: 0.8, at: 0.2 }
 
   # ── Actions ──────────────────────────────────────────────────────
   - id: attack
@@ -346,7 +326,7 @@ words:
     note: Relighting a dead flame. Their holiest act. The fire nearly dies, then roars back up under a rising prayer.
     sequence:
       - { p: fire, dur: 2.5, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }
-      - { p: crackle, dur: 3, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, gap: -0.3 }
+      - { p: fire, dur: 3, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } }, gap: -0.3 }
       - { p: highDrone, pitch: 450, to: 1000, dur: 3, contour: in, with: true }
 
   - id: feeding
@@ -357,7 +337,7 @@ words:
     sequence:
       - { p: lowDrone, pitch: 58, dur: 1.0 }
       - { p: hover, dur: 2, pitch: 110, to: 300, rate: 2, toRate: 12, contour: in, at: 0.6 }
-      - { p: crackle, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, dur: 2.4, at: 1.4 }
+      - { p: fire, dur: 2.4, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } }, at: 1.4 }
 
   - id: vigil
     word: Vigil
@@ -415,7 +395,7 @@ words:
     note: '"A thing that makes us strong." Something worth trading for.'
     sequence:
       - { p: lowDrone, pitch: 58, dur: 1.0 }
-      - { p: crackle, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, dur: 2.4, at: 0.5 }
+      - { p: fire, dur: 2.4, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } }, at: 0.5 }
 
   - id: bound
     word: Bound
@@ -442,10 +422,10 @@ words:
   - id: jailers
     word: Jailers
     category: Perspectives
-    parts: ["The God: Higher", "Mist: Bursts"]
-    note: The imprisoning gods. Holy beings who are still enemies, a contradiction they cannot resolve.
+    parts: ["The God", "Mist: Bursts"]
+    note: The imprisoning gods. Other gods are only "holy" to them; "The God himself" is theirs alone. Holy, and still the enemy.
     sequence:
-      - { p: highDrone, pitch: 1900, beat: 5, under: 0, dur: 2.8 }
+      - { p: highDrone, dur: 2.6 }
       - { p: hiss, dur: 0.5, pitch: 6500, attack: 0.08, release: 0.3, at: 0.9 }
       - { p: hiss, dur: 0.5, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
       - { p: hiss, dur: 0.5, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
@@ -456,7 +436,7 @@ words:
     parts: ["The God: Higher", "Life: Flaring"]
     note: Their goal. The god burning bright again. They never ask what comes after.
     sequence:
-      - { p: crackle, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, dur: 4 }
+      - { p: fire, dur: 4, layers: { whoosh: { level: 1.4, out: 0.25, fade: 0.3, from: 150, to: 3000 }, roar: { level: 1, toRumble: 500 }, body: 1, tongues: { level: 1, in: 0.1 }, hiss: { level: 0.8, in: 0.15 }, cracks: { rate: 30, toRate: 14, len: 1.8 } } }
       - { p: highDrone, pitch: 1900, beat: 5, under: 0, dur: 3.5, contour: in, at: 0.5 }
 
   - id: the-nothing
@@ -478,3 +458,196 @@ words:
       - { p: fire, dur: 3.8, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, gain: 0.5, with: true }
       - { p: hush, dur: 1.6, at: 0.6 }
       - { p: hush, dur: 1.6, gap: 0.6 }
+
+  # ── Factions ─────────────────────────────────────────────────────
+  - id: unknown
+    word: Unknown
+    category: Factions
+    parts: ["Tactics: Sinking", "The God: Rising"]
+    note: '"Hidden?" Anything or anyone the Fire Born cannot place: the Bound Raven, the Mist-Edge Expedition, most of the world.'
+    sequence:
+      - { p: hush, pitch: 1600, toPitch: 400, contour: out, dur: 1.8 }
+      - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in, gap: -0.4 }
+
+  - id: mist-born
+    word: Mist Born
+    category: Factions
+    parts: ["Mist", "The God: Falling", "Mist: Bursts"]
+    note: Pure hatred. The mist, the defiled, danger. They never name the Mist Born calmly.
+    sequence:
+      - { p: hiss, dur: 1.3, pitch: 5500, attack: 0.04, release: 0.3 }
+      - { p: highDrone, pitch: 1000, to: 400, contour: out, dur: 2, at: 0.3 }
+      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
+      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
+      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
+
+  - id: mist-clergy
+    word: Mist Clergy
+    category: Factions
+    parts: ["Mist", "The God: Rising"]
+    note: '"Those who pray to the mist." Ideological enemies they do not fully understand.'
+    sequence:
+      - { p: hiss, pitch: 5500, attack: 0.04, release: 0.3, dur: 1.6 }
+      - { p: highDrone, pitch: 450, to: 1000, contour: in, dur: 1.6, at: 0.2 }
+
+  - id: brass-mechanicorum
+    word: Brass Mechanicorum
+    category: Factions
+    parts: ["Things", "The God: Rising"]
+    note: '"Things to ask." Ancient machines that might remember where the chains anchor. Curious.'
+    sequence:
+      - { p: lowDrone, pitch: 58, dur: 1.0 }
+      - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in, gap: -0.2 }
+
+  - id: rootbound
+    word: Rootbound
+    category: Factions
+    parts: ["Tactics: Sinking", "Things: Falling", "Mist"]
+    note: '"Hidden, out there, in the mist." Old ones keeping sanctuaries without fire. Wary respect.'
+    sequence:
+      - { p: hush, pitch: 1600, toPitch: 400, contour: out, dur: 2.2 }
+      - { p: lowDrone, pitch: 80, to: 34, dur: 1.8, contour: out, at: 0.6 }
+      - { p: hiss, dur: 1.6, pitch: 4500, attack: 0.4, release: 0.7, gain: 0.6, at: 1.4 }
+
+  - id: flame-seekers
+    word: Flame Seekers
+    category: Factions
+    parts: ["Life: Sparse", "Motion: Coming", "Life"]
+    note: '"Small flames that follow our flame." Not enemies, not their concern.'
+    sequence:
+      - { p: fire, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, dur: 1.6 }
+      - { p: hover, dur: 2, pitch: 110, to: 300, rate: 2, toRate: 12, contour: in, with: true }
+      - { p: fire, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } }, dur: 1.8, gap: -0.3 }
+
+  - id: spider-colony
+    word: Spider Colony
+    category: Factions
+    parts: ["Things: Deeper", "Tactics: Sinking"]
+    note: '"The hidden below." Neither prey nor ally.'
+    sequence:
+      - { p: lowDrone, pitch: 33, dur: 2.6, beat: 0.4 }
+      - { p: hush, pitch: 1600, toPitch: 400, contour: out, dur: 2.2, at: 0.4 }
+
+  - id: archon-of-mercy
+    word: The Archon of Mercy
+    category: Factions
+    parts: ["Life: Sparse", "The God: Falling"]
+    note: '"A small flame that defiles." He uses the holy flames as mere signposts.'
+    sequence:
+      - { p: fire, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, dur: 2 }
+      - { p: highDrone, pitch: 1000, to: 400, contour: out, dur: 2, with: true }
+
+  - id: the-ancestor
+    word: The Ancestor
+    category: Factions
+    parts: ["The God: Falling", "Life: Sparse", "The God"]
+    note: '"Defiled spark, holy." A mortal who made himself holy, which to them is blasphemy.'
+    sequence:
+      - { p: highDrone, pitch: 1000, to: 400, contour: out, dur: 1.8 }
+      - { p: fire, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, dur: 1.4, gap: -0.4 }
+      - { p: highDrone, dur: 1.8, gap: -0.2 }
+
+  - id: the-host
+    word: The Host
+    category: Factions
+    parts: ["The God: Rising", "The God", "Things"]
+    note: '"A holy thing?" The inn and its always-burning fire feel holy to them, yet are not. They ask.'
+    sequence:
+      - { p: highDrone, dur: 2.2 }
+      - { p: lowDrone, pitch: 58, dur: 1.0, at: 0.4 }
+      - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in, gap: 0.1 }
+
+  - id: timothy
+    word: Timothy
+    category: Factions
+    parts: ["Life: Sparse", "Motion: Fast"]
+    note: '"The spark that flies." Appears and vanishes on no schedule.'
+    sequence:
+      - { p: fire, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, dur: 2 }
+      - { p: hover, dur: 2, rate: 14, with: true }
+
+  - id: marauders
+    word: Marauders
+    category: Factions
+    parts: ["Life: Sparse", "Mist: Bursts"]
+    note: '"Dangerous sparks." Unaffiliated raiding bands in general.'
+    sequence:
+      - { p: fire, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } }, dur: 1.4 }
+      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, at: 0.6 }
+      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
+      - { p: hiss, dur: 0.45, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
+
+  # ── Starfall ─────────────────────────────────────────────────────
+  # The Fire Born know only the big things about the Starfall Kingdom. It comes from the holy
+  # realm, but through the devil, so to them it is defiled holy, and they dislike it.
+  - id: starfall-city
+    word: Starfall City
+    category: Starfall
+    parts: ["Things: Falling", "The God: Falling", "Tactics: Twice"]
+    note: '"Over there, defiled, waiting." A place they would rather not go.'
+    sequence:
+      - { p: lowDrone, pitch: 80, to: 34, dur: 1.8, contour: out }
+      - { p: highDrone, pitch: 1000, to: 400, dur: 2.2, contour: out, at: 0.4 }
+      - { p: hush, dur: 1.6, gap: 0.1 }
+      - { p: hush, dur: 1.6, gap: 0.6 }
+
+  - id: crystal
+    word: Crystal
+    category: Starfall
+    parts: ["Things", "The God: Falling"]
+    note: '"A defiled thing." Any of the Starfall crystals: holy material, corrupted.'
+    sequence:
+      - { p: lowDrone, pitch: 58, dur: 1.0 }
+      - { p: highDrone, pitch: 1000, to: 400, dur: 1.8, contour: out, gap: -0.3 }
+
+  - id: crystal-dead
+    word: Crystal Dead
+    category: Starfall
+    parts: ["Things", "The God: Falling", "Life: Dying"]
+    note: The crystallized dead. A flame sinking into a defiled thing.
+    sequence:
+      - { p: fire, dur: 3, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }
+      - { p: lowDrone, pitch: 58, dur: 1.0, at: 0.2 }
+      - { p: highDrone, pitch: 1000, to: 400, dur: 2, contour: out, at: 0.6 }
+
+  - id: mist-sleep
+    word: Mist-Sleep
+    category: Starfall
+    parts: ["Mist", "Tactics: Twice"]
+    note: '"The mist holds them still." The mist keeping the crystal dead down. One of the few times the Fire Born leave the mist be.'
+    sequence:
+      - { p: hiss, dur: 2.2, pitch: 4500, attack: 0.4, release: 0.8, gain: 0.7 }
+      - { p: hush, dur: 1.6, at: 0.3 }
+      - { p: hush, dur: 1.6, gap: 0.6 }
+
+  - id: fallen-star
+    word: Fallen Star
+    category: Starfall
+    parts: ["The God: Falling", "Things: Falling", "Tactics"]
+    note: The meteorite. Two falling sounds at once, like the fall itself, then a hush. Holy material, defiled by the devil. Approach with care.
+    sequence:
+      - { p: highDrone, pitch: 1000, to: 400, dur: 2.4, contour: out }
+      - { p: lowDrone, pitch: 80, to: 34, dur: 2.4, contour: out, with: true }
+      - { p: hush, dur: 1.8, gap: 0.1 }
+
+  - id: devil
+    word: The Devil
+    category: Starfall
+    parts: ["The God", "The God: Falling", "Tactics: Sinking"]
+    note: '"Holy, defiled, hidden." Something from the holy realm that went wrong, and stays out of sight.'
+    sequence:
+      - { p: highDrone, dur: 1.4 }
+      - { p: highDrone, pitch: 1000, to: 400, dur: 1.8, contour: out, gap: -0.2 }
+      - { p: hush, dur: 2, pitch: 1600, toPitch: 400, contour: out, gap: -0.3 }
+
+  - id: sealed-deep
+    word: The Sealed Deep
+    category: Starfall
+    parts: ["Things: Deeper", "The God: Falling", "Tactics: Repeated"]
+    note: '"Below, defiled, quiet!" Whatever lies under the castle (the king, the bargain). They know only that it must stay undisturbed.'
+    sequence:
+      - { p: lowDrone, pitch: 33, dur: 3, beat: 0.4 }
+      - { p: highDrone, pitch: 1000, to: 400, dur: 2, contour: out, at: 0.4 }
+      - { p: hush, dur: 0.6, gap: 0.1 }
+      - { p: hush, dur: 0.6, gap: 0.1 }
+      - { p: hush, dur: 0.6, gap: 0.1 }

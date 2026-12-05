@@ -174,86 +174,7 @@ const SOUNDS = {
         return dur;
     },
 
-    // Life. A fire in three layers, rendered sample by sample:
-    //   1. lapping: low rumbling noise with a slow random flicker (the body of the fire),
-    //   2. crackles: short noise bursts through a resonator at a random pitch, so each pop
-    //      rings like splitting wood instead of sounding like static,
-    //   3. a faint bright hiss riding the same flicker.
-    // Everything can ramp over the sound: density → toDensity (pops per second), gain → toGain,
-    // size → toSize (bigger = lower, longer, more big pops), body → toBody (lapping level),
-    // tone → toTone (brightness). `dying: true` thins, quietens, shrinks and dulls it.
-    crackle(ctx, dest, t, p, rnd) {
-        const dur = p.dur ?? 1.2;
-        const dying = !!p.dying;
-        const ramp = (a, b) => y => a + (b - a) * y;
-        const density = ramp(p.density ?? 20, p.toDensity ?? (dying ? (p.density ?? 20) * 0.1 : p.density ?? 20));
-        const gain = ramp(p.gain ?? 1, p.toGain ?? (dying ? (p.gain ?? 1) * 0.3 : p.gain ?? 1));
-        const size = ramp(p.size ?? 1, p.toSize ?? (dying ? (p.size ?? 1) * 0.4 : p.size ?? 1));
-        const body = ramp(p.body ?? 0.35, p.toBody ?? (dying ? (p.body ?? 0.35) * 0.15 : p.body ?? 0.35));
-        const tone0 = p.tone ?? 14000;
-        const tone1 = p.toTone ?? (dying ? 1600 : tone0);
-
-        const sr = ctx.sampleRate;
-        const n = Math.ceil(dur * sr);
-        const buf = ctx.createBuffer(1, n, sr);
-        const d = buf.getChannelData(0);
-
-        // 1 + 3. Lapping and hiss, sharing one flicker.
-        const aLap = 1 - Math.exp(-2 * Math.PI * 320 / sr);
-        const aHiss = 1 - Math.exp(-2 * Math.PI * 3000 / sr);
-        let lp1 = 0, lp2 = 0, hl = 0, flick = 0.5, target = 0.5;
-        const flickRate = 1 - Math.exp(-1 / (0.04 * sr));
-        for (let i = 0; i < n; i++) {
-            if (i % 1024 === 0) target = 0.25 + 0.75 * rnd();
-            flick += (target - flick) * flickRate;
-            const w = rnd() * 2 - 1;
-            lp1 += aLap * (w - lp1);
-            lp2 += aLap * (lp1 - lp2);
-            hl += aHiss * (w - hl);
-            const y = i / n;
-            const level = body(y) * gain(y);
-            d[i] = level * (lp2 * 5 * flick + (w - hl) * 0.15 * flick * flick);
-        }
-
-        // 2. Crackles: resonated noise bursts, placed by asking "how long until the next one?".
-        const pop = new Float32Array(Math.ceil(0.15 * sr));
-        let time = 0;
-        while (true) {
-            time += -Math.log(1 - rnd()) / Math.max(density(time / dur), 0.5);
-            if (time >= dur) break;
-            const y = time / dur;
-            const sz = Math.max(size(y), 0.1);
-            const big = rnd() < Math.min(0.6, 0.12 * sz);
-            const freq = (big ? 250 + rnd() * 1100 : 1400 + rnd() * 5000) / Math.sqrt(sz);
-            const decay = (big ? 0.005 + rnd() * 0.012 : 0.0007 + rnd() * 0.0025) * Math.sqrt(sz);
-            const amp = (big ? 1 : 0.55) * (0.3 + 0.7 * rnd() * rnd()) * gain(y);
-            const r = Math.exp(-1 / (decay * sr));
-            const c = 2 * r * Math.cos(2 * Math.PI * Math.min(freq, sr * 0.45) / sr);
-            const exLen = big ? 40 + Math.floor(rnd() * 80) : 4 + Math.floor(rnd() * 12);
-            const len = Math.min(pop.length, Math.ceil(decay * sr * 7) + exLen);
-            let y1 = 0, y2 = 0, peak = 1e-9;
-            for (let k = 0; k < len; k++) {
-                const x = k < exLen ? (rnd() * 2 - 1) * (1 - k / exLen) : 0;
-                const out = x + c * y1 - r * r * y2;
-                y2 = y1;
-                y1 = out;
-                pop[k] = out;
-                peak = Math.max(peak, Math.abs(out));
-            }
-            const pos = Math.floor(time * sr);
-            const scale = amp / peak;
-            for (let k = 0; k < len && pos + k < n; k++) d[pos + k] += pop[k] * scale;
-        }
-
-        bufferSource(ctx, buf, t)
-            .connect(filter(ctx, 'highpass', p.highpass ?? 70))
-            .connect(sweepFilter(ctx, 'lowpass', tone0, tone1, 0.7, t, dur))
-            .connect(envelope(ctx, t, { attack: 0.08, hold: Math.max(0, dur - 0.3), release: 0.22, peak: 0.6 }))
-            .connect(dest);
-        return dur;
-    },
-
-    // Life (new, being tuned on the page). A fire built from independent layers, so a fire
+    // Life. A fire built from independent layers, so a fire
     // grows by layers joining and dies by layers dropping out, not just by getting louder.
     // Each layer wanders on its own, so two layers together sound like more fire, not a copy.
     //   roar      deep base rumble (`rumble` sets its cutoff, default 250 Hz; `toRumble` ramps it,
@@ -613,6 +534,8 @@ function playWords(words, { onWord, onEnd } = {}) {
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 const phrase = [];
+const QUESTION_ID = '?question';
+let questionWord = null;
 let data = {};
 let wordsById = {};
 let baseSounds = [];
@@ -746,7 +669,12 @@ function renderDictionary(categories, words, basics) {
             <h3>${BASICS} <span class="dict-sub">— the base meanings, what makes the Fire Born the Fire Born</span></h3>
             ${basicRows}
         </section>`;
-    return basicsGroup + categories.filter(cat => cat !== BASICS).map(cat => {
+    const questionGroup = questionWord ? `
+        <section class="dict-group">
+            <h3>Question <span class="dict-sub">— put it at the end of a phrase to ask</span></h3>
+            <div class="chip-row">${renderChip(questionWord)}</div>
+        </section>` : '';
+    return basicsGroup + questionGroup + categories.filter(cat => cat !== BASICS).map(cat => {
         const inCat = words.filter(w => w.category === cat);
         if (!inCat.length) return '';
         return `
@@ -805,13 +733,18 @@ function renderLearningRules(l) {
     return `${l.how ? `<p class="learn-how">${escapeHtml(l.how)}</p>` : ''}<table class="roll-table">${rows}</table>`;
 }
 
+const phraseWord = id => (id === QUESTION_ID ? questionWord : wordsById[id]);
+
 function renderPhrase() {
     const bar = document.getElementById('phrase-words');
     bar.innerHTML = phrase.length
-        ? phrase.map((id, i) => `<button class="phrase-chip" data-remove="${i}" title="Remove">${escapeHtml(wordsById[id].word)} ×</button>`).join('')
+        ? phrase.map((id, i) => `<button class="phrase-chip${id === QUESTION_ID ? ' question' : ''}" data-remove="${i}" title="Remove">${escapeHtml(phraseWord(id).word)} ×</button>`).join('')
         : '<span class="phrase-empty">Select a word and press "+ Add to phrase"</span>';
     document.getElementById('phrase-play').disabled = !phrase.length;
     document.getElementById('phrase-clear').disabled = !phrase.length;
+    // A question needs something to ask about, and one "?" at the end is enough.
+    document.getElementById('phrase-question').disabled =
+        !questionWord || !phrase.length || phrase[phrase.length - 1] === QUESTION_ID;
 }
 
 function setPlaying(el) {
@@ -823,7 +756,7 @@ function setPlaying(el) {
 function updateLearning() {
     document.querySelectorAll('[data-learn]').forEach(box => { box.checked = learned.has(box.dataset.learn); });
     document.querySelectorAll('.sound-line').forEach(line => line.classList.toggle('known', learned.has(line.dataset.key)));
-    // Only the root cards: other cards (like the temporary fire picks) reuse the card styling.
+    // Only the root cards (other cards may reuse the card styling).
     document.querySelectorAll('#noise-base .base-card').forEach(card => {
         const lines = card.querySelectorAll('.sound-line');
         const known = card.querySelectorAll('.sound-line.known').length;
@@ -865,28 +798,15 @@ function render(d) {
     buildParts();
     const basics = buildBasicWords();
     wordsById = Object.fromEntries([...basics, ...words].map(w => [w.id, w]));
+    // The question "?": its own group in the dictionary, and the phrase bar's "?" button.
+    questionWord = d.question ? { id: QUESTION_ID, category: 'Question', ...d.question } : null;
+    if (questionWord) wordsById[QUESTION_ID] = questionWord;
     words.forEach(w => (w.parts || []).forEach(k => {
         if (!partsByKey[k]) console.warn(`Word "${w.id}" names unknown sound "${k}"`);
     }));
     const categories = d.categories || [...new Set(words.map(w => w.category))];
 
     document.getElementById('noise-intro').innerHTML = formatDescription(d.description || '');
-    const fire = d.fire_modes || [];
-    const fireSection = document.getElementById('fire-pick-section');
-    if (fireSection) fireSection.hidden = !fire.length;
-    if (fireSection) document.getElementById('fire-pick').innerHTML = fire.map((m, i) => `
-        <article class="base-card fire-card">
-            <div class="base-head">
-                <span class="base-root">${escapeHtml(m.mode)}</span>
-                <span class="base-count">${escapeHtml(m.meaning || '')}</span>
-            </div>
-            <ul class="fire-options">${(m.options || []).map((o, j) => `
-                <li class="fire-option">
-                    <button class="line-play" data-fire="${i}" data-option="${j}">▶ ${escapeHtml(o.name)}</button>
-                    <span class="line-meaning">${escapeHtml(o.description || '')}</span>
-                </li>`).join('')}
-            </ul>
-        </article>`).join('');
     document.getElementById('noise-base').innerHTML = baseSounds.map(renderBaseCard).join('');
     document.getElementById('noise-words').innerHTML = renderDictionary(categories, words, basics);
     document.getElementById('learn-rules').innerHTML = renderLearningRules(d.learning);
@@ -924,12 +844,6 @@ function wireEvents() {
         if (part) {
             const p = partsByKey[part.dataset.part];
             if (p) toggleSound(part, [{ sequence: p.sequence }]);
-            return;
-        }
-        const fire = e.target.closest('[data-fire]');
-        if (fire) {
-            const o = (data.fire_modes || [])[Number(fire.dataset.fire)]?.options?.[Number(fire.dataset.option)];
-            if (o) toggleSound(fire, [{ sequence: o.sequence }]);
             return;
         }
         const chip = e.target.closest('[data-word]');
@@ -994,10 +908,14 @@ function wireEvents() {
 
     document.getElementById('phrase-play').addEventListener('click', () => {
         const chips = () => document.querySelectorAll('.phrase-chip');
-        playWords(phrase.map(id => wordsById[id]), {
+        playWords(phrase.map(phraseWord), {
             onWord: i => setPlaying(chips()[i]),
             onEnd: () => setPlaying(null),
         });
+    });
+    document.getElementById('phrase-question').addEventListener('click', () => {
+        phrase.push(QUESTION_ID);
+        renderPhrase();
     });
     document.getElementById('phrase-clear').addEventListener('click', () => {
         phrase.length = 0;

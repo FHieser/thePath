@@ -29,6 +29,8 @@
         }
         .noise-btn:hover:not(:disabled), .phrase-chip:hover, .sound-play:hover, .line-play:hover { border-color: var(--accent-amber); }
         .noise-btn:disabled { opacity: 0.4; cursor: default; }
+        .question-btn { font-weight: 900; min-width: 2rem; }
+        .phrase-chip.question { font-weight: 900; color: var(--accent-amber); border-color: var(--accent-amber); }
         .noise-btn.primary { background: rgba(212, 165, 116, 0.18); border-color: var(--accent-amber); color: var(--accent-amber); font-weight: 700; }
         .playing { border-color: var(--accent-amber) !important; color: var(--accent-amber) !important; }
 
@@ -105,12 +107,6 @@
         .sound-line.known .line-meaning { color: var(--known); }
         .learn-box { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; font-size: 0.75rem; }
         .learn-box input { accent-color: var(--success-green); cursor: pointer; width: 1rem; height: 1rem; margin: 0; }
-
-        /* ── Fire candidates (temporary) ───────────────────────── */
-        .fire-options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
-        .fire-option { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.5rem; align-items: start; }
-        .fire-option .line-play { text-align: left; font-size: 0.78rem; padding: 0.2rem 0.45rem; }
-        @media (max-width: 520px) { .fire-option { grid-template-columns: 1fr; gap: 0.15rem; } }
 
         /* ── Dictionary ────────────────────────────────────────── */
         .dict-group + .dict-group { margin-top: 0.9rem; }
@@ -247,6 +243,7 @@
             <div id="phrase-words"></div>
             <div class="phrase-controls">
                 <button id="phrase-play" class="noise-btn primary" disabled>▶ Speak</button>
+                <button id="phrase-question" class="noise-btn question-btn" title="Make it a question: adds a short rising prayer at the end" disabled>?</button>
                 <button id="phrase-clear" class="noise-btn" disabled>Clear</button>
                 <button id="stop-all" class="noise-btn">■ Stop</button>
                 <label>Vol <input id="volume" type="range" min="0" max="1.5" step="0.05" value="0.8"></label>
@@ -256,12 +253,6 @@
         <div class="noise-layout">
             <main>
                 <div id="noise-intro" class="noise-intro"></div>
-
-                <section class="noise-section" id="fire-pick-section" hidden>
-                    <h2>Flaring — pick one <span class="wip-tag">TEMPORARY</span></h2>
-                    <p class="section-hint">Steady, Dying and Sparse are chosen. Four new tries for Flaring, now with a whoosh (the sound of a fire catching) and a roar that brightens as it grows. Pick one and it becomes the Life root's Flaring.</p>
-                    <div id="fire-pick" class="base-grid"></div>
-                </section>
 
                 <section class="noise-section">
                     <h2>Base Sounds <span class="wip-tag">WIP</span></h2>
