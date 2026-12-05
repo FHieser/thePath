@@ -221,6 +221,9 @@ categories:
   - Actions
   - Things
   - Places & States
+  - Rites
+  - Habits
+  - Perspectives
 
 words:
   # ── Greetings & Answers ──────────────────────────────────────────
@@ -291,10 +294,10 @@ words:
   - id: mist-born
     word: Mist Born
     category: Beings
-    parts: ["Things: Deeper", "Mist"]
-    note: '"The mist from the deep." A hiss over the deepest drone.'
+    parts: ["Mist", "Life"]
+    note: '"Mist that lives like us." Their name for the enemy sounds like their name for themselves. Neither side admits the kinship.'
     sequence:
-      - { p: lowDrone, pitch: 36, dur: 2.6, beat: 0.4 }
+      - { p: crackle, dur: 2.4, density: 20, gain: 0.6 }
       - { p: hiss, dur: 2.2, pitch: 4000, toPitch: 3000, attack: 0.5, release: 0.8, gain: 0.8, at: 0.2 }
 
   # ── Actions ──────────────────────────────────────────────────────
@@ -364,3 +367,144 @@ words:
     sequence:
       - { p: crackle, dur: 3.0, density: 35, dying: true }
       - { p: hiss, dur: 2.4, pitch: 3500, toPitch: 2000, attack: 0.6, release: 1.0, gain: 0.7, at: 1.0 }
+
+  # ── Rites ────────────────────────────────────────────────────────
+  - id: rekindling
+    word: Rekindling
+    category: Rites
+    parts: ["Life: Dying", "Life: Flaring", "The God: Rising"]
+    note: Relighting a dead flame. Their holiest act. The fire nearly dies, then roars back up under a rising prayer.
+    sequence:
+      - { p: crackle, density: 35, tone: 9000, dying: true, dur: 2.5 }
+      - { p: crackle, dur: 3, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, gap: -0.3 }
+      - { p: highDrone, pitch: 450, to: 1000, dur: 3, contour: in, with: true }
+
+  - id: feeding
+    word: Feeding
+    category: Rites
+    parts: ["Things", "Motion: Coming", "Life: Flaring"]
+    note: Giving fuel to a flame. The most respectful thing a mortal can do in front of them.
+    sequence:
+      - { p: lowDrone, pitch: 58, dur: 1.0 }
+      - { p: hover, dur: 2, pitch: 110, to: 300, rate: 2, toRate: 12, contour: in, at: 0.6 }
+      - { p: crackle, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, dur: 2.4, at: 1.4 }
+
+  - id: vigil
+    word: Vigil
+    category: Rites
+    parts: ["Tactics: Twice", "The God"]
+    note: Keeping watch at a waypoint flame. Standing still before the god.
+    sequence:
+      - { p: highDrone, dur: 4.2, gain: 0.8 }
+      - { p: hush, dur: 1.6, at: 0.2 }
+      - { p: hush, dur: 1.6, gap: 0.6 }
+
+  - id: lament
+    word: Lament
+    category: Rites
+    parts: ["Life: Dying", "The God: Falling"]
+    note: A Fire Born has gone out. "A flame the god lost."
+    sequence:
+      - { p: crackle, density: 35, tone: 9000, dying: true, dur: 3.5 }
+      - { p: highDrone, pitch: 1000, to: 400, dur: 3.5, contour: out, with: true }
+
+  - id: pilgrimage
+    word: Pilgrimage
+    category: Rites
+    parts: ["Motion", "The God: Higher"]
+    note: Their whole existence. Moving toward the god.
+    sequence:
+      - { p: hover, dur: 4, rate: 4 }
+      - { p: highDrone, pitch: 1900, beat: 5, under: 0, dur: 3.5, gain: 0.7, at: 0.5 }
+
+  # ── Habits ───────────────────────────────────────────────────────
+  - id: carrier
+    word: Carrier
+    category: Habits
+    parts: ["Things", "Life", "Motion"]
+    note: Home, body, weapon and life support at once.
+    sequence:
+      - { p: lowDrone, pitch: 46, dur: 3 }
+      - { p: crackle, dur: 3, density: 18, gain: 0.7, with: true }
+      - { p: hover, dur: 3, pitch: 160, rate: 2.5, gain: 0.6, with: true }
+
+  - id: waypoint
+    word: Waypoint
+    category: Habits
+    parts: ["Life", "The God", "Things: Falling"]
+    note: '"A sacred flame, there." A flame on their route. Not for mortals; they are just passing through.'
+    sequence:
+      - { p: crackle, dur: 2.6, density: 16, gain: 0.7 }
+      - { p: highDrone, pitch: 620, dur: 2.6, under: 0.6, with: true }
+      - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 2.2, at: 0.8 }
+
+  - id: fuel
+    word: Fuel
+    category: Habits
+    parts: ["Things", "Life: Flaring"]
+    note: '"A thing that makes us strong." Something worth trading for.'
+    sequence:
+      - { p: lowDrone, pitch: 58, dur: 1.0 }
+      - { p: crackle, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, dur: 2.4, at: 0.5 }
+
+  - id: bound
+    word: Bound
+    category: Habits
+    parts: ["Life: Dying", "Things: Falling"]
+    note: Chained to the brazier, their punishment. A weak flame, then the chain link by link. Said without self-pity.
+    sequence:
+      - { p: crackle, density: 35, tone: 9000, dying: true, dur: 3.2 }
+      - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 0.8, at: 0.6 }
+      - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 0.8, gap: 0.1 }
+      - { p: lowDrone, pitch: 80, to: 34, contour: out, dur: 0.9, gap: 0.1 }
+
+  - id: mortals
+    word: Mortals
+    category: Habits
+    parts: ["Life: Sparse"]
+    note: Many small flames. A spark, said three times, overlapping. Usually dismissive.
+    sequence:
+      - { p: crackle, dur: 1.2, density: 6, body: 0.12 }
+      - { p: crackle, dur: 1.2, density: 6, body: 0.12, gap: -0.6 }
+      - { p: crackle, dur: 1.2, density: 6, body: 0.12, gap: -0.6 }
+
+  # ── Perspectives ─────────────────────────────────────────────────
+  - id: jailers
+    word: Jailers
+    category: Perspectives
+    parts: ["The God: Higher", "Mist: Bursts"]
+    note: The imprisoning gods. Holy beings who are still enemies, a contradiction they cannot resolve.
+    sequence:
+      - { p: highDrone, pitch: 1900, beat: 5, under: 0, dur: 2.8 }
+      - { p: hiss, dur: 0.5, pitch: 6500, attack: 0.08, release: 0.3, at: 0.9 }
+      - { p: hiss, dur: 0.5, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
+      - { p: hiss, dur: 0.5, pitch: 6500, attack: 0.08, release: 0.3, gap: 0.05 }
+
+  - id: awakening
+    word: Awakening
+    category: Perspectives
+    parts: ["The God: Higher", "Life: Flaring"]
+    note: Their goal. The god burning bright again. They never ask what comes after.
+    sequence:
+      - { p: crackle, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2, dur: 4 }
+      - { p: highDrone, pitch: 1900, beat: 5, under: 0, dur: 3.5, contour: in, at: 0.5 }
+
+  - id: the-nothing
+    word: The Nothing
+    category: Perspectives
+    parts: ["Mist", "Things: Deeper"]
+    note: The void spheres in the deep. "The mist at the bottom of everything."
+    sequence:
+      - { p: lowDrone, pitch: 33, dur: 3.5, beat: 0.4 }
+      - { p: hiss, dur: 3, pitch: 3500, toPitch: 2500, attack: 0.8, release: 1.2, gain: 0.7, at: 0.3 }
+
+  - id: still-carrier
+    word: Still Carrier
+    category: Perspectives
+    parts: ["Things", "Life", "Tactics: Twice"]
+    note: A carrier that stopped and never moved again. The Village in the Mist. Whether the Fire Born recognize it is up to the GM.
+    sequence:
+      - { p: lowDrone, pitch: 44, dur: 3.8, beat: 0.4 }
+      - { p: crackle, dur: 3.8, density: 10, gain: 0.5, with: true }
+      - { p: hush, dur: 1.6, at: 0.6 }
+      - { p: hush, dur: 1.6, gap: 0.6 }

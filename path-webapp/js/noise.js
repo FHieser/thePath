@@ -882,11 +882,13 @@ function setPlaying(el) {
 function updateLearning() {
     document.querySelectorAll('[data-learn]').forEach(box => { box.checked = learned.has(box.dataset.learn); });
     document.querySelectorAll('.sound-line').forEach(line => line.classList.toggle('known', learned.has(line.dataset.key)));
-    document.querySelectorAll('.base-card').forEach(card => {
+    // Only the root cards: other cards (like the temporary fire picks) reuse the card styling.
+    document.querySelectorAll('#noise-base .base-card').forEach(card => {
         const lines = card.querySelectorAll('.sound-line');
         const known = card.querySelectorAll('.sound-line.known').length;
         card.classList.toggle('learned', lines.length > 0 && known === lines.length);
-        card.querySelector('.base-count').textContent = `${known} / ${lines.length} learned`;
+        const count = card.querySelector('.base-count');
+        if (count) count.textContent = `${known} / ${lines.length} learned`;
     });
 
     let understood = 0;
@@ -929,8 +931,9 @@ function render(d) {
 
     document.getElementById('noise-intro').innerHTML = formatDescription(d.description || '');
     const fire = d.fire_modes || [];
-    document.getElementById('fire-pick-section').hidden = !fire.length;
-    document.getElementById('fire-pick').innerHTML = fire.map((m, i) => `
+    const fireSection = document.getElementById('fire-pick-section');
+    if (fireSection) fireSection.hidden = !fire.length;
+    if (fireSection) document.getElementById('fire-pick').innerHTML = fire.map((m, i) => `
         <article class="base-card fire-card">
             <div class="base-head">
                 <span class="base-root">${escapeHtml(m.mode)}</span>
@@ -1084,6 +1087,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         render(jsyaml.load(await response.text()));
     } catch (error) {
         console.error('Failed to load Fire Born noise:', error);
-        document.getElementById('noise-words').innerHTML = '<p class="error">Error loading the Fire Born dictionary.</p>';
+        document.getElementById('noise-words').innerHTML =
+            `<p class="error">Error loading the Fire Born dictionary: ${escapeHtml(error.message || String(error))}. ` +
+            'If you just updated the page, try a hard reload (Ctrl+F5).</p>';
     }
 });
