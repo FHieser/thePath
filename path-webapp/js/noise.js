@@ -126,18 +126,7 @@ function bufferSource(ctx, buf, t) {
     return src;
 }
 
-// ─── Fire helpers (for the fire candidates) ──────────────────────────────────
-
-// Intensity and loudness curves shared by the fire candidates.
-function fireCurves(p) {
-    const dying = !!p.dying;
-    const flaring = !!p.flaring;
-    const i0 = p.intensity ?? (flaring ? 0.15 : 1);
-    const i1 = p.toIntensity ?? (flaring ? 2 : dying ? 0.08 : i0);
-    const g0 = p.gain ?? 1;
-    const g1 = p.toGain ?? (dying ? g0 * 0.3 : flaring ? g0 * 1.6 : g0);
-    return { I: y => i0 + (i1 - i0) * y, G: y => g0 + (g1 - g0) * y };
-}
+// ─── Fire helpers ──────────────────────────────────────────────────────────────
 
 // A random value between 0 and 1 that wanders smoothly, changing course about `rate` times
 // a second. Call it once per sample.
@@ -162,21 +151,6 @@ function fireBuffer(ctx, dur) {
     const n = Math.ceil(dur * sr);
     const buf = ctx.createBuffer(1, n, sr);
     return { buf, d: buf.getChannelData(0), n, sr };
-}
-
-// Brings every candidate to the same loudness (so they compare fairly), softly limits the
-// peaks, and plays it.
-function playFire(ctx, dest, t, buf, d, dur, p) {
-    let sum = 0;
-    for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
-    const rms = Math.sqrt(sum / d.length) || 1e-9;
-    const scale = 0.16 * (p.level ?? 1) / rms;
-    for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i] * scale);
-    bufferSource(ctx, buf, t)
-        .connect(filter(ctx, 'highpass', 40))
-        .connect(envelope(ctx, t, { attack: 0.08, hold: Math.max(0, dur - 0.33), release: 0.25, peak: 0.7 }))
-        .connect(dest);
-    return dur;
 }
 
 // ─── The six base sounds ─────────────────────────────────────────────────────
@@ -279,182 +253,123 @@ const SOUNDS = {
         return dur;
     },
 
-    // ── Fire candidates (temporary) ── four other ways to make fire, to compare with `crackle`.
-    // Each takes dur, gain → toGain, intensity → toIntensity (how big the fire is) and the
-    // shortcuts `flaring: true` / `dying: true`.
-
-    // B · Torch: a band of noise whose loudness flutters fast and surges slowly, like a flame
-    // tearing in the wind, over a low rumble. The band gets brighter as the fire grows.
-    fireTorch(ctx, dest, t, p, rnd) {
+    // Life (new, being tuned on the page). A fire built from independent layers, so a fire
+    // grows by layers joining and dies by layers dropping out, not just by getting louder.
+    // Each layer wanders on its own, so two layers together sound like more fire, not a copy.
+    //   roar      deep base rumble (`rumble` sets its cutoff, default 250 Hz)
+    //   body      the fuller middle of the fire, flickering faster
+    //   tongues   licking flames: a fast flutter in the mid-highs
+    //   hiss      faint high sizzle
+    //   cracks    timber cracks: rate → toRate (per second), len → toLen (size)
+    // `layers` maps each layer to a level (0.8) or to { level, in, out, fade, ... }: `in` and
+    // `out` are fractions of the sound's length where the layer fades in or out (over `fade`
+    // seconds, default 0.6). Layers left out are silent.
+    fire(ctx, dest, t, p, rnd) {
         const dur = p.dur ?? 3;
-        const { I, G } = fireCurves(p);
+        const L = p.layers || { roar: 1, body: 0.8, cracks: 1 };
         const { buf, d, n, sr } = fireBuffer(ctx, dur);
-        const flutter = wander(rnd, sr, 14);
-        const surge = wander(rnd, sr, 1.3);
-        const aHp = onePole(220, sr);
-        const aRum = onePole(110, sr);
-        let lp = 0, hp = 0, rum = 0;
-        for (let i = 0; i < n; i++) {
-            const y = i / n;
-            const inten = Math.max(I(y), 0.02);
-            const w = rnd() * 2 - 1;
-            lp += onePole(500 + 900 * Math.min(inten, 2.5), sr) * (w - lp);
-            hp += aHp * (lp - hp);
-            rum += aRum * (w - rum);
-            const f = flutter();
-            const s = surge();
-            d[i] = G(y) * ((lp - hp) * (0.25 + 1.5 * f * f) * (0.5 + 0.7 * s) * Math.sqrt(inten) + rum * 3 * s * inten);
+        const spec = v => (v == null || v === false || v === 0) ? null
+            : typeof v === 'number' ? { level: v } : v === true ? { level: 1 } : v;
+        // Loudness of a layer at `time` seconds: its level, faded in at `in` and out at `out`.
+        const presence = sp => {
+            const level = sp.level ?? 1;
+            const fade = sp.fade ?? 0.6;
+            const tin = (sp.in ?? 0) * dur;
+            const tout = sp.out != null ? sp.out * dur : Infinity;
+            return time => {
+                let g = level;
+                if (sp.in) g *= Math.min(1, Math.max(0, (time - tin) / fade));
+                if (tout < Infinity) g *= 1 - Math.min(1, Math.max(0, (time - tout) / fade));
+                return g;
+            };
+        };
+        const each = (sp, fn) => {
+            if (!sp) return;
+            const g = presence(sp);
+            let gi = 0;
+            for (let i = 0; i < n; i++) {
+                if (i % 64 === 0) gi = g(i / sr);
+                const v = fn(i);
+                if (gi) d[i] += v * gi;
+            }
+        };
+
+        const roar = spec(L.roar);
+        if (roar) {
+            const surge = wander(rnd, sr, 0.6), fl = wander(rnd, sr, 5);
+            const a = onePole(roar.rumble ?? 250, sr);
+            let b = 0, lp = 0;
+            each(roar, () => {
+                b = (b + (rnd() * 2 - 1) * 0.05) * 0.995;
+                lp += a * (b - lp);
+                return lp * 0.8 * (0.35 + surge()) * (0.6 + 0.6 * fl());
+            });
         }
-        return playFire(ctx, dest, t, buf, d, dur, p);
-    },
-
-    // C · Bonfire roar: deep "brown" noise (a random walk, so it rumbles rather than hisses)
-    // with slow surges and a flicker, plus a scattering of sharp cracks on top.
-    // Tunable (defaults = the original roar):
-    //   rumble 380      cutoff of the roar in Hz: lower = deeper and darker; toRumble ramps it
-    //                   (rising = the fire opens up, falling = it sinks into embers)
-    //   roar 1          loudness of the roar itself (low = mostly cracks)
-    //   surgeRate 0.8   how often the roar swells (per second); surgeDepth 1 how much
-    //   flickRate 7     the faster flicker on top
-    //   cracks 4        cracks per second at full size; crackLen 1 (longer = bigger, duller);
-    //                   crackLevel 1.5 (how loud they are against the roar)
-    //   lap 0           mid-range "tongues": a band of noise that flutters fast, like flames licking
-    //   hiss 0          a high sizzle layer riding the flicker
-    fireRoar(ctx, dest, t, p, rnd) {
-        const dur = p.dur ?? 3;
-        const { I, G } = fireCurves(p);
-        const { buf, d, n, sr } = fireBuffer(ctx, dur);
-        const crackRate = p.cracks ?? 4;
-        const crackLen = p.crackLen ?? 1;
-        const crackLevel = p.crackLevel ?? 1.5;
-        const lapLevel = p.lap ?? 0;
-        const hissLevel = p.hiss ?? 0;
-        const surgeDepth = p.surgeDepth ?? 1;
-
-        const crack = new Float32Array(n);
-        let time = 0;
-        while (true) {
-            time += -Math.log(1 - rnd()) / Math.max(crackRate * I(time / dur), 0.3);
-            if (time >= dur) break;
-            const pos = Math.floor(time * sr);
-            const len = Math.floor((20 + rnd() * 60) * crackLen);
-            const amp = 0.3 + 0.7 * rnd();
-            for (let k = 0; k < len && pos + k < n; k++) crack[pos + k] += amp * (rnd() * 2 - 1) * Math.exp(-k / (len * 0.25));
+        const body = spec(L.body);
+        if (body) {
+            const surge = wander(rnd, sr, 1.1), fl = wander(rnd, sr, 9);
+            const aHi = onePole(900, sr), aLo = onePole(150, sr);
+            let hi = 0, lo = 0;
+            each(body, () => {
+                hi += aHi * ((rnd() * 2 - 1) - hi);
+                lo += aLo * (hi - lo);
+                return (hi - lo) * 1.6 * (0.4 + 0.6 * fl()) * (0.5 + 0.6 * surge());
+            });
         }
-
-        const surge = wander(rnd, sr, p.surgeRate ?? 0.8);
-        const flick = wander(rnd, sr, p.flickRate ?? 7);
-        const flutter = wander(rnd, sr, 13);
-        const rumble0 = p.rumble ?? 380;
-        const rumble1 = p.toRumble ?? rumble0;
-        const roarLevel = p.roar ?? 1;
-        let aLp = onePole(rumble0, sr);
-        const aLapLo = onePole(300, sr);
-        const aLapHi = onePole(1400, sr);
-        const aHiss = onePole(3500, sr);
-        let brown = 0, lp = 0, prev = 0, lapLo = 0, lapHi = 0, hl = 0;
-        for (let i = 0; i < n; i++) {
-            const y = i / n;
-            const inten = Math.max(I(y), 0.02);
-            const w = rnd() * 2 - 1;
-            brown = (brown + w * 0.05) * 0.995;
-            if (rumble1 !== rumble0 && i % 64 === 0) aLp = onePole(rumble0 * Math.pow(rumble1 / rumble0, y), sr);
-            lp += aLp * (brown - lp);
-            const c = crack[i] - prev; // differencing makes the cracks bright and sharp
-            prev = crack[i];
-            const s = surge();
-            const fl = flick();
-            let v = lp * 6 * roarLevel * (0.35 + surgeDepth * s) * (0.6 + 0.6 * fl) * Math.pow(inten, 0.8) + c * crackLevel * inten;
-            if (lapLevel) {
-                lapHi += aLapHi * (w - lapHi);
-                lapLo += aLapLo * (lapHi - lapLo);
+        const tongues = spec(L.tongues);
+        if (tongues) {
+            const surge = wander(rnd, sr, 1.5), flutter = wander(rnd, sr, 14);
+            const aHi = onePole(2500, sr), aLo = onePole(800, sr);
+            let hi = 0, lo = 0;
+            each(tongues, () => {
+                hi += aHi * ((rnd() * 2 - 1) - hi);
+                lo += aLo * (hi - lo);
                 const f = flutter();
-                v += (lapHi - lapLo) * lapLevel * 12 * f * f * (0.4 + s) * inten;
-            }
-            if (hissLevel) {
-                hl += aHiss * (w - hl);
-                v += (w - hl) * hissLevel * 2 * fl * fl * inten;
-            }
-            d[i] = G(y) * v;
+                return (hi - lo) * 1.7 * f * f * (0.4 + surge());
+            });
         }
-        return playFire(ctx, dest, t, buf, d, dur, p);
-    },
+        const hiss = spec(L.hiss);
+        if (hiss) {
+            const fl = wander(rnd, sr, 6);
+            const a = onePole(4000, sr);
+            let lp = 0;
+            each(hiss, () => {
+                const w = rnd() * 2 - 1;
+                lp += a * (w - lp);
+                const f = fl();
+                return (w - lp) * 0.25 * f * f;
+            });
+        }
+        const cracks = spec(L.cracks);
+        if (cracks) {
+            const g = presence(cracks);
+            const r0 = cracks.rate ?? 11, r1 = cracks.toRate ?? r0;
+            const l0 = cracks.len ?? 1.5, l1 = cracks.toLen ?? l0;
+            const c = new Float32Array(n);
+            let time = 0;
+            while (true) {
+                time += -Math.log(1 - rnd()) / Math.max(r0 + (r1 - r0) * (time / dur), 0.2);
+                if (time >= dur) break;
+                const y = time / dur;
+                const amp = (0.3 + 0.7 * rnd()) * g(time);
+                if (amp < 0.001) continue;
+                const pos = Math.floor(time * sr);
+                const len = Math.max(4, Math.floor((20 + rnd() * 60) * (l0 + (l1 - l0) * y)));
+                for (let k = 0; k < len && pos + k < n; k++) c[pos + k] += amp * (rnd() * 2 - 1) * Math.exp(-k / (len * 0.25));
+            }
+            let prev = 0;
+            for (let i = 0; i < n; i++) {
+                d[i] += (c[i] - prev) * 0.6; // differencing makes the cracks bright and sharp
+                prev = c[i];
+            }
+        }
 
-    // D · Sizzle: granular synthesis. Hundreds of tiny grains of noise (1-6 ms) per second,
-    // brightened, give the frying hiss of sap boiling out of wood; occasional bigger pops and a
-    // soft low body underneath.
-    fireSizzle(ctx, dest, t, p, rnd) {
-        const dur = p.dur ?? 3;
-        const { I, G } = fireCurves(p);
-        const { buf, d, n, sr } = fireBuffer(ctx, dur);
-        let time = 0;
-        while (true) {
-            time += -Math.log(1 - rnd()) / Math.max(260 * I(time / dur), 5);
-            if (time >= dur) break;
-            const y = time / dur;
-            const pos = Math.floor(time * sr);
-            const pop = rnd() < 0.02;
-            const len = Math.floor(sr * (pop ? 0.003 + rnd() * 0.005 : 0.001 + rnd() * 0.005));
-            const amp = (pop ? 3 : rnd() * rnd()) * G(y);
-            for (let k = 0; k < len && pos + k < n; k++) {
-                d[pos + k] += amp * (rnd() * 2 - 1) * Math.sin(Math.PI * k / len);
-            }
-        }
-        for (let i = n - 1; i > 0; i--) d[i] -= d[i - 1]; // brighten: first difference
-        const aBody = onePole(300, sr);
-        const flick = wander(rnd, sr, 5);
-        let body = 0;
-        for (let i = 0; i < n; i++) {
-            const y = i / n;
-            body += aBody * ((rnd() * 2 - 1) - body);
-            d[i] += body * 4 * flick() * Math.max(I(y), 0.02) * G(y);
-        }
-        return playFire(ctx, dest, t, buf, d, dur, p);
-    },
-
-    // E · Log fire: crackles come in clusters (a log spits several snaps at once, then rests).
-    // Each snap is a single sharp spike with a tiny noisy tail; sometimes a bigger, duller crack.
-    // A soft flickering bed sits underneath.
-    fireLog(ctx, dest, t, p, rnd) {
-        const dur = p.dur ?? 3;
-        const { I, G } = fireCurves(p);
-        const { buf, d, n, sr } = fireBuffer(ctx, dur);
-        const aBed = onePole(700, sr);
-        const flick = wander(rnd, sr, 5);
-        let bed = 0;
-        for (let i = 0; i < n; i++) {
-            const y = i / n;
-            bed += aBed * ((rnd() * 2 - 1) - bed);
-            d[i] = bed * 0.6 * (0.3 + flick()) * Math.max(I(y), 0.05) * G(y);
-        }
-        let time = 0;
-        while (true) {
-            time += -Math.log(1 - rnd()) / Math.max(1.2 * I(time / dur) + 0.3, 0.3);
-            if (time >= dur) break;
-            const y = time / dur;
-            const inten = Math.max(I(y), 0.05);
-            const count = 2 + Math.floor(rnd() * 10 * Math.min(inten, 1.5));
-            let at = time;
-            for (let c = 0; c < count && at < dur; c++) {
-                const pos = Math.floor(at * sr);
-                const amp = (0.3 + 0.7 * rnd()) * G(y);
-                if (rnd() < 0.15) {
-                    // a bigger, duller crack: a longer burst, smoothed
-                    const len = 150 + Math.floor(rnd() * 250);
-                    let s = 0;
-                    for (let k = 0; k < len && pos + k < n; k++) {
-                        s += 0.3 * ((rnd() * 2 - 1) - s);
-                        d[pos + k] += amp * 2.5 * s * Math.exp(-k / (len * 0.3));
-                    }
-                } else {
-                    d[pos] += amp * (rnd() < 0.5 ? -1 : 1);
-                    const len = 10 + Math.floor(rnd() * 60);
-                    for (let k = 1; k < len && pos + k < n; k++) d[pos + k] += amp * 0.5 * (rnd() * 2 - 1) * Math.exp(-k / (len * 0.3));
-                }
-                at += 0.004 + rnd() * 0.05;
-            }
-        }
-        return playFire(ctx, dest, t, buf, d, dur, p);
+        for (let i = 0; i < n; i++) d[i] = Math.tanh(d[i] * 1.5) / 1.5;
+        bufferSource(ctx, buf, t)
+            .connect(filter(ctx, 'highpass', 40))
+            .connect(envelope(ctx, t, { attack: 0.08, hold: Math.max(0, dur - 0.33), release: 0.25, peak: (p.gain ?? 1) * 0.9 }))
+            .connect(dest);
+        return dur;
     },
 
     // Mist. Bright, sharp noise, like steam venting; the filter can sweep (pitch → toPitch).

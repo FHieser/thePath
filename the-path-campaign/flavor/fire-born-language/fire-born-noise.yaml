@@ -11,57 +11,55 @@ description: |
 
   See fire-born-noise-guide.md in this folder for how to make new words and how the synthesis works.
 
-# TEMPORARY: options for each mode of the Life root's fire, all built on the Burning timber
-# roar. Pick one per mode; the picks replace the Flame Crackle and this section is removed.
+# TEMPORARY: options for each mode of the Life root's fire, built from layers (roar, body,
+# tongues, hiss, cracks) that join and drop out. Pick one per mode; the picks replace the
+# Flame Crackle and this section is removed.
 fire_modes:
   - mode: Steady
     meaning: "We / the Fire Born / alive"
     options:
-      - name: "1 · Timber"
-        description: "Burning timber exactly as you picked it."
-        sequence: [{ p: fireRoar, dur: 3, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
-      - name: "2 · Calmer"
-        description: "Fewer cracks and slower swells. A fire that is simply there, at rest."
-        sequence: [{ p: fireRoar, dur: 3, cracks: 7, crackLen: 1.5, crackLevel: 2.4, surgeRate: 0.5 }]
-      - name: "3 · Living"
-        description: "Timber with flames licking on top: more movement, more alive."
-        sequence: [{ p: fireRoar, dur: 3, cracks: 11, crackLen: 1.5, crackLevel: 2.4, lap: 0.6 }]
+      - name: "1 · Full fire"
+        description: "Roar, body and timber cracks together, all the time."
+        sequence: [{ p: fire, dur: 3, layers: { roar: 1, body: 0.8, cracks: { rate: 11, len: 1.5 } } }]
+      - name: "2 · Calm"
+        description: "Mostly the deep roar, a little body, a few cracks. A fire at rest."
+        sequence: [{ p: fire, dur: 3, layers: { roar: 1, body: 0.4, cracks: { rate: 5, len: 1.5 } } }]
+      - name: "3 · Lively"
+        description: "Less roar, more body and licking tongues on top."
+        sequence: [{ p: fire, dur: 3, layers: { roar: 0.7, body: 1, tongues: 0.7, cracks: { rate: 11, len: 1.5 } } }]
   - mode: Flaring
     meaning: "Strong / burning bright"
     options:
-      - name: "1 · Rising"
-        description: "The timber fire grows from small to large and louder."
-        sequence: [{ p: fireRoar, dur: 4, cracks: 11, crackLen: 1.5, crackLevel: 2.4, flaring: true }]
-      - name: "2 · Explosive"
-        description: "Bursts up hard: from almost nothing to a huge fire, cracks going off everywhere."
-        sequence: [{ p: fireRoar, dur: 4, cracks: 18, crackLen: 1.5, crackLevel: 2.4, intensity: 0.1, toIntensity: 3, surgeDepth: 1.8, flaring: true }]
-      - name: "3 · Opening up"
-        description: "Grows and brightens at the same time, flames licking higher as it catches."
-        sequence: [{ p: fireRoar, dur: 4, cracks: 11, crackLen: 1.5, crackLevel: 2.4, rumble: 260, toRumble: 900, lap: 0.8, flaring: true }]
+      - name: "1 · Stacking up"
+        description: "Starts as roar and a few cracks; body joins, then tongues, then the sizzle. Cracks multiply."
+        sequence: [{ p: fire, dur: 4.5, layers: { roar: 1, body: { level: 0.9, in: 0.25 }, tongues: { level: 0.9, in: 0.5 }, hiss: { level: 0.8, in: 0.72 }, cracks: { rate: 4, toRate: 22, len: 1.2, toLen: 1.8 } } }]
+      - name: "2 · Catching"
+        description: "A few cracks alone, then every layer catches within a second or two."
+        sequence: [{ p: fire, dur: 4, layers: { roar: { level: 1, in: 0.15 }, body: { level: 1, in: 0.25 }, tongues: { level: 1, in: 0.35 }, hiss: { level: 0.8, in: 0.45 }, cracks: { rate: 6, toRate: 25, len: 1, toLen: 1.8 } } }]
+      - name: "3 · Roaring up"
+        description: "The deep layers build first, then the tongues burst in late."
+        sequence: [{ p: fire, dur: 4.5, layers: { roar: 1, body: { level: 1, in: 0.2 }, tongues: { level: 1.2, in: 0.65, fade: 0.3 }, hiss: { level: 0.6, in: 0.7, fade: 0.3 }, cracks: { rate: 6, toRate: 18, len: 1.5 } } }]
   - mode: Dying
     meaning: "Weak / fading / hurt"
     options:
-      - name: "1 · Fading"
-        description: "The timber fire shrinks and quietens."
-        sequence: [{ p: fireRoar, dur: 3.5, cracks: 11, crackLen: 1.5, crackLevel: 2.4, dying: true }]
+      - name: "1 · Layers dropping"
+        description: "Starts full; the tongues go first, then the body, then the roar. A few cracks remain."
+        sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, out: 0.7 }, body: { level: 0.9, out: 0.42 }, tongues: { level: 0.8, out: 0.15 }, cracks: { rate: 14, toRate: 2, len: 1.5, toLen: 0.7 } } }]
       - name: "2 · Embers"
-        description: "Sinks dark and dull; only a few last cracks in the embers."
-        sequence: [{ p: fireRoar, dur: 3.5, cracks: 6, crackLen: 1.5, crackLevel: 2.4, rumble: 420, toRumble: 120, dying: true }]
-      - name: "3 · Sputtering"
-        description: "Gasps and sputters, swelling back a few times before it goes out."
-        sequence: [{ p: fireRoar, dur: 3.5, cracks: 11, crackLen: 1.5, crackLevel: 2.4, surgeRate: 2.5, surgeDepth: 2, dying: true }]
+        description: "The fire collapses early, then only tiny ember ticks and a faint sizzle."
+        sequence: [{ p: fire, dur: 4.5, layers: { roar: { level: 1, out: 0.45 }, body: { level: 0.8, out: 0.25 }, tongues: { level: 0.6, out: 0.1 }, hiss: { level: 0.4, in: 0.3 }, cracks: { rate: 10, toRate: 3, len: 1.4, toLen: 0.4 } } }]
   - mode: Sparse
     meaning: "Spark / small / few / young"
     options:
-      - name: "1 · Small fire"
-        description: "The same fire, much smaller and quieter."
-        sequence: [{ p: fireRoar, dur: 2.5, cracks: 11, crackLen: 1.5, crackLevel: 2.4, intensity: 0.3, level: 0.6 }]
-      - name: "2 · Lone cracks"
-        description: "Almost no roar, just a few distinct snaps in the quiet."
-        sequence: [{ p: fireRoar, dur: 2.5, cracks: 5, crackLen: 1.2, crackLevel: 3, roar: 0.12, intensity: 0.6, level: 0.5 }]
-      - name: "3 · Kindling"
-        description: "A young fire catching: quick small ticks and a faint sizzle."
-        sequence: [{ p: fireRoar, dur: 2.5, cracks: 16, crackLen: 0.6, crackLevel: 2, hiss: 0.6, intensity: 0.4, level: 0.6 }]
+      - name: "1 · Lone cracks"
+        description: "No roar at all, just a few distinct cracks."
+        sequence: [{ p: fire, dur: 2.5, layers: { cracks: { rate: 4, len: 1.3 } } }]
+      - name: "2 · Kindling"
+        description: "Quick small ticks and a faint sizzle: a young fire catching."
+        sequence: [{ p: fire, dur: 2.5, layers: { hiss: 0.6, cracks: { rate: 14, len: 0.6 } } }]
+      - name: "3 · Small flame"
+        description: "A thin licking flame with a few cracks, no deep roar."
+        sequence: [{ p: fire, dur: 2.5, layers: { tongues: 0.5, hiss: 0.3, cracks: { rate: 4, len: 1 } } }]
 
 # How the players learn the noise. A "sound" is one base sound or one of its variants (24 in all).
 # Words are never learned on their own: a word is understood once all of its parts are learned.
