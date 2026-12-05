@@ -311,7 +311,9 @@ const SOUNDS = {
     // C · Bonfire roar: deep "brown" noise (a random walk, so it rumbles rather than hisses)
     // with slow surges and a flicker, plus a scattering of sharp cracks on top.
     // Tunable (defaults = the original roar):
-    //   rumble 380      cutoff of the roar in Hz: lower = deeper and darker
+    //   rumble 380      cutoff of the roar in Hz: lower = deeper and darker; toRumble ramps it
+    //                   (rising = the fire opens up, falling = it sinks into embers)
+    //   roar 1          loudness of the roar itself (low = mostly cracks)
     //   surgeRate 0.8   how often the roar swells (per second); surgeDepth 1 how much
     //   flickRate 7     the faster flicker on top
     //   cracks 4        cracks per second at full size; crackLen 1 (longer = bigger, duller);
@@ -343,7 +345,10 @@ const SOUNDS = {
         const surge = wander(rnd, sr, p.surgeRate ?? 0.8);
         const flick = wander(rnd, sr, p.flickRate ?? 7);
         const flutter = wander(rnd, sr, 13);
-        const aLp = onePole(p.rumble ?? 380, sr);
+        const rumble0 = p.rumble ?? 380;
+        const rumble1 = p.toRumble ?? rumble0;
+        const roarLevel = p.roar ?? 1;
+        let aLp = onePole(rumble0, sr);
         const aLapLo = onePole(300, sr);
         const aLapHi = onePole(1400, sr);
         const aHiss = onePole(3500, sr);
@@ -353,12 +358,13 @@ const SOUNDS = {
             const inten = Math.max(I(y), 0.02);
             const w = rnd() * 2 - 1;
             brown = (brown + w * 0.05) * 0.995;
+            if (rumble1 !== rumble0 && i % 64 === 0) aLp = onePole(rumble0 * Math.pow(rumble1 / rumble0, y), sr);
             lp += aLp * (brown - lp);
             const c = crack[i] - prev; // differencing makes the cracks bright and sharp
             prev = crack[i];
             const s = surge();
             const fl = flick();
-            let v = lp * 6 * (0.35 + surgeDepth * s) * (0.6 + 0.6 * fl) * Math.pow(inten, 0.8) + c * crackLevel * inten;
+            let v = lp * 6 * roarLevel * (0.35 + surgeDepth * s) * (0.6 + 0.6 * fl) * Math.pow(inten, 0.8) + c * crackLevel * inten;
             if (lapLevel) {
                 lapHi += aLapHi * (w - lapHi);
                 lapLo += aLapLo * (lapHi - lapLo);
@@ -922,15 +928,20 @@ function render(d) {
     const categories = d.categories || [...new Set(words.map(w => w.category))];
 
     document.getElementById('noise-intro').innerHTML = formatDescription(d.description || '');
-    const fire = d.fire_candidates || [];
+    const fire = d.fire_modes || [];
     document.getElementById('fire-pick-section').hidden = !fire.length;
-    document.getElementById('fire-pick').innerHTML = fire.map((c, i) => `
+    document.getElementById('fire-pick').innerHTML = fire.map((m, i) => `
         <article class="base-card fire-card">
-            <span class="base-root">${escapeHtml(c.name)}</span>
-            <p class="base-desc">${escapeHtml(c.description || '')}</p>
-            <div class="fire-buttons">${['steady', 'flaring', 'dying'].filter(m => c[m]).map(m =>
-                `<button class="line-play" data-fire="${i}" data-mode="${m}">▶ ${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}
+            <div class="base-head">
+                <span class="base-root">${escapeHtml(m.mode)}</span>
+                <span class="base-count">${escapeHtml(m.meaning || '')}</span>
             </div>
+            <ul class="fire-options">${(m.options || []).map((o, j) => `
+                <li class="fire-option">
+                    <button class="line-play" data-fire="${i}" data-option="${j}">▶ ${escapeHtml(o.name)}</button>
+                    <span class="line-meaning">${escapeHtml(o.description || '')}</span>
+                </li>`).join('')}
+            </ul>
         </article>`).join('');
     document.getElementById('noise-base').innerHTML = baseSounds.map(renderBaseCard).join('');
     document.getElementById('noise-words').innerHTML = renderDictionary(categories, words, basics);
@@ -973,8 +984,8 @@ function wireEvents() {
         }
         const fire = e.target.closest('[data-fire]');
         if (fire) {
-            const c = (data.fire_candidates || [])[Number(fire.dataset.fire)];
-            if (c) toggleSound(fire, [{ sequence: c[fire.dataset.mode] }]);
+            const o = (data.fire_modes || [])[Number(fire.dataset.fire)]?.options?.[Number(fire.dataset.option)];
+            if (o) toggleSound(fire, [{ sequence: o.sequence }]);
             return;
         }
         const chip = e.target.closest('[data-word]');

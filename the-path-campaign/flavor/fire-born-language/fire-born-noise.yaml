@@ -11,45 +11,57 @@ description: |
 
   See fire-born-noise-guide.md in this folder for how to make new words and how the synthesis works.
 
-# TEMPORARY: variants of the Bonfire roar for the Life root's fire sound, shown at the top of the Noise page.
-# Once one is chosen it replaces the Flame Crackle and this section is removed.
-fire_candidates:
-  - id: roar
-    name: C · Bonfire roar (your pick)
-    description: "The original: a deep, surging rumble with sharp cracks scattered on top."
-    steady: [{ p: fireRoar, dur: 3 }]
-    flaring: [{ p: fireRoar, dur: 4, flaring: true }]
-    dying: [{ p: fireRoar, dur: 3.5, dying: true }]
-  - id: pyre
-    name: C1 · Great pyre
-    description: "Deeper, darker and slower. A temple-sized brazier: a huge breathing roar, few cracks."
-    steady: [{ p: fireRoar, dur: 3, rumble: 220, surgeRate: 0.4, flickRate: 4, cracks: 2, crackLen: 1.6 }]
-    flaring: [{ p: fireRoar, dur: 4, flaring: true, rumble: 220, surgeRate: 0.4, flickRate: 4, cracks: 2, crackLen: 1.6 }]
-    dying: [{ p: fireRoar, dur: 3.5, dying: true, rumble: 220, surgeRate: 0.4, flickRate: 4, cracks: 2, crackLen: 1.6 }]
-  - id: brazier
-    name: C2 · Roaring brazier
-    description: "Brighter, with flames licking: a fluttering mid-range layer on top of the roar."
-    steady: [{ p: fireRoar, dur: 3, rumble: 520, lap: 1, cracks: 4 }]
-    flaring: [{ p: fireRoar, dur: 4, flaring: true, rumble: 520, lap: 1, cracks: 4 }]
-    dying: [{ p: fireRoar, dur: 3.5, dying: true, rumble: 520, lap: 1, cracks: 4 }]
-  - id: timber
-    name: C3 · Burning timber
-    description: "The same roar with far more cracking: bigger, louder snaps of wood giving way."
-    steady: [{ p: fireRoar, dur: 3, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
-    flaring: [{ p: fireRoar, dur: 4, flaring: true, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
-    dying: [{ p: fireRoar, dur: 3.5, dying: true, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
-  - id: close
-    name: C4 · Up close
-    description: "As if standing right beside it: roar plus a sizzling top layer and more small cracks."
-    steady: [{ p: fireRoar, dur: 3, hiss: 1, cracks: 7, crackLevel: 1.8 }]
-    flaring: [{ p: fireRoar, dur: 4, flaring: true, hiss: 1, cracks: 7, crackLevel: 1.8 }]
-    dying: [{ p: fireRoar, dur: 3.5, dying: true, hiss: 1, cracks: 7, crackLevel: 1.8 }]
-  - id: gusting
-    name: C5 · Gusting
-    description: "Wind-fed: the roar swells hard and often, like a bellows working the fire."
-    steady: [{ p: fireRoar, dur: 3, surgeRate: 1.7, surgeDepth: 1.8, flickRate: 10, lap: 0.5 }]
-    flaring: [{ p: fireRoar, dur: 4, flaring: true, surgeRate: 1.7, surgeDepth: 1.8, flickRate: 10, lap: 0.5 }]
-    dying: [{ p: fireRoar, dur: 3.5, dying: true, surgeRate: 1.7, surgeDepth: 1.8, flickRate: 10, lap: 0.5 }]
+# TEMPORARY: options for each mode of the Life root's fire, all built on the Burning timber
+# roar. Pick one per mode; the picks replace the Flame Crackle and this section is removed.
+fire_modes:
+  - mode: Steady
+    meaning: "We / the Fire Born / alive"
+    options:
+      - name: "1 · Timber"
+        description: "Burning timber exactly as you picked it."
+        sequence: [{ p: fireRoar, dur: 3, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
+      - name: "2 · Calmer"
+        description: "Fewer cracks and slower swells. A fire that is simply there, at rest."
+        sequence: [{ p: fireRoar, dur: 3, cracks: 7, crackLen: 1.5, crackLevel: 2.4, surgeRate: 0.5 }]
+      - name: "3 · Living"
+        description: "Timber with flames licking on top: more movement, more alive."
+        sequence: [{ p: fireRoar, dur: 3, cracks: 11, crackLen: 1.5, crackLevel: 2.4, lap: 0.6 }]
+  - mode: Flaring
+    meaning: "Strong / burning bright"
+    options:
+      - name: "1 · Rising"
+        description: "The timber fire grows from small to large and louder."
+        sequence: [{ p: fireRoar, dur: 4, cracks: 11, crackLen: 1.5, crackLevel: 2.4, flaring: true }]
+      - name: "2 · Explosive"
+        description: "Bursts up hard: from almost nothing to a huge fire, cracks going off everywhere."
+        sequence: [{ p: fireRoar, dur: 4, cracks: 18, crackLen: 1.5, crackLevel: 2.4, intensity: 0.1, toIntensity: 3, surgeDepth: 1.8, flaring: true }]
+      - name: "3 · Opening up"
+        description: "Grows and brightens at the same time, flames licking higher as it catches."
+        sequence: [{ p: fireRoar, dur: 4, cracks: 11, crackLen: 1.5, crackLevel: 2.4, rumble: 260, toRumble: 900, lap: 0.8, flaring: true }]
+  - mode: Dying
+    meaning: "Weak / fading / hurt"
+    options:
+      - name: "1 · Fading"
+        description: "The timber fire shrinks and quietens."
+        sequence: [{ p: fireRoar, dur: 3.5, cracks: 11, crackLen: 1.5, crackLevel: 2.4, dying: true }]
+      - name: "2 · Embers"
+        description: "Sinks dark and dull; only a few last cracks in the embers."
+        sequence: [{ p: fireRoar, dur: 3.5, cracks: 6, crackLen: 1.5, crackLevel: 2.4, rumble: 420, toRumble: 120, dying: true }]
+      - name: "3 · Sputtering"
+        description: "Gasps and sputters, swelling back a few times before it goes out."
+        sequence: [{ p: fireRoar, dur: 3.5, cracks: 11, crackLen: 1.5, crackLevel: 2.4, surgeRate: 2.5, surgeDepth: 2, dying: true }]
+  - mode: Sparse
+    meaning: "Spark / small / few / young"
+    options:
+      - name: "1 · Small fire"
+        description: "The same fire, much smaller and quieter."
+        sequence: [{ p: fireRoar, dur: 2.5, cracks: 11, crackLen: 1.5, crackLevel: 2.4, intensity: 0.3, level: 0.6 }]
+      - name: "2 · Lone cracks"
+        description: "Almost no roar, just a few distinct snaps in the quiet."
+        sequence: [{ p: fireRoar, dur: 2.5, cracks: 5, crackLen: 1.2, crackLevel: 3, roar: 0.12, intensity: 0.6, level: 0.5 }]
+      - name: "3 · Kindling"
+        description: "A young fire catching: quick small ticks and a faint sizzle."
+        sequence: [{ p: fireRoar, dur: 2.5, cracks: 16, crackLen: 0.6, crackLevel: 2, hiss: 0.6, intensity: 0.4, level: 0.6 }]
 
 # How the players learn the noise. A "sound" is one base sound or one of its variants (24 in all).
 # Words are never learned on their own: a word is understood once all of its parts are learned.

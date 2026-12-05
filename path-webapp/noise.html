@@ -107,8 +107,10 @@
         .learn-box input { accent-color: var(--success-green); cursor: pointer; width: 1rem; height: 1rem; margin: 0; }
 
         /* ── Fire candidates (temporary) ───────────────────────── */
-        .fire-card .base-root { font-size: 1rem; }
-        .fire-buttons { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .fire-options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+        .fire-option { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.5rem; align-items: start; }
+        .fire-option .line-play { text-align: left; font-size: 0.78rem; padding: 0.2rem 0.45rem; }
+        @media (max-width: 520px) { .fire-option { grid-template-columns: 1fr; gap: 0.15rem; } }
 
         /* ── Dictionary ────────────────────────────────────────── */
         .dict-group + .dict-group { margin-top: 0.9rem; }
@@ -256,8 +258,8 @@
                 <div id="noise-intro" class="noise-intro"></div>
 
                 <section class="noise-section" id="fire-pick-section" hidden>
-                    <h2>Fire Sound — pick one <span class="wip-tag">TEMPORARY</span></h2>
-                    <p class="section-hint">Five ways to synthesize the Life root's fire. Each is heard steady, flaring and dying, all at the same loudness. Pick the one that sounds most like fire; it replaces the Flame Crackle.</p>
+                    <h2>Fire Modes — pick one per mode <span class="wip-tag">TEMPORARY</span></h2>
+                    <p class="section-hint">Three options for each way the Life root's fire can be said, all built on Burning timber. Pick one per mode; together they replace the Flame Crackle.</p>
                     <div id="fire-pick" class="base-grid"></div>
                 </section>
 
