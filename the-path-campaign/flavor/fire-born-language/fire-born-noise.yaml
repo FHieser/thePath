@@ -11,39 +11,45 @@ description: |
 
   See fire-born-noise-guide.md in this folder for how to make new words and how the synthesis works.
 
-# TEMPORARY: candidates for the Life root's fire sound, shown at the top of the Noise page.
+# TEMPORARY: variants of the Bonfire roar for the Life root's fire sound, shown at the top of the Noise page.
 # Once one is chosen it replaces the Flame Crackle and this section is removed.
 fire_candidates:
-  - id: current
-    name: A · Ringing crackles (current)
-    description: Pops that each ring at their own pitch, over a quiet flickering rumble.
-    steady: [{ p: crackle, dur: 3, density: 20 }]
-    flaring: [{ p: crackle, dur: 4, density: 3, toDensity: 90, gain: 0.4, toGain: 1.8, size: 0.6, toSize: 2.4, body: 0.1, toBody: 1.2 }]
-    dying: [{ p: crackle, dur: 3.5, density: 35, tone: 9000, dying: true }]
-  - id: torch
-    name: B · Torch
-    description: A flame tearing in the wind. Noise that flutters fast and surges slowly, over a low rumble.
-    steady: [{ p: fireTorch, dur: 3 }]
-    flaring: [{ p: fireTorch, dur: 4, flaring: true }]
-    dying: [{ p: fireTorch, dur: 3.5, dying: true }]
   - id: roar
-    name: C · Bonfire roar
-    description: A deep, surging rumble with sharp cracks scattered on top. A big fire.
+    name: C · Bonfire roar (your pick)
+    description: "The original: a deep, surging rumble with sharp cracks scattered on top."
     steady: [{ p: fireRoar, dur: 3 }]
     flaring: [{ p: fireRoar, dur: 4, flaring: true }]
     dying: [{ p: fireRoar, dur: 3.5, dying: true }]
-  - id: sizzle
-    name: D · Sizzle
-    description: Hundreds of tiny grains of noise, like sap boiling out of wood, with a soft body and the odd pop.
-    steady: [{ p: fireSizzle, dur: 3 }]
-    flaring: [{ p: fireSizzle, dur: 4, flaring: true }]
-    dying: [{ p: fireSizzle, dur: 3.5, dying: true }]
-  - id: log
-    name: E · Log fire
-    description: Sharp snaps that come in clusters, as a log spits and rests, over a soft flickering bed.
-    steady: [{ p: fireLog, dur: 3 }]
-    flaring: [{ p: fireLog, dur: 4, flaring: true }]
-    dying: [{ p: fireLog, dur: 3.5, dying: true }]
+  - id: pyre
+    name: C1 · Great pyre
+    description: "Deeper, darker and slower. A temple-sized brazier: a huge breathing roar, few cracks."
+    steady: [{ p: fireRoar, dur: 3, rumble: 220, surgeRate: 0.4, flickRate: 4, cracks: 2, crackLen: 1.6 }]
+    flaring: [{ p: fireRoar, dur: 4, flaring: true, rumble: 220, surgeRate: 0.4, flickRate: 4, cracks: 2, crackLen: 1.6 }]
+    dying: [{ p: fireRoar, dur: 3.5, dying: true, rumble: 220, surgeRate: 0.4, flickRate: 4, cracks: 2, crackLen: 1.6 }]
+  - id: brazier
+    name: C2 · Roaring brazier
+    description: "Brighter, with flames licking: a fluttering mid-range layer on top of the roar."
+    steady: [{ p: fireRoar, dur: 3, rumble: 520, lap: 1, cracks: 4 }]
+    flaring: [{ p: fireRoar, dur: 4, flaring: true, rumble: 520, lap: 1, cracks: 4 }]
+    dying: [{ p: fireRoar, dur: 3.5, dying: true, rumble: 520, lap: 1, cracks: 4 }]
+  - id: timber
+    name: C3 · Burning timber
+    description: "The same roar with far more cracking: bigger, louder snaps of wood giving way."
+    steady: [{ p: fireRoar, dur: 3, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
+    flaring: [{ p: fireRoar, dur: 4, flaring: true, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
+    dying: [{ p: fireRoar, dur: 3.5, dying: true, cracks: 11, crackLen: 1.5, crackLevel: 2.4 }]
+  - id: close
+    name: C4 · Up close
+    description: "As if standing right beside it: roar plus a sizzling top layer and more small cracks."
+    steady: [{ p: fireRoar, dur: 3, hiss: 1, cracks: 7, crackLevel: 1.8 }]
+    flaring: [{ p: fireRoar, dur: 4, flaring: true, hiss: 1, cracks: 7, crackLevel: 1.8 }]
+    dying: [{ p: fireRoar, dur: 3.5, dying: true, hiss: 1, cracks: 7, crackLevel: 1.8 }]
+  - id: gusting
+    name: C5 · Gusting
+    description: "Wind-fed: the roar swells hard and often, like a bellows working the fire."
+    steady: [{ p: fireRoar, dur: 3, surgeRate: 1.7, surgeDepth: 1.8, flickRate: 10, lap: 0.5 }]
+    flaring: [{ p: fireRoar, dur: 4, flaring: true, surgeRate: 1.7, surgeDepth: 1.8, flickRate: 10, lap: 0.5 }]
+    dying: [{ p: fireRoar, dur: 3.5, dying: true, surgeRate: 1.7, surgeDepth: 1.8, flickRate: 10, lap: 0.5 }]
 
 # How the players learn the noise. A "sound" is one base sound or one of its variants (24 in all).
 # Words are never learned on their own: a word is understood once all of its parts are learned.
