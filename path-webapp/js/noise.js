@@ -126,6 +126,59 @@ function bufferSource(ctx, buf, t) {
     return src;
 }
 
+// ─── Fire helpers (for the fire candidates) ──────────────────────────────────
+
+// Intensity and loudness curves shared by the fire candidates.
+function fireCurves(p) {
+    const dying = !!p.dying;
+    const flaring = !!p.flaring;
+    const i0 = p.intensity ?? (flaring ? 0.15 : 1);
+    const i1 = p.toIntensity ?? (flaring ? 2 : dying ? 0.08 : i0);
+    const g0 = p.gain ?? 1;
+    const g1 = p.toGain ?? (dying ? g0 * 0.3 : flaring ? g0 * 1.6 : g0);
+    return { I: y => i0 + (i1 - i0) * y, G: y => g0 + (g1 - g0) * y };
+}
+
+// A random value between 0 and 1 that wanders smoothly, changing course about `rate` times
+// a second. Call it once per sample.
+function wander(rnd, sr, rate) {
+    const hold = Math.max(1, Math.floor(sr / rate));
+    const k = 1 - Math.exp(-2 * Math.PI * rate / sr);
+    let v = rnd();
+    let target = v;
+    let count = 0;
+    return () => {
+        if (--count <= 0) { target = rnd(); count = hold; }
+        v += (target - v) * k;
+        return v;
+    };
+}
+
+// Coefficient of a simple one-pole lowpass at frequency f.
+const onePole = (f, sr) => 1 - Math.exp(-2 * Math.PI * f / sr);
+
+function fireBuffer(ctx, dur) {
+    const sr = ctx.sampleRate;
+    const n = Math.ceil(dur * sr);
+    const buf = ctx.createBuffer(1, n, sr);
+    return { buf, d: buf.getChannelData(0), n, sr };
+}
+
+// Brings every candidate to the same loudness (so they compare fairly), softly limits the
+// peaks, and plays it.
+function playFire(ctx, dest, t, buf, d, dur, p) {
+    let sum = 0;
+    for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
+    const rms = Math.sqrt(sum / d.length) || 1e-9;
+    const scale = 0.16 * (p.level ?? 1) / rms;
+    for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i] * scale);
+    bufferSource(ctx, buf, t)
+        .connect(filter(ctx, 'highpass', 40))
+        .connect(envelope(ctx, t, { attack: 0.08, hold: Math.max(0, dur - 0.33), release: 0.25, peak: 0.7 }))
+        .connect(dest);
+    return dur;
+}
+
 // ─── The six base sounds ─────────────────────────────────────────────────────
 // Each takes (ctx, dest, startTime, params, rnd, pitchJitter) and returns how long it "occupies"
 // in the sequence. Params come straight from the YAML; anything left out uses its default.
@@ -224,6 +277,144 @@ const SOUNDS = {
             .connect(envelope(ctx, t, { attack: 0.08, hold: Math.max(0, dur - 0.3), release: 0.22, peak: 0.6 }))
             .connect(dest);
         return dur;
+    },
+
+    // ── Fire candidates (temporary) ── four other ways to make fire, to compare with `crackle`.
+    // Each takes dur, gain → toGain, intensity → toIntensity (how big the fire is) and the
+    // shortcuts `flaring: true` / `dying: true`.
+
+    // B · Torch: a band of noise whose loudness flutters fast and surges slowly, like a flame
+    // tearing in the wind, over a low rumble. The band gets brighter as the fire grows.
+    fireTorch(ctx, dest, t, p, rnd) {
+        const dur = p.dur ?? 3;
+        const { I, G } = fireCurves(p);
+        const { buf, d, n, sr } = fireBuffer(ctx, dur);
+        const flutter = wander(rnd, sr, 14);
+        const surge = wander(rnd, sr, 1.3);
+        const aHp = onePole(220, sr);
+        const aRum = onePole(110, sr);
+        let lp = 0, hp = 0, rum = 0;
+        for (let i = 0; i < n; i++) {
+            const y = i / n;
+            const inten = Math.max(I(y), 0.02);
+            const w = rnd() * 2 - 1;
+            lp += onePole(500 + 900 * Math.min(inten, 2.5), sr) * (w - lp);
+            hp += aHp * (lp - hp);
+            rum += aRum * (w - rum);
+            const f = flutter();
+            const s = surge();
+            d[i] = G(y) * ((lp - hp) * (0.25 + 1.5 * f * f) * (0.5 + 0.7 * s) * Math.sqrt(inten) + rum * 3 * s * inten);
+        }
+        return playFire(ctx, dest, t, buf, d, dur, p);
+    },
+
+    // C · Bonfire roar: deep "brown" noise (a random walk, so it rumbles rather than hisses)
+    // with slow surges and a flicker, plus a scattering of sharp cracks on top.
+    fireRoar(ctx, dest, t, p, rnd) {
+        const dur = p.dur ?? 3;
+        const { I, G } = fireCurves(p);
+        const { buf, d, n, sr } = fireBuffer(ctx, dur);
+        const crack = new Float32Array(n);
+        let time = 0;
+        while (true) {
+            time += -Math.log(1 - rnd()) / Math.max(4 * I(time / dur), 0.3);
+            if (time >= dur) break;
+            const pos = Math.floor(time * sr);
+            const len = 20 + Math.floor(rnd() * 60);
+            const amp = 0.3 + 0.7 * rnd();
+            for (let k = 0; k < len && pos + k < n; k++) crack[pos + k] += amp * (rnd() * 2 - 1) * Math.exp(-k / (len * 0.25));
+        }
+        const surge = wander(rnd, sr, 0.8);
+        const flick = wander(rnd, sr, 7);
+        const aLp = onePole(380, sr);
+        let brown = 0, lp = 0, prev = 0;
+        for (let i = 0; i < n; i++) {
+            const y = i / n;
+            const inten = Math.max(I(y), 0.02);
+            brown = (brown + (rnd() * 2 - 1) * 0.05) * 0.995;
+            lp += aLp * (brown - lp);
+            const c = crack[i] - prev; // differencing makes the cracks bright and sharp
+            prev = crack[i];
+            d[i] = G(y) * (lp * 6 * (0.35 + surge()) * (0.6 + 0.6 * flick()) * Math.pow(inten, 0.8) + c * 1.5 * inten);
+        }
+        return playFire(ctx, dest, t, buf, d, dur, p);
+    },
+
+    // D · Sizzle: granular synthesis. Hundreds of tiny grains of noise (1-6 ms) per second,
+    // brightened, give the frying hiss of sap boiling out of wood; occasional bigger pops and a
+    // soft low body underneath.
+    fireSizzle(ctx, dest, t, p, rnd) {
+        const dur = p.dur ?? 3;
+        const { I, G } = fireCurves(p);
+        const { buf, d, n, sr } = fireBuffer(ctx, dur);
+        let time = 0;
+        while (true) {
+            time += -Math.log(1 - rnd()) / Math.max(260 * I(time / dur), 5);
+            if (time >= dur) break;
+            const y = time / dur;
+            const pos = Math.floor(time * sr);
+            const pop = rnd() < 0.02;
+            const len = Math.floor(sr * (pop ? 0.003 + rnd() * 0.005 : 0.001 + rnd() * 0.005));
+            const amp = (pop ? 3 : rnd() * rnd()) * G(y);
+            for (let k = 0; k < len && pos + k < n; k++) {
+                d[pos + k] += amp * (rnd() * 2 - 1) * Math.sin(Math.PI * k / len);
+            }
+        }
+        for (let i = n - 1; i > 0; i--) d[i] -= d[i - 1]; // brighten: first difference
+        const aBody = onePole(300, sr);
+        const flick = wander(rnd, sr, 5);
+        let body = 0;
+        for (let i = 0; i < n; i++) {
+            const y = i / n;
+            body += aBody * ((rnd() * 2 - 1) - body);
+            d[i] += body * 4 * flick() * Math.max(I(y), 0.02) * G(y);
+        }
+        return playFire(ctx, dest, t, buf, d, dur, p);
+    },
+
+    // E · Log fire: crackles come in clusters (a log spits several snaps at once, then rests).
+    // Each snap is a single sharp spike with a tiny noisy tail; sometimes a bigger, duller crack.
+    // A soft flickering bed sits underneath.
+    fireLog(ctx, dest, t, p, rnd) {
+        const dur = p.dur ?? 3;
+        const { I, G } = fireCurves(p);
+        const { buf, d, n, sr } = fireBuffer(ctx, dur);
+        const aBed = onePole(700, sr);
+        const flick = wander(rnd, sr, 5);
+        let bed = 0;
+        for (let i = 0; i < n; i++) {
+            const y = i / n;
+            bed += aBed * ((rnd() * 2 - 1) - bed);
+            d[i] = bed * 0.6 * (0.3 + flick()) * Math.max(I(y), 0.05) * G(y);
+        }
+        let time = 0;
+        while (true) {
+            time += -Math.log(1 - rnd()) / Math.max(1.2 * I(time / dur) + 0.3, 0.3);
+            if (time >= dur) break;
+            const y = time / dur;
+            const inten = Math.max(I(y), 0.05);
+            const count = 2 + Math.floor(rnd() * 10 * Math.min(inten, 1.5));
+            let at = time;
+            for (let c = 0; c < count && at < dur; c++) {
+                const pos = Math.floor(at * sr);
+                const amp = (0.3 + 0.7 * rnd()) * G(y);
+                if (rnd() < 0.15) {
+                    // a bigger, duller crack: a longer burst, smoothed
+                    const len = 150 + Math.floor(rnd() * 250);
+                    let s = 0;
+                    for (let k = 0; k < len && pos + k < n; k++) {
+                        s += 0.3 * ((rnd() * 2 - 1) - s);
+                        d[pos + k] += amp * 2.5 * s * Math.exp(-k / (len * 0.3));
+                    }
+                } else {
+                    d[pos] += amp * (rnd() < 0.5 ? -1 : 1);
+                    const len = 10 + Math.floor(rnd() * 60);
+                    for (let k = 1; k < len && pos + k < n; k++) d[pos + k] += amp * 0.5 * (rnd() * 2 - 1) * Math.exp(-k / (len * 0.3));
+                }
+                at += 0.004 + rnd() * 0.05;
+            }
+        }
+        return playFire(ctx, dest, t, buf, d, dur, p);
     },
 
     // Mist. Bright, sharp noise, like steam venting; the filter can sweep (pitch → toPitch).
@@ -697,6 +888,16 @@ function render(d) {
     const categories = d.categories || [...new Set(words.map(w => w.category))];
 
     document.getElementById('noise-intro').innerHTML = formatDescription(d.description || '');
+    const fire = d.fire_candidates || [];
+    document.getElementById('fire-pick-section').hidden = !fire.length;
+    document.getElementById('fire-pick').innerHTML = fire.map((c, i) => `
+        <article class="base-card fire-card">
+            <span class="base-root">${escapeHtml(c.name)}</span>
+            <p class="base-desc">${escapeHtml(c.description || '')}</p>
+            <div class="fire-buttons">${['steady', 'flaring', 'dying'].filter(m => c[m]).map(m =>
+                `<button class="line-play" data-fire="${i}" data-mode="${m}">▶ ${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}
+            </div>
+        </article>`).join('');
     document.getElementById('noise-base').innerHTML = baseSounds.map(renderBaseCard).join('');
     document.getElementById('noise-words').innerHTML = renderDictionary(categories, words, basics);
     document.getElementById('learn-rules').innerHTML = renderLearningRules(d.learning);
@@ -734,6 +935,12 @@ function wireEvents() {
         if (part) {
             const p = partsByKey[part.dataset.part];
             if (p) toggleSound(part, [{ sequence: p.sequence }]);
+            return;
+        }
+        const fire = e.target.closest('[data-fire]');
+        if (fire) {
+            const c = (data.fire_candidates || [])[Number(fire.dataset.fire)];
+            if (c) toggleSound(fire, [{ sequence: c[fire.dataset.mode] }]);
             return;
         }
         const chip = e.target.closest('[data-word]');

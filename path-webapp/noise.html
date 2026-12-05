@@ -106,6 +106,10 @@
         .learn-box { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; font-size: 0.75rem; }
         .learn-box input { accent-color: var(--success-green); cursor: pointer; width: 1rem; height: 1rem; margin: 0; }
 
+        /* ── Fire candidates (temporary) ───────────────────────── */
+        .fire-card .base-root { font-size: 1rem; }
+        .fire-buttons { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
         /* ── Dictionary ────────────────────────────────────────── */
         .dict-group + .dict-group { margin-top: 0.9rem; }
         .dict-group h3 { font-size: 0.75rem; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 0.35rem; }
@@ -250,6 +254,12 @@
         <div class="noise-layout">
             <main>
                 <div id="noise-intro" class="noise-intro"></div>
+
+                <section class="noise-section" id="fire-pick-section" hidden>
+                    <h2>Fire Sound — pick one <span class="wip-tag">TEMPORARY</span></h2>
+                    <p class="section-hint">Five ways to synthesize the Life root's fire. Each is heard steady, flaring and dying, all at the same loudness. Pick the one that sounds most like fire; it replaces the Flame Crackle.</p>
+                    <div id="fire-pick" class="base-grid"></div>
+                </section>
 
                 <section class="noise-section">
                     <h2>Base Sounds <span class="wip-tag">WIP</span></h2>
