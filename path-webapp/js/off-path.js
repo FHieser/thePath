@@ -54,8 +54,8 @@ async function loadLocations() {
   }
 }
 
-// If opened as off-path.html?path=<path-library id>, the draw pool is limited to
-// that path's grid locations; cells the path flags as Stable are marked Stable.
+// If opened as off-path.html?path=<path-library id>, the full draw pool stays, and
+// that path's grid locations are marked Path; cells it flags as Stable are marked Stable.
 async function applyPathFromUrl() {
   const pathId = new URLSearchParams(window.location.search).get("path");
   if (!pathId) return;
@@ -78,9 +78,13 @@ async function applyPathFromUrl() {
       if (mods.some((m) => String(m).toLowerCase() === "stable")) stableIds.add(normalise(locId));
     });
 
-    // Restrict the draw pool to this path's locations (Vanishing Mist stays in).
-    availableLocations = availableLocations.filter((loc) => pathIds.has(loc.id) || loc.id === "vanishing-mist");
+    // Keep the full draw pool; mark this path's locations as Path (and Stable where flagged).
+    let markedCount = 0;
     availableLocations.forEach((loc) => {
+      if (pathIds.has(loc.id)) {
+        loc.isPath = true;
+        markedCount++;
+      }
       if (stableIds.has(loc.id)) loc.isStable = true;
     });
 
@@ -88,7 +92,7 @@ async function applyPathFromUrl() {
     if (missing.length) console.warn("Path locations not found in the off-path pool:", missing);
 
     if (banner) {
-      banner.innerHTML = `Path loaded: <a href="path.html?id=${encodeURIComponent(pathId)}">${escapeHtml(path.name || pathId)}</a> — drawing only from its ${availableLocations.filter((l) => l.id !== "vanishing-mist").length} locations · <a href="off-path.html">use all locations</a>`;
+      banner.innerHTML = `Path loaded: <a href="path.html?id=${encodeURIComponent(pathId)}">${escapeHtml(path.name || pathId)}</a> — its ${markedCount} locations are marked as Path · <a href="off-path.html">clear marks</a>`;
       banner.style.display = "block";
     }
   } catch (e) {
