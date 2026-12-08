@@ -625,9 +625,8 @@ function logSpoken(ids) {
     // Saying the same thing again just counts up, so repeats don't flood the log.
     if (last && last.ids.join('|') === ids.join('|')) {
         last.times = (last.times || 1) + 1;
-        last.at = Date.now();
     } else {
-        spokenLog.unshift({ ids, at: Date.now(), times: 1 });
+        spokenLog.unshift({ ids, times: 1 });
         spokenLog.length = Math.min(spokenLog.length, LOG_MAX);
     }
     saveLog();
@@ -839,15 +838,13 @@ function renderLog() {
     const rows = spokenLog.map((entry, i) => {
         const ids = entry.ids.filter(id => wordsById[id]);
         if (!ids.length) return '';
-        const time = new Date(entry.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         const words = ids.map(id => {
             const w = wordsById[id];
             return `<span class="log-word${isMarker(id) ? ' marker' : ''}${statusClass(w)}" data-tip="${escapeAttr(id)}">${escapeHtml(w.word)}</span>`;
         }).join('<span class="log-dot">·</span>');
         return `
             <li class="log-entry">
-                <span class="log-time">${time}${entry.times > 1 ? ` <span class="log-times">×${entry.times}</span>` : ''}</span>
-                <span class="log-words">${words}</span>
+                <span class="log-words">${words}${entry.times > 1 ? ` <span class="log-times">×${entry.times}</span>` : ''}</span>
                 <span class="log-actions">
                     <button class="line-play" data-log-play="${i}" title="Play again">▶</button>
                     <button class="line-play" data-log-load="${i}" title="Put it back in the phrase">↺</button>
@@ -972,20 +969,6 @@ function render(d) {
     document.getElementById('noise-words').innerHTML = renderDictionary(categories, words, basics);
     document.getElementById('learn-rules').innerHTML = renderLearningRules(d.learning);
 
-    const rootRows = (d.roots || []).map(r => `
-        <tr><td><span class="root-chip">${escapeHtml(r.root)}</span></td><td>${escapeHtml(r.sound)}</td><td>${escapeHtml(r.meaning)}</td></tr>`);
-    const shapeRows = (d.shapes || []).map(s => `
-        <tr><td><span class="root-chip shape">${escapeHtml(s.shape)}</span></td><td>${escapeHtml(s.how)}</td><td>${escapeHtml(s.meaning)}</td></tr>`);
-    document.getElementById('noise-roots').innerHTML =
-        '<tr><th colspan="3">Roots — one per base sound</th></tr>' + rootRows.join('') +
-        '<tr><th colspan="3">Shapes — how a root is said</th></tr>' + shapeRows.join('');
-
-    document.getElementById('noise-sounds').innerHTML = (d.sounds || []).map(s => `
-        <div class="sound-row">
-            <button class="sound-play" data-sound="${escapeAttr(s.id)}" title="Play with defaults">▶ ${escapeHtml(s.id)}</button>
-            <div><p>${escapeHtml(s.description)}</p><p class="sound-params">${escapeHtml(s.params || '')}</p></div>
-        </div>`).join('');
-
     updateLearning();
 }
 
@@ -1068,10 +1051,7 @@ function wireEvents() {
         if (remove) {
             phrase.splice(Number(remove.dataset.remove), 1);
             renderPhrase();
-            return;
         }
-        const sound = e.target.closest('[data-sound]');
-        if (sound) toggleSound(sound, [{ sequence: [{ p: sound.dataset.sound }] }]);
     });
 
     document.addEventListener('change', e => {

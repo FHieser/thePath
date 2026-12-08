@@ -139,7 +139,7 @@ The rule lives under `learning` in the YAML, and the Noise page shows it in its 
   - Both together: "Attack · Past · ?" is "Did they attack?"
 - **Hover** over any word, whether in the dictionary, the phrase or the log, to see the sounds it is made of. Each sound is ticked if the players know it.
 - While you build a phrase, its words **light up in the dictionary** (with ×2 if a word is used twice).
-- The **Spoken** log in the side panel records everything you play, newest first, along with how much of it the players could understand. ▶ says an entry again, and ↺ puts it back in the phrase. The log is stored in this browser.
+- The **Spoken** log at the end of the page records everything you play, newest first, along with how much of it the players could understand. ▶ says an entry again, and ↺ puts it back in the phrase. The log is stored in this browser.
 - The Fire Born talk through their flame as well. Describe the brazier brightening toward allies and dimming toward threats while the sound plays. Together, the sound and the flame are all the players get.
 - When players start guessing roots correctly, let them. Their sense of slowly understanding is the payoff.
 
