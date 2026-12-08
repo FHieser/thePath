@@ -534,8 +534,9 @@ function playWords(words, { onWord, onEnd } = {}) {
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 const phrase = [];
-const QUESTION_ID = '?question';
-let questionWord = null;
+// Markers ("Past", "?") from the YAML. Their ids are prefixed so they can't clash with words.
+let markers = [];
+const isMarker = id => id.startsWith('marker:');
 let data = {};
 let wordsById = {};
 let baseSounds = [];
@@ -593,6 +594,46 @@ const isUnderstood = word => {
     return total > 0 && known === total;
 };
 
+// ' understood' / ' partial' / '' — the class a word button gets for how much the players know.
+function statusClass(word) {
+    const { known, total } = learnedCount(word);
+    if (total > 0 && known === total) return ' understood';
+    return known > 0 ? ' partial' : '';
+}
+
+// ─── Spoken log ──────────────────────────────────────────────────────────────
+// Everything played to the players, newest first, so the GM can look back at what was said
+// (and whether the players could have understood it). Kept in this browser like the learning.
+
+const LOG_KEY = 'thePath.fireBornNoise.spokenLog';
+const LOG_MAX = 40;
+let spokenLog = [];
+
+function loadLog() {
+    try { spokenLog = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch { spokenLog = []; }
+    if (!Array.isArray(spokenLog)) spokenLog = [];
+}
+
+function saveLog() {
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(spokenLog)); } catch { /* this visit only */ }
+}
+
+function logSpoken(ids) {
+    ids = ids.filter(id => wordsById[id]);
+    if (!ids.length) return;
+    const last = spokenLog[0];
+    // Saying the same thing again just counts up, so repeats don't flood the log.
+    if (last && last.ids.join('|') === ids.join('|')) {
+        last.times = (last.times || 1) + 1;
+        last.at = Date.now();
+    } else {
+        spokenLog.unshift({ ids, at: Date.now(), times: 1 });
+        spokenLog.length = Math.min(spokenLog.length, LOG_MAX);
+    }
+    saveLog();
+    renderLog();
+}
+
 // ─── Rendering ───────────────────────────────────────────────────────────────
 
 function learnBox(key, withLabel) {
@@ -649,12 +690,13 @@ function buildBasicWords() {
 }
 
 // A word button: ▶ plays it, the name opens its details, + adds it to the phrase.
+// Hovering shows its breakdown (data-tip), so the buttons carry aria-labels, not titles.
 function renderChip(w) {
     const id = escapeAttr(w.id);
-    return `<span class="word-chip" data-chip="${id}">` +
-        `<button class="chip-play" data-play="${id}" title="Play">▶</button>` +
-        `<button class="chip-name" data-word="${id}" title="Show details">${escapeHtml(w.word)}</button>` +
-        `<button class="chip-add" data-add="${id}" title="Add to phrase">+</button>` +
+    return `<span class="word-chip" data-chip="${id}" data-tip="${id}">` +
+        `<button class="chip-play" data-play="${id}" aria-label="Play">▶</button>` +
+        `<button class="chip-name" data-word="${id}" aria-label="Show details">${escapeHtml(w.word)}</button>` +
+        `<button class="chip-add" data-add="${id}" aria-label="Add to phrase">+</button>` +
         `</span>`;
 }
 
@@ -669,12 +711,12 @@ function renderDictionary(categories, words, basics) {
             <h3>${BASICS} <span class="dict-sub">— the base meanings, what makes the Fire Born the Fire Born</span></h3>
             ${basicRows}
         </section>`;
-    const questionGroup = questionWord ? `
+    const markerGroup = markers.length ? `
         <section class="dict-group">
-            <h3>Question <span class="dict-sub">— put it at the end of a phrase to ask</span></h3>
-            <div class="chip-row">${renderChip(questionWord)}</div>
+            <h3>Markers <span class="dict-sub">— they go at the end of a phrase: Past tells of what happened, ? asks</span></h3>
+            <div class="chip-row">${markers.map(renderChip).join('')}</div>
         </section>` : '';
-    return basicsGroup + questionGroup + categories.filter(cat => cat !== BASICS).map(cat => {
+    return basicsGroup + markerGroup + categories.filter(cat => cat !== BASICS).map(cat => {
         const inCat = words.filter(w => w.category === cat);
         if (!inCat.length) return '';
         return `
@@ -733,18 +775,132 @@ function renderLearningRules(l) {
     return `${l.how ? `<p class="learn-how">${escapeHtml(l.how)}</p>` : ''}<table class="roll-table">${rows}</table>`;
 }
 
-const phraseWord = id => (id === QUESTION_ID ? questionWord : wordsById[id]);
+// ─── Phrase ──────────────────────────────────────────────────────────────────
+// Words come first, then the markers in their YAML order ("Attack · Past · ?").
+
+function trailingMarkersStart() {
+    let i = phrase.length;
+    while (i > 0 && isMarker(phrase[i - 1])) i--;
+    return i;
+}
+
+// A marker needs a word to mark, and each marker counts once.
+function canAddMarker(id) {
+    const start = trailingMarkersStart();
+    return start > 0 && !phrase.slice(start).includes(id);
+}
+
+function addToPhrase(id) {
+    const word = wordsById[id];
+    if (!word) return false;
+    const start = trailingMarkersStart();
+    if (!isMarker(id)) {
+        phrase.splice(start, 0, id);
+    } else {
+        if (!canAddMarker(id)) return false;
+        let at = start;
+        while (at < phrase.length && wordsById[phrase[at]].order < word.order) at++;
+        phrase.splice(at, 0, id);
+    }
+    renderPhrase();
+    return true;
+}
 
 function renderPhrase() {
     const bar = document.getElementById('phrase-words');
     bar.innerHTML = phrase.length
-        ? phrase.map((id, i) => `<button class="phrase-chip${id === QUESTION_ID ? ' question' : ''}" data-remove="${i}" title="Remove">${escapeHtml(phraseWord(id).word)} ×</button>`).join('')
-        : '<span class="phrase-empty">Select a word and press "+ Add to phrase"</span>';
+        ? phrase.map((id, i) => {
+            const w = wordsById[id];
+            return `<button class="phrase-chip${isMarker(id) ? ' marker' : ''}${statusClass(w)}" data-remove="${i}" data-tip="${escapeAttr(id)}" aria-label="Remove">${escapeHtml(w.word)} ×</button>`;
+        }).join('')
+        : '<span class="phrase-empty">Press + on a word to add it here</span>';
     document.getElementById('phrase-play').disabled = !phrase.length;
     document.getElementById('phrase-clear').disabled = !phrase.length;
-    // A question needs something to ask about, and one "?" at the end is enough.
-    document.getElementById('phrase-question').disabled =
-        !questionWord || !phrase.length || phrase[phrase.length - 1] === QUESTION_ID;
+    document.querySelectorAll('[data-marker]').forEach(btn => { btn.disabled = !canAddMarker(btn.dataset.marker); });
+    markPhraseInDictionary();
+}
+
+// The words of the phrase light up in the dictionary below (with ×2 when used twice).
+function markPhraseInDictionary() {
+    const counts = {};
+    phrase.forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+    document.querySelectorAll('#noise-words .word-chip[data-chip]').forEach(chip => {
+        const n = counts[chip.dataset.chip] || 0;
+        chip.classList.toggle('in-phrase', n > 0);
+        const name = chip.querySelector('.chip-name');
+        if (n > 1) name.dataset.times = `×${n}`;
+        else delete name.dataset.times;
+    });
+}
+
+function renderLog() {
+    const el = document.getElementById('spoken-log');
+    if (!el) return;
+    const rows = spokenLog.map((entry, i) => {
+        const ids = entry.ids.filter(id => wordsById[id]);
+        if (!ids.length) return '';
+        const time = new Date(entry.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const words = ids.map(id => {
+            const w = wordsById[id];
+            return `<span class="log-word${isMarker(id) ? ' marker' : ''}${statusClass(w)}" data-tip="${escapeAttr(id)}">${escapeHtml(w.word)}</span>`;
+        }).join('<span class="log-dot">·</span>');
+        return `
+            <li class="log-entry">
+                <span class="log-time">${time}${entry.times > 1 ? ` <span class="log-times">×${entry.times}</span>` : ''}</span>
+                <span class="log-words">${words}</span>
+                <span class="log-actions">
+                    <button class="line-play" data-log-play="${i}" title="Play again">▶</button>
+                    <button class="line-play" data-log-load="${i}" title="Put it back in the phrase">↺</button>
+                </span>
+            </li>`;
+    }).join('');
+    el.innerHTML = rows || '<li class="log-empty">Nothing said yet. Every word and phrase you play shows up here.</li>';
+    document.getElementById('log-clear').disabled = !spokenLog.length;
+}
+
+// ─── Hover breakdown ─────────────────────────────────────────────────────────
+// Hovering any word (dictionary, phrase, log) shows the sounds it is made of and which of
+// them the players know.
+
+let tipFor = null;
+
+function tipHtml(word) {
+    const parts = wordParts(word);
+    const { known, total } = learnedCount(word);
+    const all = total > 0 && known === total;
+    const rows = parts.map(p => {
+        const k = learned.has(p.key);
+        return `<li class="${k ? 'known' : ''}"><span class="tip-mark">${k ? '✓' : '○'}</span>` +
+            `<span><strong>${escapeHtml(p.root)}</strong>${p.label === 'Steady' ? '' : ` · ${escapeHtml(p.label)}`}` +
+            ` <span class="tip-meaning">${escapeHtml(p.meaning || '')}</span></span></li>`;
+    }).join('');
+    return `<div class="tip-word">${escapeHtml(word.word)}</div>
+        <ul class="tip-parts">${rows}</ul>
+        <div class="tip-status${all ? ' complete' : ''}">${all
+            ? '✓ The players understand this'
+            : `Players know ${known} of ${total} sound${total === 1 ? '' : 's'}`}</div>`;
+}
+
+function showTip(el) {
+    const word = wordsById[el.dataset.tip];
+    const tip = document.getElementById('word-tip');
+    if (!word || !tip) return hideTip();
+    tipFor = el;
+    tip.innerHTML = tipHtml(word);
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const t = tip.getBoundingClientRect();
+    let top = r.bottom + 6;
+    if (top + t.height > window.innerHeight - 8) top = Math.max(8, r.top - t.height - 6);
+    const left = Math.min(Math.max(8, r.left), window.innerWidth - t.width - 8);
+    tip.style.top = `${top}px`;
+    tip.style.left = `${left}px`;
+}
+
+function hideTip() {
+    tipFor = null;
+    const tip = document.getElementById('word-tip');
+    if (tip) tip.hidden = true;
 }
 
 function setPlaying(el) {
@@ -788,6 +944,9 @@ function updateLearning() {
     document.getElementById('learn-summary').textContent =
         `Players know ${knownSounds} of ${partKeys.length} sounds · understand ${understood} of ${Object.keys(wordsById).length} words`;
     renderDetail();
+    renderPhrase();
+    renderLog();
+    if (tipFor) showTip(tipFor);
 }
 
 function render(d) {
@@ -798,10 +957,12 @@ function render(d) {
     buildParts();
     const basics = buildBasicWords();
     wordsById = Object.fromEntries([...basics, ...words].map(w => [w.id, w]));
-    // The question "?": its own group in the dictionary, and the phrase bar's "?" button.
-    questionWord = d.question ? { id: QUESTION_ID, category: 'Question', ...d.question } : null;
-    if (questionWord) wordsById[QUESTION_ID] = questionWord;
-    words.forEach(w => (w.parts || []).forEach(k => {
+    // Markers: their own group in the dictionary, and a button each in the phrase bar.
+    markers = (d.markers || []).map((m, order) => ({ category: 'Marker', ...m, id: `marker:${m.id}`, order }));
+    markers.forEach(m => { wordsById[m.id] = m; });
+    document.getElementById('phrase-markers').innerHTML = markers.map(m =>
+        `<button class="noise-btn marker-btn" data-marker="${escapeAttr(m.id)}" title="${escapeAttr(m.note || '')}" disabled>${escapeHtml(m.button || m.word)}</button>`).join('');
+    [...words, ...markers].forEach(w => (w.parts || []).forEach(k => {
         if (!partsByKey[k]) console.warn(`Word "${w.id}" names unknown sound "${k}"`);
     }));
     const categories = d.categories || [...new Set(words.map(w => w.category))];
@@ -825,17 +986,27 @@ function render(d) {
             <div><p>${escapeHtml(s.description)}</p><p class="sound-params">${escapeHtml(s.params || '')}</p></div>
         </div>`).join('');
 
-    renderPhrase();
     updateLearning();
 }
 
 // ─── Events ──────────────────────────────────────────────────────────────────
 
-// Plays `sequence`, highlighting `el`; pressing the same element again stops it.
+// Plays `words`, highlighting `el`; pressing the same element again stops it.
+// Returns true when it started playing (so the caller can log it).
 function toggleSound(el, words) {
-    if (el.classList.contains('playing')) { stopAll(); setPlaying(null); return; }
+    if (el.classList.contains('playing')) { stopAll(); setPlaying(null); return false; }
     setPlaying(el);
     playWords(words, { onEnd: () => setPlaying(null) });
+    return true;
+}
+
+// Plays a run of words, lighting up each one in `chips()` as it is spoken.
+function speak(ids, chips) {
+    playWords(ids.map(id => wordsById[id]), {
+        onWord: i => setPlaying(chips()[i]),
+        onEnd: () => setPlaying(null),
+    });
+    logSpoken(ids);
 }
 
 function wireEvents() {
@@ -843,7 +1014,8 @@ function wireEvents() {
         const part = e.target.closest('[data-part]');
         if (part) {
             const p = partsByKey[part.dataset.part];
-            if (p) toggleSound(part, [{ sequence: p.sequence }]);
+            // A single sound is logged as its Basics word.
+            if (p && toggleSound(part, [{ sequence: p.sequence }])) logSpoken([`sound:${p.key}`]);
             return;
         }
         const chip = e.target.closest('[data-word]');
@@ -854,15 +1026,37 @@ function wireEvents() {
         }
         const play = e.target.closest('[data-play]');
         if (play) {
-            toggleSound(play.closest('.word-chip') || play, [wordsById[play.dataset.play]]);
+            const id = play.dataset.play;
+            if (toggleSound(play.closest('.word-chip') || play, [wordsById[id]])) logSpoken([id]);
             return;
         }
         const add = e.target.closest('[data-add]');
         if (add) {
-            phrase.push(add.dataset.add);
-            renderPhrase();
-            add.classList.add('added');
-            setTimeout(() => add.classList.remove('added'), 500);
+            if (addToPhrase(add.dataset.add)) {
+                add.classList.add('added');
+                setTimeout(() => add.classList.remove('added'), 500);
+            }
+            return;
+        }
+        const marker = e.target.closest('[data-marker]');
+        if (marker) {
+            addToPhrase(marker.dataset.marker);
+            return;
+        }
+        const logPlay = e.target.closest('[data-log-play]');
+        if (logPlay) {
+            const entry = spokenLog[Number(logPlay.dataset.logPlay)];
+            if (entry) speak(entry.ids.filter(id => wordsById[id]), () => document.querySelectorAll('#spoken-log .log-entry:first-child .log-word'));
+            return;
+        }
+        const logLoad = e.target.closest('[data-log-load]');
+        if (logLoad) {
+            const entry = spokenLog[Number(logLoad.dataset.logLoad)];
+            if (entry) {
+                phrase.length = 0;
+                phrase.push(...entry.ids.filter(id => wordsById[id]));
+                renderPhrase();
+            }
             return;
         }
         if (e.target.closest('[data-close]')) {
@@ -906,16 +1100,26 @@ function wireEvents() {
         updateLearning();
     });
 
-    document.getElementById('phrase-play').addEventListener('click', () => {
-        const chips = () => document.querySelectorAll('.phrase-chip');
-        playWords(phrase.map(phraseWord), {
-            onWord: i => setPlaying(chips()[i]),
-            onEnd: () => setPlaying(null),
-        });
+    // Hover breakdown. Leaving a word hides it; anything that re-renders the word under the
+    // pointer (removing it from the phrase, ticking a sound) refreshes or hides it.
+    document.addEventListener('mouseover', e => {
+        const el = e.target.closest('[data-tip]');
+        if (!el) { if (tipFor) hideTip(); return; }
+        if (el !== tipFor) showTip(el);
     });
-    document.getElementById('phrase-question').addEventListener('click', () => {
-        phrase.push(QUESTION_ID);
-        renderPhrase();
+    document.addEventListener('click', () => {
+        if (tipFor && !tipFor.isConnected) hideTip();
+    });
+    window.addEventListener('scroll', () => { if (tipFor) hideTip(); }, { passive: true, capture: true });
+
+    document.getElementById('phrase-play').addEventListener('click', () => {
+        speak([...phrase], () => document.querySelectorAll('.phrase-chip'));
+    });
+    document.getElementById('log-clear').addEventListener('click', () => {
+        if (!spokenLog.length || !confirm('Clear the log of everything said?')) return;
+        spokenLog = [];
+        saveLog();
+        renderLog();
     });
     document.getElementById('phrase-clear').addEventListener('click', () => {
         phrase.length = 0;
@@ -939,6 +1143,7 @@ function wireEvents() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     loadLearning();
+    loadLog();
     wireEvents();
     try {
         const response = await fetch(NOISE_URL);

@@ -133,7 +133,13 @@ The rule lives under `learning` in the YAML, and the Noise page shows it in its 
 ### Using it in play
 
 - Use the **phrase bar** for conversation: queue words with **+**, then press **Speak**. "Marauders · Here · Hide" is a whole message.
-- Press **?** in the phrase bar (or use the **?** in the dictionary) to end a phrase as a question: "Relic · ?" is "Is that a relic?". It is a short rising Prayer: for the Fire Born, asking is a kind of prayer. It lives under `question` in the YAML.
+- **Markers** go at the end of a phrase and change what the whole phrase means. Each one has a button in the phrase bar and a chip in the dictionary's Markers group. They live under `markers` in the YAML. However you add them, they always come after the words, in YAML order, and each marker can be used once:
+  - **Past** is a short Going hover, "gone". "Attack · Past" is "They attacked". For the Fire Born, time moves away from them.
+  - **?** is a short rising Prayer. "Relic · ?" is "Is that a relic?" For the Fire Born, asking is a kind of prayer.
+  - Both together: "Attack · Past · ?" is "Did they attack?"
+- **Hover** over any word, whether in the dictionary, the phrase or the log, to see the sounds it is made of. Each sound is ticked if the players know it.
+- While you build a phrase, its words **light up in the dictionary** (with ×2 if a word is used twice).
+- The **Spoken** log in the side panel records everything you play, newest first, along with how much of it the players could understand. ▶ says an entry again, and ↺ puts it back in the phrase. The log is stored in this browser.
 - The Fire Born talk through their flame as well. Describe the brazier brightening toward allies and dimming toward threats while the sound plays. Together, the sound and the flame are all the players get.
 - When players start guessing roots correctly, let them. Their sense of slowly understanding is the payoff.
 
