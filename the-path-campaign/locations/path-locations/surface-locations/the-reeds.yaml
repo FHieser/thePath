@@ -86,7 +86,7 @@ features:
 
       Items that aid mushroom circle navigation negate this effect.
 
-      GM note: The blood stone is the great rune Fehu, and the blood in its grooves belongs to the tribe the Ancestor slaughtered on it. Once per day it gives 1 charge to a rune stone laid in its grooves, regardless of that rune's charge condition. See items/rune-stones.yaml (Big Runes — Sacrifice) and lore/factions/factionless/npcs/the-ancestor.yaml.
+      GM note: The blood stone is the great rune Fehu, and the blood in its grooves belongs to the tribe the Ancestor slaughtered on it. Once per day it gives 1 charge to a blood rune stone laid in its grooves, regardless of that rune's charge condition. See items/blood-rune-stones.yaml (Big Runes — Sacrifice) and lore/factions/factionless/npcs/the-ancestor.yaml.
     questions: |
       What does the symbol feel like to a player who traces it with a finger? Does anything happen when someone other than Croa presses blood into the grooves?
 

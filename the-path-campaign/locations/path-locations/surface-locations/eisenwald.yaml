@@ -8,7 +8,7 @@ soundtracks:
   - name: Eisenwald
     url: https://www.youtube.com/watch?v=VRs3Rrr4NZQ
 description: |
-  A primeval forest turned to iron around an open temple at its center. A meteor shower falls without end in its colourless sky. One rune stone still sits in the temple's standing stones. The Ironteeth hunt anything that bleeds among the trees.
+  A primeval forest turned to iron around an open temple at its center. A meteor shower falls without end in its colourless sky. One blood rune stone still sits in the temple's standing stones. The Ironteeth hunt anything that bleeds among the trees.
 tagline: In the forest of iron, a ritual happened long ago. Eyes follow you through the razor-sharp leaves.
 impulses: |
   Cut everyone who passes through, hunt whatever bleeds, hold open the way to godhood
@@ -38,13 +38,13 @@ features:
     description: |
       At the center of the forest the trees give way to a temple. It was built of stone, and it has turned to iron like everything else. It has no walls and no roof, just a wide, open floor of rough slabs. A heptagram is cut into the floor, with a raised platform at its center.
 
-      A tall standing stone rises at each of the seven points. Three of them form a triangle, and on these the runes are carved straight into the stone: **Godhood (Ansuz)** at the top, **Sacrifice (Fehu)** to the left, **Humanity (Mannaz)** to the right. Each of the other four has a slot for a rune stone. Three of the slots are empty. The fourth holds the **Inheritance rune stone (Othala)**.
+      A tall standing stone rises at each of the seven points. Three of them form a triangle, and on these the runes are carved straight into the stone: **Godhood (Ansuz)** at the top, **Sacrifice (Fehu)** to the left, **Humanity (Mannaz)** to the right. Each of the other four has a slot for a blood rune stone. Three of the slots are empty. The fourth holds the **Inheritance blood rune stone (Othala)**.
 
       Above the temple the sky stands still, all but the meteor shower. The stars fall without end and never stop.
 
       **Endless Stars:** The sky above the altar is always open. A player at the altar can make Wandering Stars readings without the once-per-rest limit: up to **3 readings** each per Path. Each reading after the third costs Stress, 1 more than the last: the 4th costs **1 Stress**, the 5th **2 Stress**, and so on.
 
-      **The Last Rune:** The Inheritance rune stone holds **2 charges**. It can be lifted from its slot. Doing so raises the Awakening counter (see Awakening).
+      **The Last Rune:** The Inheritance blood rune stone holds **2 charges**. It can be lifted from its slot. Doing so raises the Awakening counter (see Awakening).
     questions: |
       Who pried the six runes from their slots, and why did they leave Inheritance behind?
 
@@ -53,7 +53,7 @@ features:
     description: |
       The ascension ritual makes a minor god. It needs the power of seven runes, enclosed in the seven standing stones of the Iron Altar.
 
-      The four slotted stones must each hold a rune stone with all **7 charges**. One of them must be **Fate (Perthro)**. The other three can be any rune. A stone with fewer charges does not count, and the ritual cannot begin until all four slots are filled.
+      The four slotted stones must each hold a blood rune stone with all **7 charges**. One of them must be **Fate (Perthro)**. The other three can be any rune. A stone with fewer charges does not count, and the ritual cannot begin until all four slots are filled.
 
       The three carved stones need to be charged differently. Each needs something in the ritual to stand for it:
 
@@ -63,7 +63,7 @@ features:
 
       **The ritual.** When the four slotted stones are full and all three big runes are represented, the ritual begins. This triggers the **Apotheosis** event (TBD), which decides how it ends: what the one who ascends becomes, and what happens to the land around the altar.
 
-      Afterwards, each slotted rune stone has **2 charges** left and can be taken out again.
+      Afterwards, each slotted blood rune stone has **2 charges** left and can be taken out again.
     questions: |
       What was the Ancestor's domain, that his ascension turned a forest to iron?
 
@@ -74,7 +74,7 @@ features:
 
       - any creature marks a Hit Point in the forest or at the altar: **+1** per Hit Point
       - something else disturbs the forest (combat, breaking iron, loud noise): **+1**
-      - a PC interacts with the altar (lifts or sets a rune stone, begins the ritual): **+4**
+      - a PC interacts with the altar (lifts or sets a blood rune stone, begins the ritual): **+4**
       - the GM spends 1 Fear: **+1**
 
       While the Ironshade is following the party, each of these increases the counter by **1 more**.
