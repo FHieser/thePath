@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <link rel="icon" href="favicon.png" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rune Stones - The Path</title>
+    <title>Blood Rune Stones - The Path</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Runic&display=swap">
@@ -197,7 +197,7 @@
             <nav class="breadcrumb">
                 <a href="items.html">← Back to Items</a>
             </nav>
-            <h1>Rune Stones</h1>
+            <h1>Blood Rune Stones</h1>
             <p class="subtitle">Small runes carved in blood — charged, carried, and spent</p>
             <a href="items.html" class="btn btn-primary" style="display:inline-block;margin-top:0.75rem;text-decoration:none;">🎒 Item Catalogue →</a>
         </header>
@@ -235,7 +235,7 @@
 
         try {
             const [res, runeRes] = await Promise.all([
-                fetch('../the-path-campaign/items/rune-stones.yaml'),
+                fetch('../the-path-campaign/items/blood-rune-stones.yaml'),
                 fetch('../the-path-campaign/flavor/runes.yaml')
             ]);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -257,10 +257,29 @@
                 html += `<div class="rune-intro">${formatDescription(data.introduction)}</div>`;
             }
 
+            if (data.creation || data.charging) {
+                tocHtml += `<div class="toc-group">Rules</div>`;
+            }
+
+            // Creation — making small blood rune stones at a blood forge
+            if (data.creation) {
+                const cr = data.creation;
+                tocHtml += `<a href="#creation" class="toc-entry">Creation</a>`;
+                html += `<h2 id="creation">Creation</h2>`;
+                html += `<div class="rune-card"><div class="rune-body">${formatDescription(cr.description)}</div></div>`;
+                for (const forge of cr.forges || []) {
+                    html += `<div class="charge-stats">
+                        <span class="charge-stat"><strong>${escapeHtml(forge.name)}</strong>${escapeHtml(forge.location || '')}</span>
+                        <span class="charge-stat"><strong>Materials</strong>${escapeHtml(forge.materials)}</span>
+                        <span class="charge-stat"><strong>Blood</strong>${escapeHtml(forge.blood)}</span>
+                    </div>`;
+                }
+            }
+
             // Charging — shared by every small rune
             if (data.charging) {
                 const c = data.charging;
-                tocHtml += `<div class="toc-group">Rules</div><a href="#charging" class="toc-entry">Charging</a>`;
+                tocHtml += `<a href="#charging" class="toc-entry">Charging</a>`;
                 html += `<h2 id="charging">Charging</h2>`;
                 html += `<div class="charge-stats">
                     <span class="charge-stat"><strong>Cost</strong>${escapeHtml(c.costPerCharge)} per charge</span>

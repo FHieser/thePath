@@ -7,56 +7,263 @@
     <title>All Locations - The Path</title>
     <link rel="stylesheet" href="css/styles.css">
     <style>
-        .filter-controls {
-            margin: 1rem 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
+        /* ---- Search & filter bar ---- */
+        .filter-bar {
+            margin: 0.5rem 0 1rem 0;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 0.15rem solid var(--border-color);
+            border-radius: 0.2rem;
         }
 
-        .filter-group {
+        .filter-bar button {
+            font: inherit;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        .filter-bar button:focus-visible,
+        .filter-bar input:focus-visible {
+            outline: 0.15rem solid var(--accent-amber);
+            outline-offset: 0.1rem;
+        }
+
+        .filter-search-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .filter-search-row input[type="search"] {
+            flex: 1;
+            min-width: 0;
+            padding: 0.5rem 0.75rem;
+            font: inherit;
+            color: var(--text-light);
+            background: rgba(0, 0, 0, 0.3);
+            border: 0.1rem solid var(--border-color);
+            border-radius: 0.2rem;
+        }
+
+        .filter-search-row input[type="search"]::placeholder {
+            color: var(--text-light);
+            opacity: 0.45;
+        }
+
+        .result-count {
+            font-size: 0.8rem;
+            opacity: 0.75;
+            white-space: nowrap;
+        }
+
+        .filter-toggle {
+            display: none;
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+            background: var(--primary-blue);
+            border: none;
+            border-radius: 0.2rem;
+        }
+
+        /* Two columns: row label | its controls */
+        .filter-panel {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 0.5rem 1rem;
+            align-items: center;
+            margin-top: 0.75rem;
+        }
+
+        .filter-panel:empty {
+            display: none;
+        }
+
+        .filter-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-amber);
+        }
+
+        .filter-options {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4rem;
-            padding-right: 0.8rem;
-            margin-right: 0.4rem;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        /* Single-choice control (Stability, Layer, Tier) */
+        .segmented {
+            display: inline-flex;
+            border: 0.1rem solid var(--border-color);
+            border-radius: 0.2rem;
+            overflow: hidden;
+        }
+
+        .segmented button {
+            padding: 0.25rem 0.7rem;
+            font-size: 0.8rem;
+            background: transparent;
+            border: none;
             border-right: 0.1rem solid var(--border-color);
         }
 
-        .filter-group:last-child {
+        .segmented button:last-child {
             border-right: none;
         }
 
-        .filter-tag {
-            padding: 0.3rem 0.6rem;
-            border-radius: 0.2rem;
-            font-size: 0.8rem;
+        .segmented button:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .segmented button.active {
+            background: var(--primary-blue);
             font-weight: 700;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.15s;
-            border: 0.15rem solid transparent;
-            user-select: none;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-light);
-            opacity: 0.6;
         }
 
-        .filter-tag:hover {
-            opacity: 0.85;
+        .chip-sep {
+            align-self: stretch;
+            width: 0.1rem;
+            margin: 0 0.25rem;
+            background: var(--border-color);
         }
 
-        .filter-tag.include {
-            background: rgba(74, 107, 82, 0.6);
+        /* Require / exclude chip (Alignment, Tarot, Modifiers, Cave Mouth …) */
+        .filter-chip {
+            padding: 0.2rem 0.65rem;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.1rem solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .filter-chip:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* inline-block keeps the exclude line-through off the icon */
+        .filter-chip::before {
+            display: inline-block;
+            margin-right: 0.3rem;
+            font-weight: 700;
+        }
+
+        .filter-chip.include {
+            background: rgba(74, 107, 82, 0.65);
             border-color: var(--success-green);
+        }
+
+        .filter-chip.include::before {
+            content: '✓';
+        }
+
+        .filter-chip.exclude {
+            background: rgba(196, 69, 54, 0.45);
+            border-color: var(--danger-red);
+            text-decoration: line-through;
+        }
+
+        .filter-chip.exclude::before {
+            content: '✕';
+        }
+
+        .filter-legend {
+            grid-column: 1 / -1;
+            font-size: 0.72rem;
+            font-style: italic;
+            opacity: 0.55;
+        }
+
+        .legend-include { color: #8fc49a; font-style: normal; font-weight: 700; }
+        .legend-exclude { color: #e07a6c; font-style: normal; font-weight: 700; }
+
+        /* Summary of what's active, each one removable */
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.75rem;
+            padding-top: 0.6rem;
+            border-top: 0.1rem solid rgba(17, 68, 102, 0.6);
+        }
+
+        .active-filters:empty {
+            display: none;
+        }
+
+        .active-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.15rem 0.35rem 0.15rem 0.6rem;
+            font-size: 0.75rem;
+            background: rgba(212, 165, 116, 0.15);
+            border: 0.1rem solid rgba(212, 165, 116, 0.5);
+            border-radius: 1rem;
+        }
+
+        .active-chip span {
+            font-size: 0.95rem;
+            line-height: 1;
+            opacity: 0.7;
+        }
+
+        .active-chip:hover span {
             opacity: 1;
         }
 
-        .filter-tag.exclude {
-            background: rgba(196, 69, 54, 0.5);
-            border-color: #c44536;
-            opacity: 1;
-            text-decoration: line-through;
+        .link-button {
+            padding: 0;
+            font: inherit;
+            font-size: 0.75rem;
+            color: var(--accent-amber) !important;
+            background: none;
+            border: none;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .clear-all {
+            margin-left: auto;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 700px) {
+            .filter-search-row {
+                flex-wrap: wrap;
+            }
+
+            .filter-search-row input[type="search"] {
+                flex-basis: 100%;
+            }
+
+            .filter-toggle {
+                display: inline-block;
+                margin-left: auto;
+            }
+
+            /* Rows fold behind the toggle; labels sit above their controls */
+            .filter-panel {
+                display: none;
+                grid-template-columns: 1fr;
+                gap: 0.3rem;
+            }
+
+            .filter-panel.open {
+                display: grid;
+            }
+
+            .filter-label {
+                margin-top: 0.4rem;
+            }
         }
 
         .locations-grid {
@@ -161,6 +368,14 @@
             font-weight: 600;
         }
 
+        .data-status {
+            font-size: 0.75rem;
+            font-style: italic;
+            opacity: 0.6;
+            margin: 0.5rem 0 0 0;
+            min-height: 1em; /* reserve the line so the filters don't jump */
+        }
+
         .section-divider {
             margin: 2rem 0 1rem 0;
             padding-bottom: 0.5rem;
@@ -187,8 +402,16 @@
         </header>
 
         <main>
-            <section class="filter-controls" id="filter-tags">
-                <!-- Modifier filter tags populated dynamically -->
+            <p class="data-status" id="data-status" aria-live="polite"></p>
+            <section class="filter-bar" aria-label="Search and filter locations">
+                <div class="filter-search-row">
+                    <input type="search" id="location-search" placeholder="Search names, descriptions, modifiers, cards…" autocomplete="off" aria-label="Search locations">
+                    <span class="result-count" id="result-count" aria-live="polite"></span>
+                    <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filters</button>
+                </div>
+                <!-- Rows (Stability, Layer, Alignment, Tarot, Tier, Modifiers) rendered by locations.js -->
+                <div class="filter-panel" id="filter-panel"></div>
+                <div class="active-filters" id="active-filters"></div>
             </section>
 
             <div id="locations-container">

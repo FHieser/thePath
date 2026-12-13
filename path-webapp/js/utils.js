@@ -217,11 +217,41 @@ document.addEventListener('click', async event => {
   }, 1200);
 });
 
-/** Inline links for a `soundtracks: [{ name, url }]` field; opens in a new tab, plus a copy button. */
+/**
+ * Turn a single-video YouTube link into one that plays on repeat. A watch page
+ * ignores `loop`, so this points at the embed player instead, which loops a
+ * single video only when `playlist` names that same video. Links to playlists
+ * (`list=`), YouTube Music and anything else come back unchanged: those keep
+ * their own play order.
+ */
+function loopingYouTubeUrl(url) {
+  let parsed;
+  try { parsed = new URL(url); } catch (error) { return url; }
+  const host = parsed.hostname.replace(/^www\.|^m\./, '');
+  let videoId = null;
+  if (host === 'youtube.com' && parsed.pathname === '/watch') videoId = parsed.searchParams.get('v');
+  else if (host === 'youtu.be') videoId = parsed.pathname.slice(1);
+  if (!videoId || !/^[\w-]{11}$/.test(videoId) || parsed.searchParams.has('list')) return url;
+
+  const params = new URLSearchParams({ autoplay: '1', loop: '1', playlist: videoId });
+  const start = parseInt(parsed.searchParams.get('t') || parsed.searchParams.get('start') || '', 10);
+  if (start > 0) params.set('start', String(start));
+  return `https://www.youtube.com/embed/${videoId}?${params}`;
+}
+
+/**
+ * Inline links for a `soundtracks: [{ name, url }]` field; opens in a new tab,
+ * looping single YouTube videos, plus a copy button that copies the original link.
+ * A track with `loop: false` keeps its plain link: needed for videos whose
+ * uploader has turned off embedding, which the embed player refuses to play.
+ */
 function soundtrackLinks(soundtracks) {
   if (!Array.isArray(soundtracks) || soundtracks.length === 0) return '';
   return soundtracks
-    .map(track => `<span class="soundtrack-item"><a class="soundtrack-link" href="${escapeAttr(track.url)}" target="_blank" rel="noopener">♪ ${escapeHtml(track.name)}</a>${copyLinkButton(track.url, track.name)}</span>`)
+    .map(track => {
+      const href = track.loop === false ? track.url : loopingYouTubeUrl(track.url);
+      return `<span class="soundtrack-item"><a class="soundtrack-link" href="${escapeAttr(href)}" target="_blank" rel="noopener">♪ ${escapeHtml(track.name)}</a>${copyLinkButton(track.url, track.name)}</span>`;
+    })
     .join('');
 }
 
@@ -354,11 +384,12 @@ async function discoverYamlFiles(folderUrl) {
 /**
  * Load and parse modifier descriptions from path-mechanics.yaml.
  * Returns a map of lowercase modifier name → { description, counterplay, valueRange }.
+ * `fetchOptions` is passed straight to fetch (e.g. { cache: 'no-cache' } to revalidate).
  */
-async function loadModifierDescriptions() {
+async function loadModifierDescriptions(fetchOptions) {
   const descriptions = {};
   try {
-    const response = await fetch('../the-path-campaign/mechanics/path-mechanics.yaml');
+    const response = await fetch('../the-path-campaign/mechanics/path-mechanics.yaml', fetchOptions);
     if (!response.ok) return descriptions;
     const mechanics = jsyaml.load(await response.text());
     if (mechanics.modifiers && mechanics.modifiers.list) {

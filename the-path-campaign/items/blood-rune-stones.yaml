@@ -1,14 +1,38 @@
-title: Rune Stones
+title: Blood Rune Stones
 version: 1
 
 introduction: |
-  Runes are carved through a blood ritual. Big runes are fixed ritual sites. Small runes are carried items, made as preparation for travelling into the mist. This file covers how small runes are charged and what each one does.
+  Runes are carved through a blood ritual. Big runes are fixed ritual sites. Small runes are carried items, made as preparation for travelling into the mist. This file covers how small runes are made and charged, and what each one does.
+
+creation:
+  description: |
+    Small runes hold hemomancy for every kind of purpose. Making one takes three things: knowledge of the rune, materials that suit it, and a blood forge — a place where blood is easier to shape.
+
+    Big runes cannot be made this way. They are not stones but places, and each was made once, by a ritual of its own.
+
+    **The knowledge.** Every rune has an essence: the true root of what it is for. A creator can learn the essence of a rune that already exists, or uncover the essence of a new one.
+
+    - **An existing rune** is learned by studying it. The character needs real access to the rune — a blood rune stone in their hands, or a carving they can stay with — and enough time to read it carefully. Seeing a rune once is not enough.
+    - **A new rune** begins with a purpose: the player says what the rune should be for. The character then has to understand that purpose down to its root. The clues come through play — something the character keeps doing for a long time, an object bound to the purpose, a moment that shows what it truly is. The GM decides how many clues the rune needs and keeps count in secret. When the count is reached, the character knows the rune, and the player and the GM shape its name, glyph, charge condition, passive and active together.
+
+    **The making.** Creating a blood rune stone takes a short rest at a blood forge. The creator lays out materials that suit the rune and offers blood. As in a charging ritual, the HP can be marked by any living creature present. The creator takes no rest moves during that short rest. The stone that leaves the forge holds no charges.
+
+    The better the forge, the less the making costs.
+  forges:
+    - name: The Blood Forge
+      location: Beneath Hibernia
+      materials: 5 Trade Points
+      blood: 15 HP
+    - name: The Hidden Ritual Circle
+      location: The Hollow Woods
+      materials: 7 Trade Points
+      blood: 21 HP
 
 charging:
   description: |
     Each small rune has a passive effect that works while it is carried, and an active effect that spends charges.
 
-    A rune stone is inert in the hands of someone who does not understand it. A character can only charge a rune stone or use its passive and active once they know its rune fully — all three levels, uncovered through the Wandering Stars (see the Readings page). Knowing the rune is also how they learn its charge condition.
+    A blood rune stone is inert in the hands of someone who does not understand it. A character can only charge a blood rune stone or use its passive and active once they know its rune (see Creation — The knowledge). Knowing the rune is also how they learn its charge condition.
 
     Charging is a ritual. Every 3 HP marked by a living creature present at the ritual adds 1 charge to the rune. The blood does not have to be given willingly — a PC can pay it, or a captured creature can be bled for it. Blood spilled in a fight does not count, and the blood of mist creatures does not take. Each rune also names a condition that must be met for the ritual to work — see the rune's own entry.
 
@@ -91,7 +115,7 @@ smallRunes:
     glyph: ᛃ
     status: done
     summary: Life to life. Growing nature's gifts.
-    stone: None. It has to be created at the Rune Forge in Hibernia.
+    stone: None. It has to be created at a blood forge.
     location: Carved above the grow beds in the Ancestor's tower in Hibernia.
     chargeCondition: The holder must have grown a plant themselves, from a seed or a cutting, and cared for it. In the ritual, the blood is poured onto its roots. It must still be alive. What counts is up to the GM, but it should have been part of play.
     passive: |
@@ -104,7 +128,7 @@ smallRunes:
     glyph: ᛊ
     status: done
     summary: Burn the mist away.
-    stone: None. It has to be created at the Rune Forge in Hibernia.
+    stone: None. It has to be created at a blood forge.
     location: Carved above the hot pool at the Black Shore in Hibernia.
     chargeCondition: The holder must be clean. They cannot have any Mist tokens when the ritual is performed.
     passive: |
@@ -130,7 +154,7 @@ bigRunes:
     location: |
       The blood stone beneath the Great Mangrove in The Reeds. The stone is the rune itself, made from the blood of the many killed on it. Its grooves still hold that blood.
 
-      The stone is a well. Once per day, a rune stone laid in the grooves gains 1 charge without anyone marking HP — the blood in the stone pays for it. This ignores the rune's own charge condition.
+      The stone is a well. Once per day, a blood rune stone laid in the grooves gains 1 charge without anyone marking HP — the blood in the stone pays for it. This ignores the rune's own charge condition.
     carried: The stone stays where it is. Fehu is also carved into one of the Iron Altar's standing stones.
     chargeCondition: In the ritual, Sacrifice is represented by seven willing people, each bearing the rune on their body. The ritual does not kill them. It takes what they are.
 
@@ -147,10 +171,10 @@ ascension:
   description: |
     The ascension ritual makes a minor god. It takes place at the Iron Altar in the Eisenwald and needs the power of seven runes, enclosed in the altar's seven standing stones — 49 charges in total.
 
-    Three standing stones have the big runes carved into them: Godhood (Ansuz), Sacrifice (Fehu) and Humanity (Mannaz). They are not charged with rune stones. Each needs something in the ritual to represent it (see each big rune's charge condition).
+    Three standing stones have the big runes carved into them: Godhood (Ansuz), Sacrifice (Fehu) and Humanity (Mannaz). They are not charged with blood rune stones. Each needs something in the ritual to represent it (see each big rune's charge condition).
 
-    The other four standing stones each have a slot for a small rune stone with all 7 charges. One must be Fate (Perthro). The other three can be any rune. A partly charged stone does not count, and the ritual cannot begin until all four slots are filled.
+    The other four standing stones each have a slot for a small blood rune stone with all 7 charges. One must be Fate (Perthro). The other three can be any rune. A partly charged stone does not count, and the ritual cannot begin until all four slots are filled.
 
-    When the ritual begins, it triggers the Apotheosis event (TBD). Afterwards, each slotted rune stone has 2 charges left and can be taken out again.
+    When the ritual begins, it triggers the Apotheosis event (TBD). Afterwards, each slotted blood rune stone has 2 charges left and can be taken out again.
   outcome: |
     The one who ascends becomes a minor god. The GM sets the god's domain from the combination of runes that filled the ritual — Humanity is what binds them into one identity. The ascension also changes the land around the altar in a way that fits that domain. For the Ancestor, the GM decides which runes he used; the Eisenwald turning to iron is a clue to his domain.

@@ -13,12 +13,24 @@ description: |
 
 # The "?" button in the phrase bar: a short rising prayer added at the end of a phrase turns it
 # into a question. For the Fire Born, asking is a kind of prayer.
-question:
-  word: "?"
-  parts: ["The God: Rising"]
-  note: 'A short rising prayer at the end of a phrase makes it a question. "Relic · ?" is "Is that a relic?"'
-  sequence:
-    - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in }
+# Markers go at the end of a phrase and change what the whole phrase means. The phrase bar has
+# a button for each. In a phrase they always come after the words, in the order listed here:
+# "Attack · Past · ?" is "Did they attack?"
+markers:
+  - id: past
+    word: Past
+    button: Past
+    parts: ["Motion: Going"]
+    note: '"Gone." A short going hover at the end of a phrase puts it in the past: "Attack · Past" is "They attacked". For the Fire Born, time is something that moves away from them.'
+    sequence:
+      - { p: hover, pitch: 300, to: 110, rate: 10, toRate: 2, dur: 1.4, contour: out }
+  - id: question
+    word: "?"
+    button: "?"
+    parts: ["The God: Rising"]
+    note: 'A short rising prayer at the end of a phrase makes it a question. "Relic · ?" is "Is that a relic?"'
+    sequence:
+      - { p: highDrone, pitch: 450, to: 1000, dur: 1.2, contour: in }
 
 # How the players learn the noise. A "sound" is one base sound or one of its variants (24 in all).
 # Words are never learned on their own: a word is understood once all of its parts are learned.

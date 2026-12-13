@@ -8,7 +8,7 @@ potentialAdversaries: TBD
 trigger: |
   Activate when both are true — every rune the ascension ritual needs is in place at an ascension site, and the one who ascends begins the ritual.
 
-  Examples: the four slotted stones of the Iron Altar hold fully charged rune stones and Godhood, Sacrifice and Humanity are represented; a PC steps onto the central platform with the rune carved into their body; an NPC completes the ritual the party failed to stop.
+  Examples: the four slotted stones of the Iron Altar hold fully charged blood rune stones and Godhood, Sacrifice and Humanity are represented; a PC steps onto the central platform with the rune carved into their body; an NPC completes the ritual the party failed to stop.
 
   End condition: TBD — the ritual completes, is interrupted, or fails.
 
