@@ -1,5 +1,5 @@
 # PLACEHOLDER — work in progress. The Ancestor's lair and the site of Humanity (Mannaz).
-# Still open: the great hall and its rooms, the Rune Forge, tagline, impulses,
+# Still open: the Blood Forge (visuals, Mannaz), tagline, impulses,
 # adversaries and featureQuestions.
 name: Hibernia
 tier: 3
@@ -54,22 +54,16 @@ features:
 
       The walls along the stair are grow beds. Black earth is packed into deep stone shelves, row on row, all the way down, and things grow in them: pale mushrooms, hanging roots, moss. A rune is carved above every shelf: **Harvest (Jera)**. The further down, the warmer and damper the air, rising from somewhere below.
 
-      At the bottom, the stair opens into a great hall beneath the tower, with several rooms leading off from it.
+      At the bottom, the stair opens into a wide hall, and the hall splits into two rooms: a cavern full of steam, and the Blood Forge.
 
       **Harvest:** Once per Path, one PC can spend a rest working the beds. They gather goods worth **0.25 × 1d4 Trade Points**.
     questions: |
       Who tended these beds after the Ancestor was gone?
 
-  - name: The Great Hall
-    type: Passive
-    description: |
-      **TBD.** The hub beneath the tower. Several rooms lead off from it: the Black Shore, the Rune Forge, and others still to be decided.
-    questions: TBD
-
   - name: The Black Shore
     type: Passive/Action
     description: |
-      One of the doorways off the hall opens into a cavern filled with steam. After the cold above, the air is warm and wet and heavy to breathe.
+      One side of the hall opens into a cavern filled with steam. After the cold above, the air is warm and wet and heavy to breathe.
 
       The floor is black sand, fine and soft, sloping down to a pool that fills most of the cavern. The water is hot. It steams, and in places it bubbles up from somewhere deep below.
 
@@ -79,10 +73,14 @@ features:
     questions: |
       What burns so hot, deep beneath a frozen lake?
 
-  - name: The Rune Forge
+  - name: The Blood Forge
     type: Action
     description: |
-      **TBD.** One of the rooms off the hall. Small rune stones are created here, by a blood ritual — including Harvest (Jera) and Light (Sowilo), which exist nowhere else as stones. Creating a rune is how a PC learns what Humanity (Mannaz) means for them.
+      **TBD (visuals).** The other side of the hall.
+
+      **The Forge:** This is the best blood forge known. A rune stone can be created here for materials worth **5 Trade Points** and **15 HP** (see Rune Stones — Creation). Harvest (Jera) and Light (Sowilo) can be copied from their carvings in the tower and at the Black Shore.
+
+      **TBD:** how creating a rune shows a PC what Humanity (Mannaz) means for them.
     questions: TBD
 
 featureQuestions:
