@@ -4,6 +4,9 @@ category: Exploration
 tarotCard:
   type: Swords
   number: 14
+soundtracks:
+  - name: Eisenwald
+    url: https://www.youtube.com/watch?v=VRs3Rrr4NZQ
 description: |
   A primeval forest turned to iron around an open temple at its center. A meteor shower falls without end in its colourless sky. One rune stone still sits in the temple's standing stones. The Ironteeth hunt anything that bleeds among the trees.
 tagline: In the forest of iron, a ritual happened long ago. Eyes follow you through the razor-sharp leaves.

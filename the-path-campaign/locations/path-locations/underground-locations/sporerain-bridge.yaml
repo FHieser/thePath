@@ -4,6 +4,9 @@ category: Exploration
 tarotCard:
   type: Swords
   number: 7
+soundtracks:
+  - name: Sporerain Bridge
+    url: https://www.youtube.com/watch?v=EGXPAoyP_cg
 description: |
   A deep chasm crosses an underground cavern, spanned by a bridge of woven mycelium cables. Spores fall from the ceiling without end and settle on everything. Below the bridge, the chasm walls drop through three levels to the bottom, where something has cut a perfectly round hollow into the rock.
 tagline: The beautiful rain of spores leaves the lungs clogged and the breath short — in the darkness below, rewards await.

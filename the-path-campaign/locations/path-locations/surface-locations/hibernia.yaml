@@ -7,6 +7,11 @@ category: Exploration # TBD
 tarotCard:
   type: Major
   number: 4
+soundtracks:
+  - name: Hibernia — Surface
+    url: https://www.youtube.com/watch?v=kT5-Kpg9M54
+  - name: Hibernia — Tower
+    url: https://www.youtube.com/watch?v=oByrhP-KlZY
 description: |
   A frozen wasteland around a giant frozen lake. At its center, a serpent ring carved into the stone beneath the ice is the door to the Ancestor's tower, sunk beneath the lake, where he made his runes and shaped the god he would become.
 tagline: TBD
