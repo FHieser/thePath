@@ -387,16 +387,16 @@ mistMechanics:
     description: |
       Sometimes players need to leave the established Path—perhaps they're lost, fleeing danger, or attempting a desperate shortcut. Off-Path travel represents venturing into uncharted mist where reality shifts and direction becomes meaningless. This is dangerous and unpredictable by design.
 
-      When players leave the Path, shuffle all Unstable location cards and begin drawing randomly. Each time players move, draw a location card from the deck—including Underground locations that might represent sudden chasms or cave systems. Place only this single card on the table with empty space around it. This physical presentation emphasizes the isolation and disorientation—they're unmoored from the grid, drifting through corrupted space.
+      When players leave the Path, shuffle all location cards and begin drawing randomly. Each time players move, draw a location card from the deck—including Underground locations that might represent sudden chasms or cave systems. Place only this single card on the table with empty space around it. This physical presentation emphasizes the isolation and disorientation—they're unmoored from the grid, drifting through corrupted space.
 
-      As players move forward, remove the previous location card. It vanishes back into the mist, cutting off retreat. They can only press onward, drawing new locations and hoping to find salvation. If players draw a Stable location, they emerge from the mist at that location's grid coordinates—back on known ground.
+      As players move forward, remove the previous location card. It vanishes back into the mist, cutting off retreat. They can only press onward, drawing new locations and hoping to find salvation. If players draw a Stable location or a location on the current Path, they emerge from the mist at that location's grid coordinates—back on known ground.
 
       All off-Path locations are Mist-Touched, carrying all the dangers above—possible mist adversary encounters and harsh rest penalties. Additionally, the GM can spend Fear more cheaply to corrupt the party while off-Path (2 Fear instead of 3), representing the mist's stronger grip in uncharted areas. Off-Path travel is a last resort gamble.
       Note: If players draw the Vanishing Mist (Death XIII) while off-Path or on the surface, the visiting character is immediately marked Lost in the Mist and removed from the active roster; the player may create a new PC. The GM may elect to later restore the lost character through narrative recovery hooks (see the Bringing Them Back feature on locations/path-locations/special-locations/vanishing-mist.yaml).
 
     procedure:
       - step: 1
-        description: Shuffle the location deck - Mix all Unstable location cards together
+        description: Shuffle the location deck - Mix all location cards together
       - step: 2
         description: Draw randomly for each new location - Draw a location card from the deck (including Underground locations)
       - step: 3
@@ -404,7 +404,7 @@ mistMechanics:
       - step: 4
         description: Previous location vanishes - When players move forward, remove the previous location card
       - step: 5
-        description: "Escape condition - If players draw a Stable location, they emerge at that location's grid coordinates"
+        description: "Escape condition - If players draw a Stable location or a location on the current Path, they emerge at that location's grid coordinates"
 
     remember: All off-Path locations are Mist-Touched (possible encounters, rest penalties apply, GM spends 2 Fear instead of 3 to corrupt party)
 

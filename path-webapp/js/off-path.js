@@ -14,6 +14,8 @@ async function loadLocations() {
     for (const { path: folderPath, type: folderType } of LOCATION_FOLDERS) {
       // Village areas aren't drawable; the village itself is the special Path card.
       if (folderType === 'village') continue;
+      // Starfall City is a WIP sub-area and isn't part of the off-path deck.
+      if (folderType === 'starfall-city') continue;
       const filenames = await discoverYamlFiles(folderPath);
       for (const filename of filenames) {
         if (filename.includes('template') || filename.includes('mechanics')) continue;
