@@ -7,6 +7,7 @@ tarotCard:
 soundtracks:
   - name: Barnacle Gardens
     url: https://www.youtube.com/watch?v=XFIDfkPOomk
+    loop: false  # uploader disabled embedding, so the looping player can't play it
 description: A corrupted area where prayer flags flutter above a landscape entirely covered in mist-breathing barnacles, while a breathing chasm exhales corrupted fog in tidal rhythms.
 impulses: Corrupt those who linger with tidal mist pulses, protect the breathing chasm from interference, test combat prowess against mist-born guardians
 difficulty: 14
