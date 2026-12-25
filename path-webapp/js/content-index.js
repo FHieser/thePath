@@ -172,6 +172,7 @@ const CONTENT_INDEX = {
     "flame-crisis.yaml",
     "guardian-projection.yaml",
     "in-the-eye-of-the-titan.yaml",
+    "last-ones-out.yaml",
     "left-to-the-mist.yaml",
     "strange-dreams.yaml",
     "teachings-of-the-mist.yaml",
@@ -200,6 +201,7 @@ const CONTENT_INDEX = {
         "the-ancestor.yaml",
         "the-bound-raven.yaml",
         "the-host.yaml",
+        "the-mist-edge-expedition.yaml",
         "timothy.yaml"
       ]
     },
@@ -226,6 +228,10 @@ const CONTENT_INDEX = {
         "spider-emissary.yaml",
         "spider-queen.yaml"
       ]
+    },
+    "the-coven": {
+      "details": "faction-details.yaml",
+      "npcs": []
     },
     "the-croak": {
       "details": "faction-details.yaml",

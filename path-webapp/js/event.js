@@ -62,7 +62,7 @@ function displayEvent() {
         <div class="location-detail">
             <div class="location-header">
                 <h1>${escapeHtml(ev.name)}</h1>
-                <div class="location-type">${escapeHtml(`Tier ${block.tier} ${ev.category || 'Event'}`)}</div>
+                <div class="location-type">${escapeHtml(`${block.tier ? `Tier ${block.tier} ` : ''}${ev.category || 'Event'}`)}</div>
             </div>
 
             <div class="stat-block">

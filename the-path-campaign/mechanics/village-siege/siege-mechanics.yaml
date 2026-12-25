@@ -4,7 +4,7 @@ description: A framework for running siege encounters on the Village in the Mist
 
 siegeTrigger:
   description: |
-    The siege begins when the GM's Fear reaches a threshold (recommended: 12 Fear). The Sacred Flame flares - a desperate pulse of divine energy that draws the mist's attention. The Mist Born respond with overwhelming force.
+    The siege begins when the GM's Fear reaches a threshold (recommended: 12 Fear). The GM spends this Fear to start the siege. The Sacred Flame flares - a desperate pulse of divine energy that draws the mist's attention. The Mist Born respond with overwhelming force.
 
   thresholdScaling: |
     The recommended 12 Fear threshold mirrors the artificial cap on Fear in core Daggerheart, but the Path opens up far more ways to both generate and spend Fear than the base game does (see Fear Spending Options in path-mechanics.yaml). That means the 12 Fear ceiling is a starting recommendation, not a hard rule - the GM can raise the siege threshold, and the effective Fear cap along with it, when the players have earned it.
@@ -24,11 +24,12 @@ victoryConditions:
 
 lossConditions:
   - name: Village Falls
-    trigger: Sacred Flame loses all Essence
+    trigger: The Flame Goes Out - the Sacred Flame's reserve drops to 0 during the siege, or a Leviathan reaches the Village
     effects:
-      - Protective barrier collapses
-      - All PCs gain 3 Mist tokens
-      - Village becomes Mist-Touched ruin
+      - "Starting with the next round, the mist swallows one ring at the end of each round, from the outside in: Mist Wall, Outer, Inner, Village"
+      - Each PC in a swallowed zone gains 3 Mist tokens and vanishes into the mist. They are now Off-Path
+      - PCs swallowed in the same zone stay together
+      - Once the Village is swallowed, it becomes a Mist-Touched ruin
 
 siegePhases:
   - name: "Phase 1: Preparation"
@@ -64,8 +65,8 @@ siegePhases:
           count: 1
           description: The Sacred Flame and village infrastructure. Not a positioning zone for enemies.
           onEnemyReach:
-            nonLeviathan: GM gains Fear equal to that enemy's BP cost, then the enemy is removed from play.
-            leviathan: Triggers Phase 3 - Inner Siege.
+            nonLeviathan: The enemy is removed from play. Add up the BP of all enemies that reach the Village during the siege. For every 5 BP, the Sacred Flame's reserve drops by 1 (during a Flame Crisis, Cold rises by 1 instead). Each time the reserve drops by 1 during the siege, for any reason, the GM gains 3 Fear.
+            leviathan: The Sacred Flame goes out (see Village Falls).
 
       connections:
         - Each Mist Wall zone connects to its corresponding Outer zone

@@ -1,0 +1,66 @@
+name: Last Ones Out
+category: Combat
+description: The flame will not hold, and every soul you lead out is one the mist does not get.
+impulses: Split the defenders between the wall and the road, make every rescue cost ground, swallow whoever stays too long
+potentialAdversaries: Mist Born siege forces (see Village Siege); the Ember-Eater Leviathan fits especially well
+
+trigger: |
+  A siege forces the residents to flee their village, and there is a refuge they can reach.
+
+features:
+  - name: The Big Picture
+    type: Passive
+    description: |
+      This is a **Village Siege** with a second goal: get the residents out before the flame dies. The party must hold the enemies back and escort the residents at the same time. All siege rules apply (see Siege); this event only adds the residents and the way out.
+
+      **Before the siege, the GM tells the players:**
+      - **The flame:** which flame is under attack and how much reserve it has left. For a one-shot, use 3.
+      - **The refuge:** where the residents are fleeing to.
+      - **The way out:** the one direction (North, East, South or West) that leads there. Its Inner, Outer and Mist Wall zones are the escape route.
+      - **The defenders:** which NPC Defenders are here to help.
+
+      **Setup:** Place one resident group per PC, **plus one**, in the Village. Then place the enemies as usual.
+
+      **Each round:**
+      - **GM Phase:** Enemies activate as usual. The GM can hold groups back (see **The Residents**).
+      - **Player Phase:** PCs act as usual, and the players move the groups.
+      - **End of the round:** Check every group that shares a zone with enemies.
+    questions: Who refuses to believe it is time to leave?
+
+  - name: The Residents
+    type: Passive
+    description: |
+      **Moving:** In each Player Phase, the players can move any number of groups one zone each. This does not cost a PC anything. The route is Village → Inner → Outer → Mist Wall → safety, so a group needs four moves to escape. Enemies in a zone do not stop a group from moving.
+
+      **In a fight:** Groups cannot fight, and they do not hold enemies up. Enemies can move past them.
+
+      **Protection:** Each PC can protect one group in their own zone. NPC Defenders cannot protect a group, but they can clear the enemies from its zone.
+
+      **Alone with enemies:** At the end of the round, check each unprotected group that shares a zone with at least one enemy:
+      - **First time:** The group is **Battered** until it reaches safety. The GM gains **2 Fear**.
+      - **Second time:** The group is **dragged into the mist** and lost. The GM gains **5 Fear**.
+
+      **Stragglers:** In the GM Phase, the GM can spend **2 Fear** to choose a group with no PC in its zone. That group cannot move in the next Player Phase.
+
+      **Reaching safety:** When a group moves out of the Mist Wall, it leaves the map and is safe. Every PC gains **2 Hope**, or **1 Hope** if the group is Battered.
+
+      **If the flame goes out:** The mist swallows the rings from the outside in (see **Village Falls** under Siege). Groups can keep moving, but once the Mist Wall is swallowed, the way out is closed. When a zone with groups in it is swallowed:
+      - **With at least one PC in the zone:** All groups there go **Off-Path** together with the PCs.
+      - **Without a PC:** The groups there are lost.
+    questions: Which face in each group does a PC recognize? What could they not leave behind?
+
+  - name: How This Ends
+    type: Reaction
+    description: |
+      **The flame still burns, and every group is safe or lost.** The party chooses:
+      - **Leave:** The PCs escape along the way out, just like the groups. A PC who starts in the Village can take the flame's remaining reserve along as Flame Essence. The flame holds until the last PC is out. Then the event ends and the sanctuary falls to the mist.
+      - **Stay:** The siege continues under its normal victory and loss conditions.
+
+      **The flame goes out.** The event ends when the mist has swallowed the Village. PCs and groups caught in the mist are **Off-Path** and must find their way from there. Groups that reached safety are waiting at the refuge.
+    questions: Who is the last to turn away from the flame?
+
+featureQuestions:
+  - What made these people settle here, and what do they lose by leaving?
+  - What waits for them at the refuge, and is everyone welcome there?
+  - Who among the residents leads the way, and who insists on going last?
+  - What does the mist do with a sanctuary it has taken?

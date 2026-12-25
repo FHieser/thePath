@@ -17,7 +17,7 @@ bpReference:
 groups:
   - name: Armored Spearhead
     totalBP: 10
-    description: Heavy shock units with mist-spreading support. High breakthrough risk — each Crab reaching the Village generates 4 Fear.
+    description: Heavy shock units with mist-spreading support. High breakthrough risk — each Crab reaching the Village adds 4 BP toward draining the Sacred Flame.
     units:
       - type: Pale Shell Crab
         count: 2
