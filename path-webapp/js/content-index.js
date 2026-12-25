@@ -169,10 +169,10 @@ const CONTENT_INDEX = {
   "../the-path-campaign/lore/events/": [
     "apotheosis.yaml",
     "dont-wake-the-beast.yaml",
+    "evacuating-the-village.yaml",
     "flame-crisis.yaml",
     "guardian-projection.yaml",
     "in-the-eye-of-the-titan.yaml",
-    "last-ones-out.yaml",
     "left-to-the-mist.yaml",
     "strange-dreams.yaml",
     "teachings-of-the-mist.yaml",
