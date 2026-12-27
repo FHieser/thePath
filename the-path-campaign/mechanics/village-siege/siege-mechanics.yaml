@@ -65,7 +65,7 @@ siegePhases:
           count: 1
           description: The Sacred Flame and village infrastructure. Not a positioning zone for enemies.
           onEnemyReach:
-            nonLeviathan: The enemy is removed from play. Add up the BP of all enemies that reach the Village during the siege. For every 5 BP, the Sacred Flame's reserve drops by 1 (during a Flame Crisis, Cold rises by 1 instead). Each time the reserve drops by 1 during the siege, for any reason, the GM gains 3 Fear.
+            nonLeviathan: The enemy is removed from play. Add up the BP of all enemies that reach the Village during the siege. For every 5 BP, the Sacred Flame's reserve drops by 1 (during a Flame Crisis, Cold rises by 1 instead). Each time the reserve drops by 1 or Cold rises by 1 during the siege, for any reason, the GM gains 3 Fear.
             leviathan: The Sacred Flame goes out (see Village Falls).
 
       connections:

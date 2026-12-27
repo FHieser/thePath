@@ -11,7 +11,7 @@ deployment:
   resolution: |
     When deployed, the NPC clears enemies up to their Battle Power value from that zone. The GM decides which enemies are destroyed. Excess enemy BP remains.
   example: |
-    Brenner (4 BP) deployed against 1 Leader (3 BP) + 1 Support (1 BP) = 4 BP total. Brenner neutralizes all enemies.
+    Brenner (6 BP) deployed against 1 Leader (3 BP) + 3 Support (1 BP each) = 6 BP total. Brenner neutralizes all enemies.
 
 npcs:
   - name: Donatello
@@ -24,14 +24,14 @@ npcs:
       - Inner
     specialRules:
       - name: Veteran Efficiency
-        description: Hope cost never exceeds 4
+        description: Hope cost never exceeds 6
     description: |
       The village's most experienced fighter. Can venture into the deepest mist and still operates effectively even under desperate conditions.
 
   - name: Brenner
-    battlePower: 4
+    battlePower: 6
     startingHopeCost: 1
-    hopeIncrease: 2
+    hopeIncrease: 3
     zonePlacement:
       - Inner
     specialRules:
@@ -56,6 +56,7 @@ npcs:
     startingHopeCost: 3
     hopeIncrease: 0
     zonePlacement:
+      - Outer
       - Inner
     specialRules:
       - name: Hit them where it hurts
